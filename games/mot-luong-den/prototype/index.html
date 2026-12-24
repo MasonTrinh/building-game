@@ -22,14 +22,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .key img{width:40px;height:40px}
 .log{columns:2;column-gap:24px;margin:0 0 14px;padding:0;list-style:none;font-size:15px}
 .log li{break-inside:avoid;padding:2px 0}.log .gone{color:#d98a78}
-#opts{position:absolute;right:10px;top:10px;display:flex;gap:6px}
-#opts button{background:#1c2b3e;color:#efe6d2;font-weight:400;font-size:13px;padding:6px 10px}
+#opts{position:absolute;right:8px;bottom:5px;z-index:2;display:flex;gap:6px}
+#opts button{background:#1c2b3e;color:#efe6d2;font-weight:400;font-size:13px;padding:3px 9px}
 </style>
 </head>
 <body>
 <div id="stage">
   <canvas id="sea" width="960" height="640" aria-label="Biển đêm nhìn từ trên xuống"></canvas>
-  <div id="opts"><button id="skin" type="button">Xem hình nháp</button><button id="mute" type="button">Tắt tiếng</button></div>
+  <div id="opts"><button id="skin" type="button">Xem hình khối</button><button id="mute" type="button">Tắt tiếng</button></div>
   <div id="panel" role="dialog" aria-live="polite"><div id="content"></div></div>
 </div>
 <script type="module" src="game.js"></script>

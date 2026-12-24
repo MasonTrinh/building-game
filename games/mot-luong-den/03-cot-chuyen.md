@@ -25,6 +25,10 @@ Xóm chài có một ngọn đèn, và các nhà thay phiên nhau trực. Tuần
 
 > **Đêm thứ hai.** Gió đông. Chị Mận về lúc gần sáng, thuyền thủng một chỗ. Chú Búa về, bảo mai qua xem cái trục đèn. Ông Tư Lưới chưa thấy.
 
+## Đã có gì trong bản thử
+
+Tên người, sổ trực và đồ nghề làm đèn mạnh lên thì có. Đoạn chú Búa tới sửa đèn và cảnh ký sổ giao đèn thì chưa.
+
 ## Những kiểu chuyện em cố tránh
 
 Người gác đèn cô độc có quá khứ buồn, quái vật biển, hồn ma theo đèn vào bờ, thư của người gác trước, người thân ở chuyến thuyền cuối. Đây là các kiểu mà game và truyện về hải đăng hay dùng.

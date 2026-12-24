@@ -1,26 +1,35 @@
 // Plays whole four-night games with fixed ways of playing and writes simulation.json. Not an AI.
 import {writeFileSync} from 'node:fs';
-import {NIGHTS, RULES, createGear, createNight, step, getResult, willArrive} from './rules.js';
+import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
+import {NIGHTS, RULES, createGear, createNight, step, getResult, forecast} from './rules.js';
 
 const GAMES = Number(process.env.GAMES) || 200;
 const DT = 1 / 30;
 const REACTION_TICKS = 9; // looks for a new target every 0.3 s
 // Written before looking at the results.
+const isFish = b => b.cargo === 'fish';
+const isShort = s => getResult(s).fish < s.night.needFish;
 const STYLES = [
-  {id: 'none', nameVi: 'Không soi ai', aim: () => -0.08},
+  {id: 'none', nameVi: 'Không soi ai', aim: () => null},
   {id: 'sweep', nameVi: 'Quét đèn qua lại liên tục', aim: s => -Math.PI / 2 + Math.sin(s.time * 0.9) * 1.2},
-  {id: 'nearest', nameVi: 'Cứ thuyền nào gần bờ nhất thì soi, không nhìn hàng', aim: s => aimAt(pick(s, () => 0))},
-  {id: 'fish', nameVi: 'Luôn ưu tiên thuyền cá', aim: s => aimAt(pick(s, b => b.cargo === 'fish' ? 0 : 1))},
-  {id: 'tools', nameVi: 'Luôn ưu tiên thuyền đồ nghề', aim: s => aimAt(pick(s, b => b.cargo === 'fish' ? 1 : 0))},
-  {id: 'onlyFish', nameVi: 'Chỉ soi thuyền cá, bỏ hẳn đồ nghề', aim: s => aimAt(pick(s, b => b.cargo === 'fish' ? 0 : null))},
-  {id: 'invest', nameVi: 'Hai đêm đầu lo đồ nghề, hai đêm sau lo cá', aim: s => aimAt(pick(s, b => (b.cargo === 'fish') === (s.index > 1) ? 0 : 1))},
-  {id: 'enough', nameVi: 'Lo đủ cá trước, dư sức mới cứu đồ nghề', aim: s => aimAt(pick(s, b => (b.cargo === 'fish') === (getResult(s).fish < s.night.needFish) ? 0 : 1))}
+  {id: 'soonest', nameVi: 'Thuyền nào sắp đắm nhất thì soi, không nhìn hàng', aim: s => aimAt(pick(s, () => 0))},
+  {id: 'fish', nameVi: 'Luôn ưu tiên thuyền cá', aim: s => aimAt(pick(s, b => isFish(b) ? 0 : 1))},
+  {id: 'tools', nameVi: 'Luôn ưu tiên thuyền đồ nghề', aim: s => aimAt(pick(s, b => isFish(b) ? 1 : 0))},
+  {id: 'onlyFish', nameVi: 'Chỉ soi thuyền cá, bỏ hẳn đồ nghề', aim: s => aimAt(pick(s, b => isFish(b) ? 0 : null))},
+  {id: 'invest', nameVi: 'Đêm 1 lo đồ nghề, các đêm sau lo cá', aim: s => aimAt(pick(s, b => isFish(b) === s.index > 0 ? 0 : 1))},
+  {id: 'blend', nameVi: 'Hai đêm đầu lo đủ cá rồi lo đồ nghề, sau đó chỉ lo cá', aim: s => aimAt(pick(s, b => s.index > 1 ? (isFish(b) ? 0 : 1) : isFish(b) === isShort(s) ? 0 : 1))},
+  {id: 'enough', nameVi: 'Lo đủ cá trước, dư sức mới cứu đồ nghề', aim: s => aimAt(pick(s, b => isFish(b) === isShort(s) ? 0 : 1))}
 ];
 
-function main() {
-  const results = STYLES.map(style => ({id: style.id, nameVi: style.nameVi, ...playMany(style)}));
-  writeFileSync(new URL('simulation.json', import.meta.url), JSON.stringify({games: GAMES, noteVi: 'Máy ngắm chuẩn hơn người, nên tỷ lệ của người thật sẽ khác. Các con số luật vẫn là đoán.', results}, null, 1));
-  for (const r of results) console.log(r.nameVi.padEnd(54), 'xong cả 4 đêm', String(r.winPercent).padStart(3) + '%', '| còn trụ sau từng đêm', r.reached.map(n => n + '%').join(' '), '| cá', r.averageFish.join(' '), '|', r.averageSeconds.join('s ') + 's');
+async function main() {
+  const results = await Promise.all(STYLES.map(playInWorker));
+  writeFileSync(new URL('simulation.json', import.meta.url), JSON.stringify({games: GAMES, noteVi: 'Thua một đêm là dừng, còn trong game thì được trực lại. Máy ngắm chuẩn hơn người. Các con số luật vẫn là đoán.', results}, null, 1));
+  for (const r of results) console.log(r.nameVi.padEnd(54), String(r.winPercent).padStart(3) + '%', '| còn trụ', r.reached.map(n => n + '%').join(' '), '| cá', r.averageFish.join(' '));
+}
+
+function playInWorker(style) {
+  return new Promise((resolve, reject) => new Worker(new URL(import.meta.url), {workerData: style.id})
+    .once('message', result => resolve({id: style.id, nameVi: style.nameVi, ...result})).once('error', reject));
 }
 
 function playMany(style) {
@@ -31,8 +40,8 @@ function playMany(style) {
       const s = createNight(n, seed * 7919 + n, gear);
       let angle = -Math.PI / 2;
       for (let tick = 0; !s.over && tick < 30 * 180; tick++) {
-        if (tick % REACTION_TICKS === 0 || style.id === 'sweep') angle = style.aim(s);
-        step(s, {angle}, DT);
+        if (tick % REACTION_TICKS === 0 || style.id === 'sweep') angle = style.aim(s) ?? angle;
+        step(s, {angle, off: style.id === 'none'}, DT);
       }
       const r = getResult(s);
       played[n]++; fish[n] += r.fish; seconds[n] += s.time;
@@ -43,12 +52,15 @@ function playMany(style) {
   return {winPercent: percent(reached.at(-1)), reached: reached.map(percent), averageFish: fish.map((f, n) => played[n] ? +(f / played[n]).toFixed(1) : 0), averageSeconds: seconds.map((t, n) => played[n] ? Math.round(t / played[n]) : 0)};
 }
 
-// rank returns null to ignore a ship; lower rank goes first, then the ship nearest to shore.
+// rank returns null to ignore a ship. Lower rank goes first, then the ship that will be lost soonest.
 function pick(s, rank) {
-  return s.ships.filter(b => !b.done && s.time >= b.enterAt && rank(b) !== null && !willArrive(b, s.night)).sort((a, b) => rank(a) - rank(b) || b.y - a.y)[0];
+  return s.ships.filter(b => !b.done && s.time >= b.enterAt && rank(b) !== null)
+    .map(b => ({b, end: forecast(b, s.night)})).filter(x => x.end.fate !== 'home')
+    .sort((x, y) => rank(x.b) - rank(y.b) || x.end.seconds - y.end.seconds)[0]?.b;
 }
 
-function aimAt(ship) { return ship ? Math.atan2(ship.y - RULES.lamp.y, ship.x - RULES.lamp.x) : -0.08; }
+function aimAt(ship) { return ship ? Math.atan2(ship.y - RULES.lamp.y, ship.x - RULES.lamp.x) : null; }
 function percent(n) { return Math.round(n / GAMES * 100); }
 
-main();
+if (isMainThread) await main();
+else parentPort.postMessage(playMany(STYLES.find(style => style.id === workerData)));

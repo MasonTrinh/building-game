@@ -1,0 +1,92 @@
+{
+ "roleVi": "Chấm làm được",
+ "version": "0.2",
+ "date": "2026-12-24",
+ "verdictVi": "Bản thử chạy trọn bốn đêm và giữ đúng gần hết lời hứa về luật. Còn thiếu tiếng chuông phao, cảnh ký sổ giao đèn, và vài chỗ nói chưa rõ hoặc chưa đúng.",
+ "findings": [
+  {
+   "whereVi": "Tiếng chuông phao",
+   "effectVi": "Phao đẩy thuyền ra khỏi đá nhưng không kêu, nên anh khó biết phao vừa giúp mình.",
+   "evidenceVi": "Tab Hình và tiếng có nút “Chuông phao”, ghi là kêu khi “Phao chuông đẩy một thuyền khỏi đá”. Em đọc mã của bản chơi: chỉ có tiếng về bến, đắm, đi lạc và hết đêm, không có chỗ nào gọi tiếng chuông.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Bỏ thuyền chuông và tiếng chuông."
+  },
+  {
+   "whereVi": "Nút Tắt tiếng và Xem hình nháp",
+   "effectVi": "Ở màn mở đầu và các màn sổ trực, hai nút vẫn thấy mờ mờ nhưng bấm chuột không được. Muốn tắt tiếng thì phải vào đêm chơi rồi mới tắt.",
+   "evidenceVi": "Em kiểm ở màn mở đầu và màn sổ trực: tấm bảng chữ nằm đè lên cả hai nút. Trong lúc chơi thì cả hai bấm được. Tắt tiếng xong, chơi hết đêm không có tiếng nào phát ra.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Hai nút bấm được cả khi bảng chữ đang mở."
+  },
+  {
+   "whereVi": "Trực lại đêm bị thiếu cá",
+   "effectVi": "Đồ nghề có từ các đêm trước vẫn còn. Nhưng thuyền đồ nghề cứu được trong đêm thua thì không được tính, dù sổ vẫn ghi “về bến”. Người chơi có thể tưởng bị mất đồ do lỗi.",
+   "evidenceVi": "Em ép kết quả đêm 2 thành thiếu cá, nhưng thuyền dầu và thuyền chuông đều về. Bấm Trực lại thì đèn giữ nguyên đồ của đêm 1, không thêm gì. Tài liệu và màn thua đều không nói luật này. Thuyền trong đêm trực lại cũng được xếp ngẫu nhiên lại.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Màn thiếu cá và phần Luật đã nói rõ."
+  },
+  {
+   "whereVi": "Kết chuyện và sổ trực",
+   "effectVi": "Phần Cốt chuyện hứa hết bốn đêm thì ký sổ, giao đèn cho nhà kế tiếp, và hôm sau chú Búa sửa đèn. Khi chơi không thấy các việc đó, nên chuyện mới chỉ là danh sách tên.",
+   "evidenceVi": "Màn cuối chỉ ghi “Bão tan”, số thuyền cá và ai về, ai đắm. Sổ trực ghi “đèn quay nhanh hơn”, không nhắc chú Búa đã sửa. Màn mở đầu cũng chưa nói về xóm chài hay phiên trực. Phần này đang ghi là bản nháp.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Tab Cốt chuyện đã ghi cái gì có, cái gì chưa."
+  },
+  {
+   "whereVi": "Dòng “Không soi ai” trong bảng máy chơi thử",
+   "effectVi": "Tên này không đúng việc máy làm. Máy để đèn nằm yên sát bờ bên phải, nên vẫn soi trúng vài thuyền. Kết luận qua cả bốn đêm là 0% thì vẫn đúng.",
+   "evidenceVi": "Em chạy lại 200 lượt: để đèn nằm yên như vậy, trung bình 1,5 thuyền được soi ở đêm 1, và 12,5% số lượt qua đêm 1. Tắt hẳn đèn thì 0%. Để đèn yên một chỗ cũng có lúc qua đêm 1.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Máy tắt hẳn đèn."
+  },
+  {
+   "whereVi": "Câu “thuyền được soi tự tránh đá”",
+   "effectVi": "Soi quá trễ thì thuyền vẫn đâm đá, dù đang nằm trong đèn. Người chơi có thể thấy bị lừa vì màn mở đầu không nói trước.",
+   "evidenceVi": "Em cho máy chơi 300 lượt mỗi đêm: 28 thuyền ở đêm 1 và 84 thuyền ở đêm 4 đắm khi đang được soi. Nếu soi liên tục từ lúc thuyền vào thì cả 9.000 thuyền đều về.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Màn mở đầu đã dặn."
+  },
+  {
+   "whereVi": "Số 89% và 91% ở bản 0.1",
+   "effectVi": "Hai số này là lý do bỏ nút thu hẹp đèn, nhưng anh không có gì để xem lại.",
+   "evidenceVi": "Trong thư mục game chỉ còn kết quả máy chạy của bản 0.2. Em không tìm thấy kết quả của bản 0.1, nên chưa kiểm được hai số này.",
+   "stateVi": "Còn mở",
+   "actionVi": "Ghi thêm là kết quả cũ không còn lưu. Từ bản sau, giữ lại kết quả máy chạy của từng bản."
+  },
+  {
+   "whereVi": "Phần khó nhất chưa ai thử",
+   "effectVi": "Chưa biết người thật có phải phân vân cứu thuyền nào không. Thêm hình, chuyện hay màn mới lúc này không trả lời được câu đó.",
+   "evidenceVi": "Mới có máy chơi. Máy theo một câu “thuyền cá trước” qua cả bốn đêm trong 84% số lượt, và máy ngắm chuẩn hơn người. Tab Nhận xét của anh đang trống.",
+   "stateVi": "Còn mở",
+   "actionVi": "Anh chơi đủ bốn đêm rồi ghi lại lúc nào anh phải phân vân. Em nên chờ nhận xét đó rồi mới làm thêm."
+  },
+  {
+   "whereVi": "Phải cắt gì",
+   "effectVi": "Để trả lời câu hỏi chính thì bản này không cần thêm gì. Các thứ đã hứa bỏ cũng không còn trong bản chơi.",
+   "evidenceVi": "Em đếm được 4 đêm, 4 loại thuyền, 5 màn, 7 hình, 5 tiếng và 15 tên người. Không có thuyền cướp, nút thu hẹp đèn, cửa hàng, điểm cao hay nhạc nền.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Tạm dừng vẽ thêm hình và viết chuyện dài. Nếu phải cắt tiếp, cắt hai thứ đó trước, vòng chơi chính vẫn nguyên."
+  },
+  {
+   "whereVi": "Luật, số thuyền và đồ nghề",
+   "effectVi": "Những gì phần Gameplay hứa đều có thật khi chơi, nên nhận xét của anh sẽ đúng với bản thiết kế.",
+   "evidenceVi": "Số thuyền, số cần về và hướng nước của cả bốn đêm khớp bảng. Cứu thuyền dầu thì đèn rộng gấp đôi ở đêm sau, cứu thợ máy thì quay nhanh hơn, cứu chuông thì có phao cạnh đá. Trong lượt máy chạy, không thuyền nào đâm vào tảng đá đã có phao. Chạy lại máy chơi thử ra đúng các số đã ghi.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Giữ nguyên."
+  },
+  {
+   "whereVi": "Thắng, thua, chơi lại và bàn phím",
+   "effectVi": "Anh đi được hết các màn mà không bị kẹt, và chơi được không cần chuột.",
+   "evidenceVi": "Em đã thấy đủ năm màn, gồm cả thiếu cá rồi trực lại đêm 4 và thắng. Chơi lại từ đầu thì đồ nghề về không. Chỉ dùng phím, em bắt đầu, chơi hết đêm 1 và sang được đêm 2. Các lượt bốn đêm em cho chạy nhanh hơn bình thường; một đêm chạy đúng tốc độ bằng chuột mất 22 giây. Không có lỗi nào báo ra.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Giữ nguyên."
+  },
+  {
+   "whereVi": "Hình nháp và trang web",
+   "effectVi": "Anh đổi qua lại hai kiểu hình ngay khi đang chơi được, và xem được mọi phần của game.",
+   "evidenceVi": "Nút Xem hình nháp đổi thuyền, đá và hải đăng mà đêm chơi vẫn tiếp tục. Cả mười tab đều mở, không hình nào hỏng, có đủ năm nút tiếng. Phần lưu nhận xét em chỉ đọc mã, không lưu thử: nó giữ các nhận xét cũ, ghi kèm số bản và báo khi bỏ trống.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Giữ nguyên."
+  }
+ ]
+}

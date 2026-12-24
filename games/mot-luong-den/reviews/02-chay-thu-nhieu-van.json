@@ -1,4 +1,29 @@
-{"roleVi":"Chạy thử nhiều ván (chương trình)","version":"0.1 và 0.2","date":"2026-12-24","verdictVi":"Có dấu hiệu tốt và xấu. Đồ nghề đáng cứu, nhưng một cách chơi đơn giản vẫn đi khá xa.","findings":[
-{"whereVi":"Nút thu hẹp đèn (bản 0.1)","effectVi":"Người chơi tưởng đang chọn, thật ra không ảnh hưởng gì.","evidenceVi":"400 ván mỗi cách ở đêm 2: chỉ dùng đèn hẹp qua 89%, đổi rộng hẹp hợp lý qua 91%.","stateVi":"Đã sửa ở 0.2","actionVi":"Cắt nút này."},
-{"whereVi":"Thuyền đồ nghề (bản 0.2)","effectVi":"Dấu hiệu tốt: bỏ hẳn đồ nghề thì khó thắng hơn.","evidenceVi":"200 ván mỗi cách: chỉ soi thuyền cá thắng 75%, ưu tiên thuyền cá nhưng vẫn cứu đồ nghề thắng 84%.","stateVi":"Ghi nhận","actionVi":"Giữ."},
-{"whereVi":"Chọn thuyền (bản 0.2)","effectVi":"Người chơi có thể tìm ra một câu thần chú rồi thôi suy nghĩ.","evidenceVi":"Chỉ theo câu “thuyền cá trước” đã thắng 84%. Không nhìn hàng, cứ thuyền gần bờ nhất, cũng thắng 76%.","stateVi":"Còn mở","actionVi":"Chờ anh chơi. Máy ngắm chuẩn hơn người nên số này chưa nói được người thật thấy sao."}]}
+{
+ "roleVi": "Chạy thử nhiều ván (chương trình)",
+ "version": "0.1 và 0.2",
+ "date": "2026-12-24",
+ "verdictVi": "Có dấu hiệu tốt và xấu. Đồ nghề đáng cứu, nhưng một cách chơi đơn giản vẫn đi khá xa.",
+ "findings": [
+  {
+   "whereVi": "Nút thu hẹp đèn (bản 0.1)",
+   "effectVi": "Người chơi tưởng đang chọn, thật ra không ảnh hưởng gì.",
+   "evidenceVi": "400 ván mỗi cách ở đêm 2: chỉ dùng đèn hẹp qua 89%, đổi rộng hẹp hợp lý qua 91%. Kết quả cũ không còn lưu.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Cắt nút này."
+  },
+  {
+   "whereVi": "Thuyền đồ nghề (bản 0.2)",
+   "effectVi": "Dấu hiệu tốt: bỏ hẳn đồ nghề thì khó thắng hơn.",
+   "evidenceVi": "200 ván mỗi cách: chỉ soi thuyền cá thắng 75%, ưu tiên thuyền cá nhưng vẫn cứu đồ nghề thắng 84%.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Giữ."
+  },
+  {
+   "whereVi": "Chọn thuyền (bản 0.2)",
+   "effectVi": "Người chơi có thể tìm ra một câu thần chú rồi thôi suy nghĩ.",
+   "evidenceVi": "Chỉ theo câu “thuyền cá trước” đã thắng 84%. Không nhìn hàng, cứ thuyền gần bờ nhất, cũng thắng 76%.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Đổi luật. Chạy lại 200 ván mỗi cách: không nhìn hàng thắng 68%, luôn ưu tiên cá 80%, đêm 1 lo đồ nghề rồi lo cá 88%."
+  }
+ ]
+}

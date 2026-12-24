@@ -1,0 +1,64 @@
+{
+ "roleVi": "Chấm luật chơi",
+ "version": "0.2",
+ "date": "2026-12-24",
+ "verdictVi": "Dấu hiệu xấu ở đúng chỗ quan trọng nhất: chỉ cần luôn soi thuyền sắp đâm trước, không nhìn nó chở gì, máy của em qua cả bốn đêm trong 400/400 ván. Dấu hiệu tốt là lúc quay đèn đi có cái giá thật, và bảng chạy thử tính đúng luật ở đêm em tính lại.",
+ "findings": [
+  {
+   "whereVi": "Phần “Chỗ phải nghĩ” trong Gameplay: soi thuyền cá hay thuyền đồ nghề, “thường không kịp cả hai”.",
+   "effectVi": "Người chơi tìm ra câu “thuyền nào sắp đâm thì soi trước” là không còn phải chọn giữa cá và đồ nghề. Cảm giác xót khi bỏ một chiếc thuyền sẽ ít có dịp xảy ra.",
+   "evidenceVi": "Em viết cách chơi này ra trước khi chạy: 400/400 ván qua cả bốn đêm, trong khi “thuyền cá trước” được 81% (400 ván của em; bảng cũ ghi 84% trên 200 ván). Cho máy đoán sai thời gian đâm tới 40%, chỉ nhìn trước 5 giây, phản ứng chậm 0,8 giây và rung tay thì vẫn 97% trên 400 ván. Khi chưa có đồ nghề nào, cách này đưa về trung bình 5,97/6 thuyền ở đêm 1, 6,65/7 ở đêm 2 và 6,87/8 ở đêm 3 (400 lần mỗi đêm). Một đêm 2 em chép lại từng bước: giây 5,4 có thuyền chuông còn 5,0 giây và hai thuyền cá còn 7,2 và 12,2 giây. Soi chuông trước rồi quay lại cá, cuối đêm cả 7 thuyền đều về.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Thuyền vào theo đợt, thuyền đồ nghề tốn đèn hơn. Cách đó còn thắng 68%."
+  },
+  {
+   "whereVi": "Thuyền chuông: “một tảng đá có phao chuông đẩy thuyền ra xa”.",
+   "effectVi": "Phần thưởng này có thể làm hại người chơi. Chuông đẩy cả thuyền đang đi đúng đường về bến, nên thuyền anh vừa soi xong lại lệch đi.",
+   "evidenceVi": "Đêm 4, chơi “thuyền cá trước”, 400 lần mỗi trường hợp: không có đồ nghề qua 63%, chỉ có một chuông còn 44%, hai chuông 54%. Với cách “sắp đâm trước”: 86%, 51% và 31%. Trong 400 đêm có một chuông, trung bình 0,88 lần mỗi đêm một thuyền đang đi an toàn bị chuông đẩy thành sắp gặp nạn. Khi chơi cả bốn đêm và có thêm đồ nghề khác thì có hay không có tác dụng của chuông đều 81% (400 ván).",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Bỏ thuyền chuông."
+  },
+  {
+   "whereVi": "Ba thuyền đồ nghề: dầu, thợ máy, chuông.",
+   "effectVi": "Dầu và thợ máy đều giúp thấy rõ, dầu giúp nhiều hơn. Nhưng cả hai cùng làm một việc là soi kịp nhiều thuyền hơn, nên người chơi ít có lý do chọn khác nhau tùy đêm.",
+   "evidenceVi": "Chơi “thuyền cá trước”, 400 ván mỗi trường hợp. Đủ tác dụng: 81% qua cả bốn đêm. Tắt tác dụng dầu: 64%. Tắt thợ máy: 70%. Tắt chuông: 81%. Riêng đêm 4, có một dầu qua 79%, có một thợ máy 76%, không có gì 63%.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Còn hai món, chuông đã bỏ."
+  },
+  {
+   "whereVi": "Bảng “Độ khó tăng thế nào”, đêm 4.",
+   "effectVi": "Ba đêm đầu khá nhẹ rồi đêm 4 khó vọt lên. Người bỏ qua đồ nghề chỉ biết mình thiếu ở đêm cuối, mà lúc đó không còn thuyền đồ nghề nào để cứu.",
+   "evidenceVi": "Không có đồ nghề, chơi “thuyền cá trước”, 400 lần mỗi đêm: đêm 1 tới 4 qua 100%, 98%, 93%, 63%. Cho máy phản ứng chậm 0,8 giây và rung tay: 100%, 97%, 86%, 40%. Đêm 4 tăng cùng lúc số thuyền cá từ 6 lên 9, số cần từ 3 lên 5, thuyền vào dồn hơn, nước đẩy mạnh hơn và thêm một tảng đá. Trong bản chơi, thua thì trực lại đêm 4 với đúng số đồ nghề cũ.",
+   "stateVi": "Còn mở",
+   "actionVi": "Tăng đêm 3 lên một chút (ví dụ cần 4 thuyền cá) hoặc giảm bớt một thứ ở đêm 4, rồi chạy lại từng đêm khi không có đồ nghề."
+  },
+  {
+   "whereVi": "Bước 3 và 4 của vòng chơi: giữ đèn tới khi mũi thuyền hướng về bến rồi quay đi.",
+   "effectVi": "Dấu hiệu tốt. Quay đi đúng lúc thì được việc, giữ quá lâu thì mất thuyền khác, bỏ quá sớm thì phải quay lại hoặc mất thuyền.",
+   "evidenceVi": "Cùng cách “thuyền cá trước”, 400 ván mỗi kiểu. Quay đi khi đường về đã an toàn: 81% qua cả bốn đêm. Giữ đèn tới khi thuyền vào bến: 10%. Quay đi khi mũi thuyền mới gần đúng hướng, lệch thì quay lại: 64%. Bỏ sớm và không bao giờ quay lại: 0%. Riêng đêm 1 không có dòng nước nên chưa dạy người chơi rằng thuyền có thể lệch.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Giữ luật này. Khi anh chơi, để ý xem nhìn nét đứt trước mũi thuyền có đủ biết lúc nào quay đi được không."
+  },
+  {
+   "whereVi": "Bảng chạy thử, dòng “Không soi ai”.",
+   "effectVi": "Dòng này chưa đúng tên. Nó làm anh tưởng không làm gì cũng có lúc qua đêm 1.",
+   "evidenceVi": "Bảng cũ ghi 13% qua đêm 1 (200 ván). Trong simulate.mjs, “không soi” là xoay đèn sang sát bờ phải, nên đèn vẫn trúng vài thuyền. Em tắt hẳn đèn: 0% ở cả bốn đêm (400 lần mỗi đêm). Đây là điều tốt cho luật: phải soi mới qua được.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Máy tắt hẳn đèn trong cách chơi này."
+  },
+  {
+   "whereVi": "Cách đọc tỷ lệ “xong cả 4 đêm” trong bảng chạy thử.",
+   "effectVi": "Tỷ lệ này nghĩa là không thua đêm nào. Người chơi thật được trực lại đêm vừa thua, nên cách “đồ nghề trước” không tệ như con số 52%.",
+   "evidenceVi": "simulate.mjs dừng ván ngay khi thiếu cá. Bản chơi cho trực lại và giữ nguyên đồ nghề đã có, nên thua một đêm chỉ mất chừng 26 giây. Đồ nghề cứu được trong đêm thua thì không được giữ, nên không thể thua cố ý để gom đồ nghề.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Ghi rõ dưới bảng: thua một đêm là dừng."
+  },
+  {
+   "whereVi": "Bảng chạy thử và các con số trong Gameplay so với luật trong rules.js.",
+   "effectVi": "Dấu hiệu tốt. Anh có thể tin rằng bảng được tính từ đúng luật đang chơi.",
+   "evidenceVi": "Em viết riêng một đoạn tính lại đêm 2 của ván số 1, 7 thuyền: 5 về, 2 đắm, đường đi khớp hoàn toàn với rules.js. Chạy lại simulate.mjs (200 ván mỗi cách chơi) ra đúng file simulation.json. Số thuyền cá, số cần về, loại đồ nghề, dòng nước và số đá của cả bốn đêm đều khớp với bảng trong Gameplay. Em chỉ tính lại một đêm, chưa tính lại cả ván.",
+   "stateVi": "Ghi nhận",
+   "actionVi": "Không cần sửa. Khi đổi luật thì chạy lại bảng."
+  }
+ ]
+}

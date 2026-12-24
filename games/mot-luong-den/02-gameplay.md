@@ -4,34 +4,35 @@ Vòng chơi chính là việc lặp đi lặp lại suốt game, như Tetris là
 
 1. Nhìn xem thuyền nào sắp gặp đá.
 2. Quyết định soi thuyền nào trước.
-3. Giữ đèn tới khi mũi thuyền đã hướng về bến.
-4. Quay đi soi thuyền khác, biết rằng dòng nước có thể đẩy nó lệch lại.
+3. Giữ đèn tới khi vạch trước mũi thuyền thành vạch vàng liền, tức là nó tự về được.
+4. Quay sang thuyền khác.
 
 ## Luật
 
 - Thuyền trong tối đi thẳng, và bị dòng nước đẩy ngang từ đêm 2.
-- Thuyền đang được soi tự rẽ về bến và tránh đá.
+- Thuyền đang được soi rẽ dần về bến và tránh đá. Soi trễ quá thì không kịp.
+- Thuyền đồ nghề chở nặng nên rẽ chậm, phải soi lâu hơn thuyền cá nhiều.
+- Thuyền vào theo từng đợt, mỗi đợt nhiều chiếc cùng lúc.
 - Đâm đá hoặc dạt vào bờ là đắm. Trôi khỏi màn hình là đi lạc.
-- Mỗi đêm cần đủ số thuyền cá về. Thiếu thì trực lại đêm đó.
+- Mỗi đêm cần đủ số thuyền cá về. Thiếu thì trực lại đêm đó. Đồ nghề của các đêm trước vẫn giữ, đồ nghề cứu được trong đêm thua thì không tính.
 
-## Bốn loại thuyền
+## Ba loại thuyền
 
 | Thuyền | Cứu được thì sao |
 |---|---|
 | Cá | Tính vào số cần của đêm nay |
 | Dầu | Từ đêm sau, luồng đèn rộng hơn |
 | Thợ máy | Từ đêm sau, đèn quay nhanh hơn |
-| Chuông | Từ đêm sau, một tảng đá có phao chuông đẩy thuyền ra xa |
 
-**Chỗ phải nghĩ:** soi thuyền cá thì qua được đêm nay, soi thuyền đồ nghề thì đêm mai dễ hơn. Thường không kịp cả hai.
+**Chỗ phải nghĩ:** soi thuyền cá thì qua được đêm nay, soi thuyền đồ nghề thì đêm mai dễ hơn. Một thuyền đồ nghề tốn đèn hơn hẳn một thuyền cá, nên cứu nó là chấp nhận có thể mất cá.
 
 ## Độ khó tăng thế nào
 
 | Đêm | Thuyền cá | Cần về | Đồ nghề | Có gì mới |
 |---|---|---|---|---|
-| 1 | 4 | 2 | Dầu, thợ máy | Học xoay đèn |
-| 2 | 5 | 3 | Chuông, dầu | Dòng nước đẩy nhẹ |
-| 3 | 6 | 3 | Thợ máy, chuông | Nhiều đá hơn, nước đẩy ngược lại |
-| 4 | 9 | 5 | Không có | Đông thuyền nhất |
+| 1 | 4 | 2 | Dầu, thợ máy | Học xoay đèn, mỗi đợt 2 thuyền |
+| 2 | 6 | 4 | 2 dầu, 1 thợ máy | Dòng nước đẩy nhẹ, mỗi đợt 4 thuyền |
+| 3 | 8 | 5 | 2 dầu, 2 thợ máy | Nhiều đá hơn, nước đẩy ngược lại, mỗi đợt 5 thuyền |
+| 4 | 12 | 8 | Không có | Đông thuyền nhất |
 
 Mọi con số ở đây là **đoán**. Chúng được chọn nhờ máy chạy thử, chưa có người chơi.

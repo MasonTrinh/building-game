@@ -1,0 +1,64 @@
+{
+ "roleVi": "Người chơi mới",
+ "version": "0.2",
+ "date": "2026-12-24",
+ "verdictVi": "Mở lên là em biết phải làm gì: xoay đèn soi thuyền cá về bến cho đủ số. Chỗ em vướng nhất là có thuyền chạm vào bến rồi vẫn bị báo đắm, và game không nói phải soi một chiếc bao lâu thì được bỏ sang chiếc khác.",
+ "findings": [
+  {
+   "whereVi": "Thuyền chạm mép bến (đêm 1 và đêm 3)",
+   "effectVi": "Em tưởng thuyền đã về tới nơi nên không để ý nữa, rồi game báo đắm. Em không hiểu vì sao mất chiếc này.",
+   "evidenceVi": "Lượt 1, giây 22 đến 23: thuyền thợ máy màu xanh nằm đè lên mép trái của hình bến, trôi tiếp xuống bờ, đến giây 23,5 hiện chữ \"Chú Búa đắm\" ngay cạnh chữ BẾN. Lượt 4, đêm 3 gặp lại: \"Ba cha con Khởi đắm\" hiện sát mép trái bến.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Thuyền chạm mép bến là tính về."
+  },
+  {
+   "whereVi": "Lời dặn ở màn mở đầu: \"được đèn soi thì tự rẽ về bến\"",
+   "effectVi": "Em hiểu là soi trúng một cái là thuyền tự về. Thực ra thuyền chỉ rẽ trong lúc còn được soi; rời đèn thì nó đi thẳng theo hướng đang có. Em phải thua mới đoán ra.",
+   "evidenceVi": "Lượt 2: thuyền thợ máy có vòng vàng (đang được soi) từ giây 7 đến 9. Đèn quay đi, nó đi thẳng lệch sang trái bến rồi hiện \"Chú Búa đắm\" ở giây 21. Cùng lượt, một thuyền cá đã quay đúng hướng bến thì rời đèn vẫn về được.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Thêm lời dặn và vạch vàng liền."
+  },
+  {
+   "whereVi": "Hình thuyền ở màn mở đầu so với trong lúc chơi",
+   "effectVi": "Màn mở đầu dạy em nhận thuyền bằng hình vẽ, vào chơi lại là tam giác, ô vuông, lục giác, hình tròn. Em phải tự nối bằng màu; ba vòng tròn xám cũng không có chữ nào nói đó là đá.",
+   "evidenceVi": "Màn mở đầu có bốn hình thuyền vẽ chi tiết. Ngay sau khi bấm \"Bắt đầu đêm 1\", trên biển là tam giác vàng, ô vuông đỏ và các vòng tròn xám. Bấm nút \"Xem hình nháp\" thì hiện ra thuyền vẽ, tảng đá và ngọn hải đăng, nhìn là hiểu ngay.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Bộ hình nháp thành mặc định."
+  },
+  {
+   "whereVi": "Nút \"Xem hình nháp\" ở góc phải trên",
+   "effectVi": "Em không biết nút này làm gì, và \"nháp\" nghe như bản xấu hơn, nên người chơi mới dễ bỏ qua dù nó làm game dễ hiểu hơn.",
+   "evidenceVi": "Trước khi bấm, trên biển là hình khối đơn giản. Bấm xong thì thành thuyền và đá vẽ, nút đổi chữ thành \"Xem hình khối\".",
+   "stateVi": "Còn mở",
+   "actionVi": "Nếu chỉ để anh so sánh hai bộ hình thì giấu nút này khỏi người chơi."
+  },
+  {
+   "whereVi": "Thuyền đi hết xuống bờ mà không gặp đá",
+   "effectVi": "Màn mở đầu chỉ nhắc đến đá, nên em nghĩ không đâm đá là an toàn. Thuyền vẫn đắm ở chỗ biển trống và em không rõ lý do.",
+   "evidenceVi": "Lượt 1, giây 19: thuyền dầu đi xuống góc phải dưới, quanh đó không có tảng đá nào, hiện \"Ông Hai Dầu đắm\". Lượt 2: \"Vợ chồng Đậu đắm\" ở góc trái dưới, cũng không có đá.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Lời dặn nói rõ, bờ vẽ lởm chởm, ghi riêng \"dạt vào bờ\"."
+  },
+  {
+   "whereVi": "Bảng kết quả khi thiếu cá",
+   "effectVi": "Em biết mình thua vì thiếu thuyền cá, nhưng nhìn bảng không biết chiếc nào là thuyền cá và mất vì đâu, nên khó rút kinh nghiệm cho lần sau.",
+   "evidenceVi": "Bảng ghi \"Đêm 1: thiếu cá. 1 thuyền cá về, xóm cần 2\", dưới là tên từng người kèm \"về bến\" hoặc \"đắm\", không có hình loại thuyền. Trên biển ghi \"Bà Sáu Mực đi lạc\" còn bảng lại ghi \"chưa thấy về\".",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Mỗi tên có loại thuyền và lý do mất."
+  },
+  {
+   "whereVi": "Bảng kết quả khi qua đêm",
+   "effectVi": "Em biết là qua chủ yếu nhờ nút \"Sang đêm 2\". Tiêu đề không nói mình đã làm được, và phần thưởng nằm lẫn trong câu chữ nên dễ đọc lướt mất.",
+   "evidenceVi": "Bảng ghi \"Sổ trực đêm 1. 4 thuyền cá về, xóm cần 2. Đêm sau: đèn quay nhanh hơn; luồng đèn rộng hơn\", chữ cùng cỡ và cùng màu, không có hình thuyền dầu hay thuyền thợ máy. Điểm tốt: trong lúc chơi, dòng số ở góc trái đổi sang màu vàng khi đủ 2/2.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Tiêu đề ghi \"qua đêm\"."
+  },
+  {
+   "whereVi": "Ô chữ ở góc trái trên",
+   "effectVi": "Thuyền mới vào bị ô chữ che mờ gần hết, em thấy nó muộn hơn các chiếc khác.",
+   "evidenceVi": "Lượt 2, giây 7,5 đến 8: một thuyền cá đi vào đúng chỗ dòng \"Thuyền cá về: 0/2\", chỉ còn thấy mờ mờ sau nền tối. Đêm 2 và đêm 3 ở lượt khác cũng có thuyền vào dưới ô này.",
+   "stateVi": "Đã sửa ở 0.3",
+   "actionVi": "Chuyển ô chữ xuống dải bờ."
+  }
+ ]
+}
