@@ -7,7 +7,7 @@ export async function drawRoles(tabId, isCurrent) {
   const data = await loadFile('/research/step-1/roles.json');
   if (!isCurrent()) return;
   const id = TABS[tabId] ? tabId : 'theo-buoc';
-  setHead({title: 'Các vai', note: 'đã chốt ngày 24/12/2026, bước 3 đo lại', base: '#/roles', current: id, tabs: Object.entries(TABS).map(([key, [name]]) => ({id: key, name})), path: 'research/step-1/roles.json'});
+  setHead({title: 'Các vai', note: 'đã chốt ngày 24/12/2026, bước 3 đo lại', base: '#/roles', current: id, parts: Object.entries(TABS).map(([key, [name]]) => ({id: key, name})), path: 'research/step-1/roles.json'});
   setMain(`<div class="doc wide">${TABS[id][1](data)}</div>`);
 }
 

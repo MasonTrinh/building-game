@@ -2,7 +2,7 @@
 import {escapeHtml as esc} from './markdown.js';
 export {esc};
 
-const main = document.getElementById('main'), head = document.getElementById('head'), foot = document.getElementById('foot');
+const side = document.getElementById('side'), main = document.getElementById('main'), head = document.getElementById('head'), foot = document.getElementById('foot');
 export const STATE = {done: ['Xong', 'good'], now: ['Đang ở đây', 'good'], draft: ['Nháp', 'wait'], todo: ['Chưa làm', '']};
 
 export async function api(path, body) {
@@ -23,18 +23,26 @@ async function read(url, options) {
   return data;
 }
 
-// tabs: [{id, name}]
-export function setHead({title, note = '', base = '', tabs = [], current, path = '', status = ''}) {
-  head.className = tabs.length ? '' : 'plain';
-  head.innerHTML = `<h1>${esc(title)}<span class="meta">${esc(note)}</span></h1>${tabs.length ? `<nav class="tabs" aria-label="Các phần">${tabs.map(t => `<a href="${base}/${encodeURIComponent(t.id)}"${t.id === current ? ' aria-current="page"' : ''}>${esc(t.name)}</a>`).join('')}</nav>` : ''}`;
-  head.querySelector('[aria-current]')?.scrollIntoView({block: 'nearest', inline: 'nearest'});
+// parts: [{id, name}], listed in the left column under the open item. partsOf names them when the open item is something else.
+export function setHead({title, note = '', base = '', parts = [], partsOf = '', current, path = '', status = ''}) {
+  head.innerHTML = `<h1>${esc(title)}<span class="meta">${esc(note)}</span></h1>`;
   foot.innerHTML = `<span>${esc(path)}</span>${status ? `<span>${esc(status)}</span>` : ''}`;
   document.title = `${title} | Xưởng game`;
+  showParts(base, parts, partsOf, current);
+}
+
+function showParts(base, parts, partsOf, current) {
+  side.querySelector('.parts')?.remove();
+  const item = side.querySelector('a[aria-current]');
+  if (!item || !parts.length) return;
+  item.insertAdjacentHTML('afterend', `<nav class="parts" aria-label="Các phần">${partsOf ? `<p>${esc(partsOf)}</p>` : ''}${parts.map(p => `<a href="${base}/${encodeURIComponent(p.id)}"${p.id === current ? ' aria-current="page"' : ''}>${esc(p.name)}</a>`).join('')}</nav>`);
+  const box = side.getBoundingClientRect(), open = side.querySelector('.parts [aria-current]')?.getBoundingClientRect();
+  if (open && (open.top < box.top || open.bottom > box.bottom)) side.scrollTop += open.top - box.top - box.height / 2;
 }
 
 export function setMain(html, full = false) { main.className = full ? 'full' : ''; main.innerHTML = html; main.scrollTop = 0; }
 
-// Second row of tabs inside a tab.
+// Small choices inside one part.
 export function pills(base, items, current) {
   return `<nav class="pills" aria-label="Phần nhỏ">${items.map(i => `<a href="${base}/${encodeURIComponent(i.id)}"${i.id === current ? ' aria-current="page"' : ''}>${esc(i.name)}</a>`).join('')}</nav>`;
 }
@@ -45,6 +53,6 @@ export function table(heads, rows) {
 }
 
 export function list(items) { return `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`; }
-export function notYet(text) { return `<p class="empty">${esc(text)} Harness làm theo thứ tự bước, xem bước hiện tại ở tab Tổng quan.</p>`; }
+export function notYet(text) { return `<p class="empty">${esc(text)} Harness làm theo thứ tự bước, xem bước hiện tại ở phần Tổng quan.</p>`; }
 export function link(url) { return /^https?:\/\//.test(url) ? esc(url) : '#'; }
 export function openLink(url, name) { return `<a href="${link(url)}" target="_blank" rel="noopener">${esc(name)}</a>`; }

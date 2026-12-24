@@ -19,7 +19,7 @@ export async function drawGenreList(tabId, profiles, isCurrent) {
   const [data, images, coop] = await Promise.all([...loadResearch(), loadFile('/research/step-1/coop.json')]);
   if (!isCurrent()) return;
   const id = LIST_TABS[tabId] ? tabId : 'the-loai';
-  setHead({title: `Bản đồ ${data.genres.length} thể loại`, note: 'đã chốt ngày 24/12/2026', base: '#/genres', current: id, tabs: toTabs(LIST_TABS), path: `research/step-1/${id === 'phoi-hop' ? 'coop' : 'genres'}.json`});
+  setHead({title: `Bản đồ ${data.genres.length} thể loại`, note: 'đã chốt ngày 24/12/2026', base: '#/genres', current: id, parts: toTabs(LIST_TABS), path: `research/step-1/${id === 'phoi-hop' ? 'coop' : 'genres'}.json`});
   setMain(`<div class="doc wide">${LIST_TABS[id][1](id === 'phoi-hop' ? {...data, coop} : data, images, profiles)}</div>`);
 }
 
@@ -29,7 +29,7 @@ export async function drawGenre(genreId, tabId, profiles, isCurrent) {
   const genre = data.genres.find(g => g.id === genreId), profile = profiles.find(p => p.id === genreId);
   if (!genre) throw new Error('Không có thể loại này.');
   const tabs = toTabs(GENRE_TABS).filter(t => profile || SHORT_TABS.includes(t.id)), id = tabs.some(t => t.id === tabId) ? tabId : 'tom-tat';
-  setHead({title: genre.nameVi, note: `${genre.nameEn}, ${profile ? 'hồ sơ đầy đủ' : 'mới có thông tin ngắn'}`, base: `#/genre/${genreId}`, current: id, tabs, path: profile ? `knowledge/genres/${genreId}.json` : 'research/step-1/genres.json'});
+  setHead({title: genre.nameVi, note: `${genre.nameEn}, ${profile ? 'hồ sơ đầy đủ' : 'mới có thông tin ngắn'}`, base: `#/genre/${genreId}`, partsOf: profile ? '' : genre.nameVi, current: id, parts: tabs, path: profile ? `knowledge/genres/${genreId}.json` : 'research/step-1/genres.json'});
   setMain(`<div class="doc">${GENRE_TABS[id][1]({genre, profile, data, images})}</div>`);
 }
 

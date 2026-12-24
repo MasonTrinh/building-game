@@ -12,7 +12,7 @@ const ICONS = {
   file: 'M4 1.500h5.500L13 5v9.500H4zM9 1.500V5h4M6 8h5M6 11h5',
   report: 'M2 14h12M4 12V8M8 12V3M12 12V6'
 };
-let games = [], profiles = [], drawId = 0;
+let games = [], profiles = [], drawId = 0, sideHtml = '';
 
 async function start() {
   bindNewGame();
@@ -47,19 +47,21 @@ async function openGame(slug, tabId, part, isCurrent) {
   const file = tab.file || {play: 'prototype/', assets: 'assets/', reviews: 'reviews/', notes: 'notes.json'}[tab.kind] || 'game.json';
   setHead({
     title: game.title, note: `bản ${game.version}, ${game.statusVi}`, base: `#/game/${slug}`, current: tab.id,
-    tabs: game.tabs.map(t => ({id: t.id, name: t.nameVi + (t.kind === 'notes' && game.notes.length ? ` (${game.notes.length})` : '')})),
+    parts: game.tabs.map(t => ({id: t.id, name: t.nameVi + (t.kind === 'notes' && game.notes.length ? ` (${game.notes.length})` : '')})),
     path: `games/${slug}/${file}`, status: now >= 0 ? `Bước ${now + 1}/${game.steps.length}: ${game.steps[now].nameVi}` : ''
   });
   drawGameTab(game, tab, part, open);
 }
 
 function drawSide(current) {
-  const item = (href, icon, name, note) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[icon]}"/></svg><span>${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</span></a>`;
-  side.innerHTML = `<p class="brand">Xưởng game</p>
+  const item = (href, icon, name, note) => `<a href="${href}"${href === current ? ' aria-current="true"' : ''}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[icon]}"/></svg><span>${esc(name)}${note ? `<small>${esc(note)}</small>` : ''}</span></a>`;
+  const html = `<p class="brand">Xưởng game</p>
   <h2>Game</h2>${games.map(g => item(`#/game/${g.slug}`, 'game', g.title, g.sample ? `Mẫu, ${g.statusVi}` : g.statusVi)).join('')}<button id="add-game">Tạo game mới</button>
   <h2>Báo cáo</h2>${item('#/reports', 'report', 'Tiến độ và kết quả')}
   <h2>Kho kiến thức</h2>${item('#/genres', 'map', 'Bản đồ thể loại')}${item('#/roles', 'people', 'Các vai')}
   <h2>Hồ sơ thể loại đầy đủ</h2>${profiles.map(p => item(`#/genre/${p.id}`, 'file', p.nameVi)).join('')}`;
+  if (html === sideHtml) return; // keep the scroll position and the open parts
+  sideHtml = side.innerHTML = html;
   document.getElementById('add-game').onclick = () => newGameDialog.showModal();
 }
 
