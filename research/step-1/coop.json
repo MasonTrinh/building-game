@@ -1,0 +1,108 @@
+{
+ "addedOn": "2026-12-24",
+ "introVi": "Phối hợp nói về việc chơi mấy người và cần nhau ra sao, nên nó đi kèm một thể loại. Ví dụ Keep Talking and Nobody Explodes là giải đố, cộng thêm phối hợp.",
+ "statusVi": "Tên game, năm và loại game lấy từ trang Wikipedia của từng game. Bốn cách chia dưới đây là do AI đề xuất, chưa có vai chấm nào xem.",
+ "kinds": [
+  {
+   "nameVi": "Mỗi người biết một nửa",
+   "howVi": "Người này thấy thứ người kia không thấy, nên phải nói cho nhau nghe.",
+   "riskVi": "Chơi một mình thì mất hết ý nghĩa. Đã thuộc đáp án thì hết phải nói.",
+   "prototypeVi": "Dễ nhất để thử: hai người, hai màn hình, hoặc một màn hình và một tờ giấy. Đoán.",
+   "games": [
+    {
+     "title": "Keep Talking and Nobody Explodes",
+     "year": 2015,
+     "url": "https://en.wikipedia.org/wiki/Keep_Talking_and_Nobody_Explodes",
+     "image": "https://upload.wikimedia.org/wikipedia/en/1/10/Keep_Talking_and_Nobody_Explodes_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Một người gỡ bom, những người khác đọc sách hướng dẫn cho người đó.",
+     "genreId": "puzzle"
+    },
+    {
+     "title": "Operation: Tango",
+     "year": 2021,
+     "url": "https://en.wikipedia.org/wiki/Operation:_Tango",
+     "image": "https://upload.wikimedia.org/wikipedia/en/e/e9/Operation_Tango_Cover_Art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Một người làm đặc vụ, một người làm hacker, cùng giải đố.",
+     "genreId": "puzzle"
+    }
+   ]
+  },
+  {
+   "nameVi": "Mỗi người có một khả năng",
+   "howVi": "Một mình không qua được, phải ghép việc của hai người lại.",
+   "riskVi": "Một người giỏi hơn có thể chỉ huy hết, người kia chỉ làm theo.",
+   "prototypeVi": "Làm được với hai người chung một bàn phím. Đoán.",
+   "games": [
+    {
+     "title": "It Takes Two",
+     "year": 2021,
+     "url": "https://en.wikipedia.org/wiki/It_Takes_Two_(video_game)",
+     "image": "https://upload.wikimedia.org/wikipedia/en/a/aa/It_Takes_Two_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Cody và May phải làm việc cùng nhau. Trò này trộn nhiều cách chơi.",
+     "genreId": null
+    },
+    {
+     "title": "Fireboy and Watergirl",
+     "year": 2009,
+     "url": "https://en.wikipedia.org/wiki/Fireboy_and_Watergirl",
+     "image": "https://upload.wikimedia.org/wikipedia/en/6/60/Fireboy_and_Watergirl.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Hai nhân vật lửa và nước cùng đi qua các ngôi đền.",
+     "genreId": "platformer"
+    }
+   ]
+  },
+  {
+   "nameVi": "Dùng chính nhau làm đồ nghề",
+   "howVi": "Cơ thể hoặc vị trí của bạn chơi là một phần của lời giải.",
+   "riskVi": "Phải nghĩ câu đố riêng cho hai người, không lấy câu đố một người rồi thêm nhân vật.",
+   "prototypeVi": "Hình khối đơn giản là đủ, khó ở nghĩ câu đố. Đoán.",
+   "games": [
+    {
+     "title": "Snipperclips",
+     "year": 2017,
+     "url": "https://en.wikipedia.org/wiki/Snipperclips",
+     "image": "https://upload.wikimedia.org/wikipedia/en/f/f6/Snipperclips.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Cắt người bạn chơi thành hình khác để giải đố.",
+     "genreId": "puzzle"
+    },
+    {
+     "title": "Pico Park",
+     "year": 2016,
+     "url": "https://en.wikipedia.org/wiki/Pico_Park",
+     "image": "https://upload.wikimedia.org/wikipedia/en/6/60/Pico_Park_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Cả nhóm cùng qua các màn đố có hành động.",
+     "genreId": "puzzle"
+    }
+   ]
+  },
+  {
+   "nameVi": "Chia việc khi đồng hồ chạy",
+   "howVi": "Việc nhiều hơn một người làm kịp, nên phải chia nhau và đổi việc liên tục.",
+   "riskVi": "Đây thường là chạy việc theo giờ hơn là giải đố.",
+   "prototypeVi": "Cần chỉnh nhịp nhiều lần với người chơi thật. Đoán.",
+   "games": [
+    {
+     "title": "Overcooked",
+     "year": 2016,
+     "url": "https://en.wikipedia.org/wiki/Overcooked",
+     "image": "https://upload.wikimedia.org/wikipedia/en/6/69/Overcooked_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Cả nhóm nấu và giao món theo đơn trong giờ giới hạn.",
+     "genreId": "time-management"
+    },
+    {
+     "title": "Moving Out",
+     "year": 2020,
+     "url": "https://en.wikipedia.org/wiki/Moving_Out_(video_game)",
+     "image": "https://upload.wikimedia.org/wikipedia/en/3/3b/Moving_Out_cover_art.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+     "whyVi": "Cùng khiêng đồ từ nhà ra xe tải.",
+     "genreId": null
+    }
+   ]
+  }
+ ],
+ "limitsVi": [
+  "AI không chơi thay hai người thật được. Muốn biết có vui không thì cần anh và một người nữa chơi cùng.",
+  "Máy có thể kiểm câu đố có giải được không và một người có tự giải được hết không.",
+  "Chơi qua mạng tốn việc hơn nhiều. Bản thử nên cho hai người ngồi cạnh nhau. Đoán."
+ ]
+}

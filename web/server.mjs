@@ -7,7 +7,7 @@ import {buildNewGame, toSlug} from './new-game.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT) || 4310;
-const PUBLIC_FOLDERS = {games: 'games', knowledge: 'knowledge', research: 'research', app: join('web', 'public')};
+const PUBLIC_FOLDERS = {games: 'games', knowledge: 'knowledge', research: 'research', reports: 'reports', app: join('web', 'public')};
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.md': 'text/plain'};
 
 export function startServer(port = PORT, root = ROOT) {
@@ -31,6 +31,7 @@ async function handle(req, res, root) {
 
 async function handleApi(req, res, root, [kind, slug, action]) {
   if (kind === 'genres' && req.method === 'GET') return respond(res, 200, await listProfiles(root));
+  if (kind === 'reports' && req.method === 'GET') return respond(res, 200, await readReports(root));
   if (kind !== 'games') throw fail(404, 'Không có trang này.');
   if (req.method === 'GET' && !slug) return respond(res, 200, await listGames(root));
   if (req.method === 'POST' && !slug) return respond(res, 201, await createGame(root, await readBody(req)));
@@ -53,6 +54,21 @@ async function listProfiles(root) {
   const folder = join(root, 'knowledge', 'genres');
   const files = (await readdir(folder)).filter(f => f.endsWith('.json')).sort();
   return Promise.all(files.map(f => readJson(join(folder, f))));
+}
+
+// Reports are for the owner. Sources are the long working notes the agents wrote.
+async function readReports(root) {
+  const read = async (folder, file) => {
+    const text = await readFile(join(root, folder, file), 'utf8');
+    return {id: file.replace(/\.md$/, ''), path: `${folder}/${file}`, title: text.match(/^# (.+)$/m)?.[1] || file, text};
+  };
+  const list = async folder => (await readdir(join(root, folder)).catch(() => [])).filter(f => f.endsWith('.md')).sort();
+  const collect = async folders => (await Promise.all(folders.map(async f => Promise.all((await list(f)).map(file => read(f, file)))))).flat();
+  return {
+    reports: await collect(['reports']),
+    sources: await collect(['research/step-1', 'knowledge/genres']),
+    decisions: await readJson(join(root, 'decisions.json'), [])
+  };
 }
 
 async function readGame(folder, slug) {

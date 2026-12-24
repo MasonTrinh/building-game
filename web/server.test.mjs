@@ -36,6 +36,13 @@ test('keeps every note when several are saved at once', async () => {
   assert.equal(JSON.parse(await readFile(join(root, 'games/ghi-chu/notes.json'), 'utf8')).length, 5);
 });
 
+test('lists reports with their titles, and works when there are none', async () => {
+  assert.deepEqual(await (await fetch(`${base}/api/reports`)).json(), {reports: [], sources: [], decisions: []});
+  await mkdir(join(root, 'reports')); await writeFile(join(root, 'reports', '01-a.md'), '# Tiến độ\n\nXong');
+  const {reports} = await (await fetch(`${base}/api/reports`)).json();
+  assert.equal(reports[0].title, 'Tiến độ'); assert.equal(reports[0].id, '01-a');
+});
+
 test('does not serve files outside the public folders', async () => {
   for (const path of ['/games/../.env', '/games/%2e%2e/.env', '/games/.env', '/games/..%2f..%2f.env', '/.env', '/web/server.mjs']) assert.notEqual(await raw(path), 200, path);
 });
