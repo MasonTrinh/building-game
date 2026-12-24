@@ -1,0 +1,727 @@
+{
+  "id": "arcade-reflex",
+  "nameVi": "Arcade phản xạ",
+  "nameEn": "Arcade reflex",
+  "summaryVi": "Game chỉ có một hai thao tác, bắt người chơi phản ứng ngay, càng lúc càng gấp. Một ván ngắn, thua là chơi lại liền để phá điểm cũ. Ví dụ dễ hình dung nhất: Flappy Bird, chạm để chim vỗ cánh, đụng ống là thua.",
+  "feelings": [
+    {
+      "textVi": "Căng rồi được thở, rồi lại căng. Người làm Pac-Man cho ma tấn công từng đợt rồi tản ra, vì bị vây liên tục sẽ làm người chơi nản.",
+      "sourceIds": [
+        "iwatani-paw"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "“Thêm ván nữa.” Bài chấm của IGN về Canabalt nói game khiến người ta thật sự muốn chơi lại, rồi lại chơi lại.",
+      "sourceIds": [
+        "wiki-canabalt"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Lo sợ mà phấn khích. Người làm Canabalt nói yếu tố ngẫu nhiên dùng đúng cách đưa người chơi vào trạng thái “xử lý khủng hoảng”: ngoài đời thì mệt, trong game thì vui.",
+      "sourceIds": [
+        "saltsman-master"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Vừa tức vừa buồn cười khi thua. Người làm Flappy Bird cố ý làm cú chết hài hước, vì biết người chơi sẽ chết rất nhiều.",
+      "sourceIds": [
+        "rs-flappy"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Thấy tay mình giỏi lên. Người làm Super Hexagon quan tâm tới việc lặp lại động tác như luyện tập; người phỏng vấn so nó với tập nhạc.",
+      "sourceIds": [
+        "cavanagh-heart"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Thua thì thấy lỗi do mình, không phải do game, nên mới chịu chơi lại.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "coreLoop": {
+    "stepsVi": [
+      "Thấy nguy hiểm đang tới",
+      "Phản ứng ngay bằng một hoặc hai thao tác",
+      "Sống thêm vài giây hoặc ăn thêm điểm",
+      "Game nhanh hơn, đông hơn hoặc chật hơn",
+      "Sai thì thua, thấy điểm của mình so với kỷ lục",
+      "Chơi lại gần như ngay lập tức"
+    ],
+    "claims": [
+      {
+        "textVi": "Super Hexagon: xoay trái hoặc phải để lọt qua khe hở, sai là chơi lại màn từ đầu; mục tiêu là sống lâu hơn kỷ lục của chính mình, càng lâu càng khó.",
+        "sourceIds": [
+          "wiki-hexagon"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Flappy Bird: chim tự bay sang phải và tự rơi, chạm màn hình thì bay lên; qua một cặp ống được một điểm, đụng ống hoặc đất là hết ván.",
+        "sourceIds": [
+          "wiki-flappy"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Rắn săn mồi: ăn thì dài ra, mà càng dài càng dễ đụng chính mình. Phần thưởng cũng chính là thứ làm game khó lên.",
+        "sourceIds": [
+          "wiki-snake"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Breakout: bóng nhanh dần sau 4 và 12 lần đỡ, và khi chạm hàng gạch cam, đỏ; thanh đỡ còn bị thu nhỏ một nửa khi bóng phá qua hàng đỏ và chạm tường trên.",
+        "sourceIds": [
+          "wiki-breakout"
+        ],
+        "status": "có nguồn"
+      }
+    ]
+  },
+  "mustHaveSigns": [
+    {
+      "signVi": "Cả trò chỉ dùng một hoặc hai loại thao tác",
+      "howToCheckVi": "Liệt kê mọi việc người chơi làm được. Đi bốn hướng trong Pac-Man tính là một loại (đổi hướng). Từ ba loại trở lên là không đạt.",
+      "points": 3,
+      "whyPointsVi": "Bắt buộc, nhưng nhiều thể loại khác cũng ít nút (ví dụ game bấm liên tục cho số tăng), nên dấu hiệu này một mình chưa đủ phân biệt."
+    },
+    {
+      "signVi": "Phải phản ứng gần như ngay, không kịp dừng lại lên kế hoạch",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: người chơi đứng yên vài giây giữa ván thì có gặp nguy không? Có là đạt; vẫn an toàn và nghĩ thoải mái được là không đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì bỏ tay khỏi nút giữa ván để kiểm lại.",
+      "points": 4,
+      "whyPointsVi": "Điểm cao nhất vì đây là chỗ tách thể loại này khỏi giải đố, xếp khối và chiến thuật: khó vì tay và mắt, không phải vì tính toán."
+    },
+    {
+      "signVi": "Sai một nhịp là thua hoặc mất mạng, hoặc mọi thứ nhanh lên, đông lên, chật lại dần",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi hai câu: sai một lần có thua hoặc mất mạng không? Về sau có nhanh hơn, đông hơn hoặc chật hơn không? Chỉ cần một câu trả lời có là đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì cố tình sai một lần, rồi so giây đầu với phút sau.",
+      "points": 3,
+      "whyPointsVi": "Tạo ra áp lực, thiếu nó thì thao tác nhanh cũng vô nghĩa. Thấp hơn dấu hiệu phản ứng vì nhiều game hành động khác cũng có."
+    }
+  ],
+  "commonSigns": [
+    {
+      "signVi": "Có điểm hoặc kỷ lục để tự phá",
+      "points": 1,
+      "whyPointsVi": "Rất hay gặp nhưng chỉ là cách tính thành tích, thể loại khác cũng có.",
+      "sourceIds": [
+        "wiki-hexagon",
+        "wiki-canabalt"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Thua xong chơi lại rất nhanh",
+      "points": 1,
+      "whyPointsVi": "Giúp đỡ nản khi thua nhiều, nhưng máy arcade bỏ xu ngày xưa không cần có.",
+      "sourceIds": [
+        "cavanagh-primal"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Màn chơi hoặc vật cản sinh ngẫu nhiên, không học thuộc được",
+      "points": 1,
+      "whyPointsVi": "Hay gặp ở game chạy mãi như Canabalt, nhưng Breakout có tường gạch cố định vẫn thuộc thể loại này.",
+      "sourceIds": [
+        "wiki-canabalt",
+        "saltsman-tip"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Một ván chỉ dài từ vài giây tới vài phút",
+      "points": 1,
+      "whyPointsVi": "Hệ quả của việc dễ thua; không bắt buộc vì người giỏi có thể chơi rất lâu.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "confusedWith": [
+    {
+      "id": "platformer",
+      "howToTellVi": "Tự điều khiển cả đi lẫn nhảy qua địa hình như Super Mario là nhảy vượt chướng ngại. Nhân vật tự chạy, mình chỉ bấm một nút như Canabalt là arcade. Wikipedia xếp game chạy mãi vào nhánh của nhảy vượt chướng ngại (nguồn: wiki-endless-runner); ở đây ta chọn theo việc tay phải làm."
+    },
+    {
+      "id": "tile-matching",
+      "howToTellVi": "Thua vì tay chậm là arcade. Thua vì xếp dở làm đầy bảng như Tetris là xếp và ghép khối."
+    },
+    {
+      "id": "typing",
+      "howToTellVi": "Bấm một hai nút là arcade. Phải gõ trọn từ là gõ chữ."
+    }
+  ],
+  "goodExamples": [
+    {
+      "title": "Pac-Man",
+      "year": 1980,
+      "url": "https://en.wikipedia.org/wiki/Pac-Man",
+      "whatItDoesVi": "Chạy trong mê cung ăn hết chấm, né bốn con ma. Ăn viên lớn thì được đuổi ngược lại ma trong vài giây.",
+      "whyItWorked": [
+        {
+          "textVi": "Bốn con ma đuổi theo bốn kiểu khác nhau. Người thiết kế nói nếu tất cả nối đuôi nhau đuổi thì sẽ chán và nhạt.",
+          "sourceIds": [
+            "iwatani-paw"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Ma đánh theo đợt, về sau các đợt nghỉ ngắn dần nên ma tấn công dày hơn: khó lên mà vẫn có nhịp thở.",
+          "sourceIds": [
+            "iwatani-paw"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Có lúc đổi vai từ bị săn thành đi săn. Người thiết kế cho rằng chính cảm giác lật ngược đó là một lý do game được yêu thích.",
+          "sourceIds": [
+            "iwatani-gi"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Dễ học: chỉ có bốn hướng, hình dễ thương, hợp cả người ít chơi game.",
+          "sourceIds": [
+            "iwatani-gi"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Tính năng nào thử thấy không vui hoặc không làm game có thêm chiều sâu thì bỏ.",
+          "sourceIds": [
+            "iwatani-paw"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Flappy Bird",
+      "year": 2013,
+      "url": "https://en.wikipedia.org/wiki/Flappy_Bird",
+      "whatItDoesVi": "Chạm màn hình để chim vỗ cánh, bay qua khe giữa các cặp ống.",
+      "whyItWorked": [
+        {
+          "textVi": "Chỉ có hai thứ, con chim và ống. Người làm cố ý không thêm yếu tố mới khi chơi lâu.",
+          "sourceIds": [
+            "rs-flappy"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Làm cho người bận rộn chơi một tay, ví dụ tay kia nắm tay vịn tàu; chạm chỗ nào cũng được.",
+          "sourceIds": [
+            "rs-flappy"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Bản đầu dễ hơn nhiều, người làm thấy chán nên siết độ khó lại.",
+          "sourceIds": [
+            "wiki-flappy"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Cú chết được chăm chút: thử nhiều kiểu, chọn cú cắm mặt và tiếng đập kiểu phim võ để gây cười.",
+          "sourceIds": [
+            "rs-flappy"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Lưu ý: thành công này có phần khó giải thích. Game ra tháng 5/2013, gần như không ai để ý, tới đầu 2014 mới bùng nổ. Giới phê bình chỉ cho điểm trung bình 52/100.",
+          "sourceIds": [
+            "wiki-flappy",
+            "rs-flappy"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Breakout",
+      "year": 1976,
+      "url": "https://en.wikipedia.org/wiki/Breakout_(video_game)",
+      "whatItDoesVi": "Di chuyển thanh đỡ để bóng không rơi, bóng nảy lên phá gạch.",
+      "whyItWorked": [
+        {
+          "textVi": "Biến Pong, vốn cho hai người, thành trò một người chơi: thay đối thủ bằng bức tường gạch.",
+          "sourceIds": [
+            "wiki-breakout"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Gạch càng ở trên càng nhiều điểm (1 tới 7), và phá tới đó thì bóng cũng nhanh hơn: thưởng lớn đi cùng nguy hiểm lớn.",
+          "sourceIds": [
+            "wiki-breakout"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nằm trong năm game thùng thu tiền cao nhất năm 1976 ở Mỹ và Nhật.",
+          "sourceIds": [
+            "wiki-breakout"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Bức tường vơi dần cho người chơi thấy ngay mình đã làm được bao nhiêu.",
+          "sourceIds": [],
+          "status": "chưa kiểm"
+        }
+      ]
+    },
+    {
+      "title": "Super Hexagon",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/Super_Hexagon",
+      "whatItDoesVi": "Xoay một mũi tên quanh hình lục giác, lách qua khe của những bức tường đang ập vào.",
+      "whyItWorked": [
+        {
+          "textVi": "Chết liên tục nhưng chơi lại rất nhanh, nên đỡ bực.",
+          "sourceIds": [
+            "cavanagh-primal"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Phần lớn thời gian làm game là chỉnh từng chút rồi chơi lại, không phải thêm tính năng.",
+          "sourceIds": [
+            "cavanagh-primal"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Hình tối giản có chủ đích, dùng hình học đơn giản; bản cuối trông gần giống bản thử.",
+          "sourceIds": [
+            "cavanagh-heart"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Điểm trung bình của giới phê bình là 86/100 (iOS) và 88/100 (Windows).",
+          "sourceIds": [
+            "wiki-hexagon"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Canabalt",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Canabalt",
+      "whatItDoesVi": "Nhân vật tự chạy ngày càng nhanh trên mái nhà, người chơi chỉ bấm một nút để nhảy.",
+      "whyItWorked": [
+        {
+          "textVi": "Mỗi tòa nhà được sinh ra theo tốc độ đang chạy, nên cú nhảy luôn làm được mà vẫn khó vừa phải.",
+          "sourceIds": [
+            "saltsman-tip"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Đâm vào thùng thì bị chậm lại chứ không chết: một lỗi nhỏ đổi tình huống thay vì kết thúc ván.",
+          "sourceIds": [
+            "wiki-canabalt",
+            "saltsman-tip"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Cắt bớt từ ý tưởng lớn hơn: bỏ nước lũ, bỏ leo trèo, chỉ giữ phần làm được.",
+          "sourceIds": [
+            "saltsman-tip"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Độ khó được chỉnh bằng cách tự chơi, đưa bạn bè thẳng tính chơi, rồi đưa mẹ, người rất kém game, chơi.",
+          "sourceIds": [
+            "saltsman-master"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    }
+  ],
+  "failedExamples": [
+    {
+      "title": "Gravity Hook HD (bản đầu trên iPhone)",
+      "year": 2010,
+      "url": "https://en.wikipedia.org/wiki/Gravity_Hook",
+      "whatHappenedVi": "Người làm cho game chậm lại để dễ chơi hơn. Kết quả ngược lại: không ai học được cách chơi vì không nhận ra lúc nào mình đã móc trúng. Sau bản cập nhật, nhiều nhận xét nói chế độ cũ, vốn khó hơn, lại dễ với đa số. Anh thừa nhận gần như không đưa người bình thường chơi thử. Đây là vấp váp do chính tác giả kể, không phải game thất bại hoàn toàn.",
+      "lessonVi": "Chậm hơn chưa chắc dễ hơn. Người chơi cần thấy rõ ngay mỗi cú bấm trúng hay trượt. Cho người lạ chơi thử trước khi tin vào suy luận.",
+      "sourceIds": [
+        "saltsman-pocket",
+        "wiki-gravityhook"
+      ]
+    },
+    {
+      "title": "Pac-Man (bản Atari 2600)",
+      "year": 1982,
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_(Atari_2600_video_game)",
+      "whatHappenedVi": "Bán hơn 8 triệu bản nhưng bị giới phê bình chê nặng về hình, tiếng và việc không giống bản gốc. Máy yếu nên bốn con ma phải thay phiên nhau hiện lên: cứ bốn khung hình thì mỗi con chỉ hiện một lần, nên bị nhấp nháy. Tới hè 1982 sức mua chậm lại và còn nhiều hàng tồn. Vậy là thất bại về chất lượng, không phải về số bán.",
+      "lessonVi": "Giữ đúng luật chưa đủ: thứ nguy hiểm phải luôn nhìn rõ. Bán được nhờ tên tuổi không chứng minh game hay.",
+      "sourceIds": [
+        "wiki-pacman2600"
+      ]
+    }
+  ],
+  "ui": [
+    {
+      "textVi": "Nhân vật phải nổi hẳn khỏi nền. Nhân vật Canabalt mặc đồ đen để tách khỏi nền xám.",
+      "sourceIds": [
+        "wiki-canabalt"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Càng ít giao diện càng tốt. Người làm Canabalt coi việc game gần như “không có giao diện” là điều quan trọng, và muốn game cuốn ngay từ đầu vì người chơi có thể bỏ đi sau 5 giây.",
+      "sourceIds": [
+        "saltsman-master"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Màn hình thua có thể kiêm luôn phần thưởng: Flappy Bird tặng huy chương ở mốc 10, 20, 30 và 40 điểm.",
+      "sourceIds": [
+        "wiki-flappy"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Hiệu ứng khi bấm (rung, hạt bay, tiếng động) nên đủ rõ nhưng không quá đà. Một nghiên cứu lớn được bài tổng hợp này dẫn lại cho thấy mức vừa và cao tốt hơn cả mức không có lẫn mức quá đà. Nghiên cứu đó làm trên game nhập vai hành động, chưa chắc đúng y như vậy với arcade.",
+      "sourceIds": [
+        "gamefeel-survey"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Lúc chơi chỉ nên hiện điểm; kỷ lục và nút chơi lại để ở màn thua.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "storytelling": [
+    {
+      "textVi": "Thường không cần cốt chuyện. Một bài chấm Canabalt nói làm tốt một ý đơn giản khiến việc thiếu chuyện không còn quan trọng.",
+      "sourceIds": [
+        "wiki-canabalt"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Nếu có thì chỉ gợi. Người làm Canabalt cho thấy phần thú vị nhất của thế giới rồi để người chơi tự tưởng tượng phần còn lại.",
+      "sourceIds": [
+        "saltsman-tip"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Phim mở đầu có thể cản trở: người làm Canabalt từng thiết kế một đoạn phim mở đầu rồi bỏ, vì nó cản phần chính.",
+      "sourceIds": [
+        "wiki-canabalt"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Pac-Man chèn cảnh hài ngắn giữa các màn để người chơi bớt căng.",
+      "sourceIds": [
+        "wiki-pacman"
+      ],
+      "status": "có nguồn"
+    }
+  ],
+  "controls": [
+    {
+      "textVi": "Trên điện thoại, chạm ở đâu cũng được là đơn giản nhất: Flappy Bird và Canabalt đều làm vậy.",
+      "sourceIds": [
+        "rs-flappy",
+        "saltsman-pocket"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Với game di chuyển, một cần bốn hướng là đủ: Pac-Man chỉ có lên, xuống, trái, phải.",
+      "sourceIds": [
+        "pacman-dossier"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Cho phép bấm rẽ sớm. Trong Pac-Man, bấm rẽ trước khi tới góc giúp kéo xa ma một chút: điều khiển đơn giản vẫn có chỗ để giỏi lên.",
+      "sourceIds": [
+        "pacman-dossier"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Trên trình duyệt nên nhận cả phím cách, chuột và chạm, và phản ứng ngay lúc nhấn xuống chứ không đợi nhả ra.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "difficultyForAiUser": {
+    "levelVi": "Dễ làm ra bản chạy được, khó làm cho hay",
+    "easyPartsVi": [
+      "Ít luật, một màn hình, không cần cốt chuyện",
+      "Hình khối đơn giản là đủ để thử",
+      "Một ván ngắn nên thử được nhiều lần trong vài phút"
+    ],
+    "hardPartsVi": [
+      "Chỉnh tốc độ, trọng lực, khoảng cách: AI không cảm được tay, bạn phải tự chơi rồi nói lại",
+      "Làm cho mỗi lần thua đều thấy công bằng",
+      "Có một ý riêng: loại này rất dễ thành bản sao của Flappy Bird hay rắn săn mồi",
+      "Giữ được hứng thú sau 10 ván mà không nhồi thêm tính năng"
+    ],
+    "status": "đoán"
+  },
+  "commonMistakes": [
+    {
+      "mistakeVi": "Áp lực đều đều không có lúc nghỉ",
+      "effectOnPlayerVi": "Căng thẳng và nản.",
+      "howToSpotVi": "Ghi lại một phút chơi: không có đoạn nào nhẹ hơn đoạn trước là dính lỗi.",
+      "sourceIds": [
+        "iwatani-paw"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Mọi kẻ địch hành xử giống nhau",
+      "effectOnPlayerVi": "Chơi thấy nhạt và chán.",
+      "howToSpotVi": "Che màu và hình đi: nếu không phân biệt được kẻ địch qua cách di chuyển là dính lỗi.",
+      "sourceIds": [
+        "iwatani-paw"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Bấm mà không rõ trúng hay trượt",
+      "effectOnPlayerVi": "Không học được từ lỗi, tưởng game hỏng.",
+      "howToSpotVi": "Cho người chưa chơi thử vài ván rồi hỏi vì sao vừa thua. Không trả lời được là dính lỗi.",
+      "sourceIds": [
+        "saltsman-pocket"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Hiệu ứng phủ kín màn hình",
+      "effectOnPlayerVi": "Khó hiểu đâu là thứ quan trọng.",
+      "howToSpotVi": "Chụp màn hình lúc rối nhất, đưa người khác chỉ nhân vật và thứ nguy hiểm. Chậm hoặc sai là dính lỗi.",
+      "sourceIds": [
+        "gamefeel-survey"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Vật cản ngẫu nhiên tạo ra tình huống không thể qua",
+      "effectOnPlayerVi": "Thua oan, mất lòng tin (ảnh hưởng này là suy luận, nguồn chỉ nói cách tránh lỗi).",
+      "howToSpotVi": "Cho máy sinh thật nhiều đoạn và kiểm từng đoạn có lối qua ở tốc độ đó không. Canabalt sinh nhà theo tốc độ chạy để tránh việc này.",
+      "sourceIds": [
+        "saltsman-tip"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Chơi lại phải qua nhiều bước (bảng điểm, xác nhận, đếm ngược)",
+      "effectOnPlayerVi": "Đứt mạch “thêm ván nữa”.",
+      "howToSpotVi": "Đếm số lần bấm và số giây từ lúc thua tới lúc điều khiển lại được.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "aiSlopVersion": {
+    "descriptionVi": "Một bản Flappy Bird hoặc né vật rơi thay da: phi thuyền neon trên nền tím, vật cản rơi ngẫu nhiên, tốc độ cộng dần đều, thêm cửa hàng và vật phẩm. Chơi một phút là đã thấy hết. Bản sao kiểu này có thật: lúc cao điểm có hơn 60 bản nhái Flappy Bird lên App Store mỗi ngày, và cả Apple lẫn Google đã từ chối game có chữ “Flappy” trong tên (nguồn: wiki-flappy). Các dấu hiệu dưới đây là nhận định của người viết, chưa kiểm.",
+    "tellsVi": [
+      "Tả game bằng một câu thì trùng y câu tả Flappy Bird, rắn săn mồi hay Breakout, chỉ khác hình",
+      "Độ khó chỉ là một con số tốc độ tăng đều; giây 60 giống giây 10, chỉ nhanh hơn",
+      "Vật cản rơi ở vị trí ngẫu nhiên hoàn toàn: lúc trống trơn, lúc không có lối qua",
+      "Có khiên, nam châm, làm chậm, nhân đôi điểm, tiền xu, cửa hàng trang phục trong khi thao tác chính chưa hay",
+      "Nền chuyển màu tím xanh, viền phát sáng, hạt bay khắp nơi, vật nguy hiểm và vật trang trí sáng như nhau",
+      "Mọi cú chết giống nhau: màn tối đi, chữ GAME OVER, bảng điểm, nút Play Again",
+      "Đứng yên một góc hoặc bấm đều tay vẫn sống lâu",
+      "Vùng va chạm to hơn hình: chưa chạm mà đã chết"
+    ],
+    "insteadVi": [
+      "Bắt đầu từ một thao tác có cái giá riêng, ví dụ trong rắn săn mồi, ăn làm mình dài ra và khó hơn",
+      "Độ khó đổi kiểu tình huống theo đợt, có đoạn nghỉ, không chỉ tăng tốc",
+      "Mỗi loại nguy hiểm di chuyển một kiểu, nhìn là đoán được",
+      "Sinh vật cản từ các đoạn đã chắc chắn có lối qua ở tốc độ đó",
+      "Không vật phẩm, không cửa hàng ở bản đầu",
+      "Một màu dành riêng cho thứ gây chết, nền thật trầm",
+      "Chăm cho cú chết: thấy rõ vì sao chết, rồi vào ván mới ngay"
+    ],
+    "status": "chưa kiểm"
+  },
+  "firstPrototype": {
+    "buildVi": [
+      "Một màn hình, hình khối đơn giản, một thao tác duy nhất",
+      "Một loại nguy hiểm, sau đó thêm loại thứ hai di chuyển khác hẳn",
+      "Độ khó theo đợt: căng, nghỉ, căng hơn. Mọi con số ghi là đoán",
+      "Phản hồi rõ khi bấm, khi suýt chết và khi chết",
+      "Điểm, kỷ lục, và bấm một lần là chơi lại",
+      "Thanh chỉnh tốc độ, trọng lực, khoảng cách ngay trên trang để thử nhanh",
+      "Ghi lại thời gian sống từng ván và chết vì gì"
+    ],
+    "leaveOutVi": [
+      "Cốt chuyện, nhiều nhân vật, cảnh mở đầu",
+      "Vật phẩm, tiền xu, cửa hàng, nhiệm vụ hằng ngày",
+      "Bảng xếp hạng trên mạng",
+      "Nhiều màn hoặc nhiều chế độ",
+      "Hình đẹp và nhạc riêng"
+    ],
+    "questionToAnswerVi": "Sau khi thua ván thứ năm, người chơi có tự bấm chơi lại mà không cần ai nhắc, và có nói được vì sao mình vừa thua không?"
+  },
+  "sources": [
+    {
+      "id": "iwatani-paw",
+      "title": "Phỏng vấn Toru Iwatani, trích sách Programmers at Work (Susan Lammers, 1986), bản đăng lại",
+      "url": "https://www.oocities.org/siliconvalley/heights/5874/iwatani.htm",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Ma có tính cách riêng, tấn công theo đợt rồi tản; các đợt dày dần; tính năng không vui thì bỏ."
+    },
+    {
+      "id": "iwatani-gi",
+      "title": "Game Informer: Pac-Man's Creator On The Legacy, Pizza, And The Future (2020)",
+      "url": "https://www.gameinformer.com/index.php/classic/2020/06/19/pac-mans-creator-on-the-legacy-pizza-and-the-future",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Hình dễ thương, dễ học, bốn hướng; lật ngược đuổi ma rất đã."
+    },
+    {
+      "id": "pacman-dossier",
+      "title": "Game Developer: The Pac-Man Dossier",
+      "url": "https://www.gamedeveloper.com/design/the-pac-man-dossier",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Cần bốn hướng; bấm rẽ sớm ở góc giúp kéo xa ma."
+    },
+    {
+      "id": "wiki-pacman",
+      "title": "Wikipedia: Pac-Man",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bốn kiểu ma, độ khó tăng, cảnh hài giữa màn để giảm căng."
+    },
+    {
+      "id": "wiki-pacman2600",
+      "title": "Wikipedia: Pac-Man (Atari 2600)",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_(Atari_2600_video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bán hơn 8 triệu bản, bị chê nặng, ma nhấp nháy, tồn hàng hè 1982."
+    },
+    {
+      "id": "rs-flappy",
+      "title": "Rolling Stone: The Flight of the Birdman (2014)",
+      "url": "https://www.rollingstone.com/culture/culture-news/the-flight-of-the-birdman-flappy-bird-creator-dong-nguyen-speaks-out-112457/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Chơi một tay, chỉ chim và ống, trọng lực mạnh, cú chết gây cười, lúc ra mắt không ai để ý."
+    },
+    {
+      "id": "wiki-flappy",
+      "title": "Wikipedia: Flappy Bird",
+      "url": "https://en.wikipedia.org/wiki/Flappy_Bird",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Luật chơi, huy chương, bản đầu dễ hơn, điểm 52/100, làn sóng bản nhái."
+    },
+    {
+      "id": "wiki-breakout",
+      "title": "Wikipedia: Breakout",
+      "url": "https://en.wikipedia.org/wiki/Breakout_(video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Tốc độ bóng, thanh đỡ thu nhỏ, điểm theo màu gạch, doanh thu 1976."
+    },
+    {
+      "id": "wiki-snake",
+      "title": "Wikipedia: Snake (video game genre)",
+      "url": "https://en.wikipedia.org/wiki/Snake_(video_game_genre)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Ăn thì dài ra, càng dài càng dễ tự đụng."
+    },
+    {
+      "id": "wiki-hexagon",
+      "title": "Wikipedia: Super Hexagon",
+      "url": "https://en.wikipedia.org/wiki/Super_Hexagon",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Luật chơi, sai là làm lại, khó dần, điểm phê bình."
+    },
+    {
+      "id": "cavanagh-heart",
+      "title": "Game Developer: Terry Cavanagh and the heart of Super Hexagon",
+      "url": "https://www.gamedeveloper.com/design/terry-cavanagh-and-the-heart-of-i-super-hexagon-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Hình tối giản có chủ đích; lặp lại như luyện tập."
+    },
+    {
+      "id": "cavanagh-primal",
+      "title": "Game Developer: There's something primal about Super Hexagon",
+      "url": "https://www.gamedeveloper.com/business/there-s-something-primal-about-i-super-hexagon-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Chơi lại nhanh giúp đỡ bực; phần lớn thời gian là chỉnh và chơi lại."
+    },
+    {
+      "id": "wiki-canabalt",
+      "title": "Wikipedia: Canabalt",
+      "url": "https://en.wikipedia.org/wiki/Canabalt",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Một nút, tự chạy nhanh dần, bỏ phim mở đầu, nhân vật mặc đồ đen, trích các bài chấm."
+    },
+    {
+      "id": "wiki-endless-runner",
+      "title": "Wikipedia: Endless runner",
+      "url": "https://en.wikipedia.org/wiki/Endless_runner",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Xếp game chạy mãi là một nhánh của game nhảy vượt chướng ngại."
+    },
+    {
+      "id": "saltsman-tip",
+      "title": "Game Developer: The Tip of the Iceberg (Canabalt và Capsule)",
+      "url": "https://www.gamedeveloper.com/design/the-tip-of-the-iceberg-storytelling-and-reactive-design-in-i-canabalt-i-and-i-capsule-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Nhà sinh theo tốc độ, luôn nhảy qua được; cắt nhỏ ý tưởng; chỉ gợi chuyện."
+    },
+    {
+      "id": "saltsman-master",
+      "title": "Game Developer: Lessons from a master, Adam Saltsman",
+      "url": "https://www.gamedeveloper.com/design/lessons-from-a-master-adam-saltsman",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Cách chỉnh độ khó, vai trò ngẫu nhiên, gần như không có giao diện."
+    },
+    {
+      "id": "saltsman-pocket",
+      "title": "Pocket Gamer: phỏng vấn Adam Saltsman",
+      "url": "https://www.pocketgamer.com/gravity-hook-hd/canabalt-creator-adam-saltsman-talks-indie-games-learning-curves-and-30-hour-ipa",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Làm chậm Gravity Hook khiến không ai học được; Canabalt chạm đâu cũng được."
+    },
+    {
+      "id": "wiki-gravityhook",
+      "title": "Wikipedia: Gravity Hook",
+      "url": "https://en.wikipedia.org/wiki/Gravity_Hook",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bản gốc 2008, bản HD 2010."
+    },
+    {
+      "id": "gamefeel-survey",
+      "title": "Designing Game Feel: A Survey (arXiv 2011.09201)",
+      "url": "https://ar5iv.arxiv.org/html/2011.09201",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Hiệu ứng vừa và cao tốt hơn không có hoặc quá đà; quá nhiều thì khó thấy cái quan trọng."
+    }
+  ],
+  "unverified": [
+    "Mọi mục ghi “chưa kiểm” ở trên, gồm toàn bộ dấu hiệu nhận ra bản AI slop: rút từ suy luận, chưa đối chiếu với bản thử thật.",
+    "Điểm của từng dấu hiệu là trọng số người viết tự chọn, chưa thử trên ý tưởng nào.",
+    "Cách phân biệt với thể loại dễ nhầm lấy từ danh sách bước 1; ví dụ Super Mario và Tetris theo hiểu biết chung, chưa mở nguồn.",
+    "Phỏng vấn Iwatani 1986 đọc từ một trang cá nhân đăng lại, chưa so với sách gốc.",
+    "Các mục “cách phát hiện” trong lỗi hay gặp là đề xuất của người viết. Nguồn nói về lỗi; ảnh hưởng tới người chơi có chỗ là suy luận.",
+    "Chưa mở được bài tường thuật buổi nói chuyện của Cavanagh (2012) và buổi mổ xẻ Canabalt ở GDC 2010 trên Engadget; không dùng làm nguồn."
+  ]
+}

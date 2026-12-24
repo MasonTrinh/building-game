@@ -1,0 +1,753 @@
+{
+  "id": "card",
+  "nameVi": "Đánh bài / xây bộ bài",
+  "nameEn": "Card game",
+  "summaryVi": "Người chơi có một bộ bài, mỗi lượt chỉ cầm vài lá và phải tính cách dùng tốt nhất. Lá sau đến ngẫu nhiên, nhưng người chơi biết trong bộ bài có gì nên vẫn tính trước được. Hồ sơ này nghiêng về kiểu chơi một mình, vừa chơi vừa xây bộ bài (như Slay the Spire, Balatro), vì kiểu đấu với người khác (như Hearthstone) còn cần đủ đông người chơi.",
+  "feelings": [
+    {
+      "textVi": "Sướng khi các lá ăn khớp nhau: người thiết kế Slay the Spire tả niềm vui lúc cả bộ bài chạy trơn tru như một cỗ máy dây chuyền.",
+      "sourceIds": [
+        "sts-igf"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Hồi hộp sau khi bấm đánh: Balatro cố ý không báo trước số điểm, vì tác giả thấy vui hơn khi xếp xong rồi ngồi xem nó chạy mà chưa biết có thắng không.",
+      "sourceIds": [
+        "gmtk"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Khéo xoay xở: mỗi ván bộ bài một khác, phải thích ứng với thứ mình nhận được. Tác giả Slay the Spire thấy ván nào cũng xây y một bộ bài thì khá chán.",
+      "sourceIds": [
+        "sts-pcg"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Thấy mình giỏi lên: Slay the Spire cố ý để tỉ lệ thắng trung bình thấp, và số liệu của họ cho thấy người chơi lâu thì thắng nhiều hơn.",
+      "sourceIds": [
+        "sts-pcg"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Thư thả như xếp bài một mình: Balatro không có máu, không có kẻ địch kiểu thường thấy, vì tác giả muốn nó nhẹ nhàng như giải ô chữ.",
+      "sourceIds": [
+        "bal-sol"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Tức mà vẫn muốn chơi lại: thua vì thiếu đúng một lá thì dễ nghĩ ngay tới ván sau.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "coreLoop": {
+    "stepsVi": [
+      "Rút vài lá từ bộ bài lên tay",
+      "Xem tình huống trước mắt (kẻ địch sắp làm gì, còn thiếu bao nhiêu điểm)",
+      "Chọn lá để đánh trong giới hạn của lượt (năng lượng, số lần đánh)",
+      "Xem kết quả từng lá cộng dồn",
+      "Thắng thì chọn thêm, bỏ hoặc nâng cấp lá",
+      "Vào trận sau khó hơn với bộ bài đã đổi"
+    ],
+    "claims": [
+      {
+        "textVi": "Trong Slay the Spire, mỗi lượt người chơi nhận một tay bài mới và 3 năng lượng. Lá nào cũng có giá, nên không phải lúc nào cũng đánh được hết. Hết lượt, lá chưa đánh bị bỏ đi.",
+        "sourceIds": [
+          "sts-wiki"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Thắng trận trong Slay the Spire thường được chọn một trong ba lá ngẫu nhiên, và được phép không lấy. Nhận quá nhiều lá yếu làm bộ bài loãng, tức là khó rút được lá tốt.",
+        "sourceIds": [
+          "sts-wiki"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Balatro giới hạn số lần đánh và số lần đổi bài mỗi vòng. Hết lượt đánh mà chưa đủ điểm là thua.",
+        "sourceIds": [
+          "bal-wiki"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Dominion cho mỗi người bắt đầu bằng một bộ bài yếu giống nhau rồi mua lá mới. Tác giả cố ý cho lá đầu dở, để lá mua thêm mới là nhân vật chính.",
+        "sourceIds": [
+          "dom-hist"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Có giá cho từng lá làm mỗi lượt thành một bài toán nhỏ: tác giả Slay the Spire thích kiểu phải nghĩ cách dùng tay bài hơn là đánh hết cả tay.",
+        "sourceIds": [
+          "sts-pcg"
+        ],
+        "status": "có nguồn"
+      }
+    ]
+  },
+  "mustHaveSigns": [
+    {
+      "signVi": "Mỗi lượt chỉ chọn trong số lá đang có trên tay hoặc đang mở",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: mỗi lượt có phải chỉ được chọn trong một nhóm nhỏ lá đang cầm hoặc đang mở, và có thứ ngăn không cho dùng tất cả (năng lượng, số lần đánh) không? Nếu lúc nào cũng dùng được mọi chiêu thì không đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì dừng giữa một lượt và đếm số lá được phép chọn.",
+      "points": 25,
+      "whyPointsVi": "Đây là chỗ người chơi ra quyết định. Không bị giới hạn thì lá bài chỉ là nút bấm có hình."
+    },
+    {
+      "signVi": "Lá tới được rút ngẫu nhiên từ một bộ bài",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: lá tới có được rút ngẫu nhiên từ một bộ bài mà người chơi biết trong đó có gì không? Lá hiện ra theo thứ tự cố định thì không đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì chơi lại cùng một trận hai lần: thứ tự lá phải khác nhau, và lá đã rút phải rời khỏi chồng bài.",
+      "points": 20,
+      "whyPointsVi": "Tạo ra may rủi tính trước được. Thấp hơn hai dấu hiệu kia một chút vì phần này dễ làm, có rồi chưa chắc đã vui."
+    },
+    {
+      "signVi": "Các lá đi với nhau cho kết quả khác khi đi lẻ",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: có nêu được ít nhất một cặp lá mà đánh chung cho kết quả khác với đánh riêng từng lá không? Có là đạt; lá nào cũng chỉ cộng dồn là không đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì chọn hai lá, ghi kết quả khi đánh riêng, rồi đánh chung hoặc đổi thứ tự; phải tìm được nhiều cặp như vậy.",
+      "points": 25,
+      "whyPointsVi": "Đây là nguồn vui chính của việc xây bộ bài và cũng là phần bản làm ẩu hay thiếu nhất."
+    }
+  ],
+  "commonSigns": [
+    {
+      "signVi": "Mỗi lá có giá phải trả, ví dụ năng lượng hoặc mana (số điểm được tiêu trong một lượt)",
+      "points": 8,
+      "whyPointsVi": "Cách phổ biến để ép người chơi chọn, nhưng không bắt buộc: Balatro giới hạn bằng số lần đánh.",
+      "sourceIds": [
+        "sts-pcg",
+        "hs-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Sau mỗi trận được chọn một trong vài lá để thêm vào bộ bài",
+      "points": 8,
+      "whyPointsVi": "Rất hay gặp ở kiểu xây bộ bài dần, nhưng xếp bài một mình thì không có.",
+      "sourceIds": [
+        "sts-wiki",
+        "rldeck"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Có cách bỏ bớt lá khỏi bộ bài",
+      "points": 5,
+      "whyPointsVi": "Giúp bộ bài gọn và dễ đoán hơn. Là phần thêm chiều sâu, thiếu vẫn chơi được.",
+      "sourceIds": [
+        "sts-wiki",
+        "rldeck"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Có món giữ lâu dài làm đổi luật cả ván (di vật trong Slay the Spire, lá joker trong Balatro)",
+      "points": 5,
+      "whyPointsVi": "Làm các ván khác hẳn nhau, nhưng là lớp thêm sau khi lá bài đã vui.",
+      "sourceIds": [
+        "sts-pcg",
+        "bal-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Bấm xem được chồng bài còn lại và chồng bài đã bỏ",
+      "points": 4,
+      "whyPointsVi": "Giúp tính trước được. Điểm thấp vì là phần hỗ trợ, không phải cách chơi.",
+      "sourceIds": [
+        "gmtk"
+      ],
+      "status": "có nguồn"
+    }
+  ],
+  "confusedWith": [
+    {
+      "id": "board",
+      "howToTellVi": "Bài giấu và rút ngẫu nhiên là đánh bài; mọi thứ bày ra trên bàn là cờ và board game."
+    },
+    {
+      "id": "gambling",
+      "howToTellVi": "Tính bài để thắng là đánh bài; đặt cược chờ may rủi là cờ bạc."
+    },
+    {
+      "id": "auto-battler",
+      "howToTellVi": "Tự tay đánh từng lá trong trận là đánh bài. Chỉ chuẩn bị đội hình rồi ngồi xem quân tự đánh là game tự đánh (như Teamfight Tactics)."
+    }
+  ],
+  "goodExamples": [
+    {
+      "title": "Slay the Spire",
+      "year": 2019,
+      "url": "https://en.wikipedia.org/wiki/Slay_the_Spire",
+      "whatItDoesVi": "Leo tháp một mình, đánh từng trận theo lượt bằng bài, thắng thì chọn thêm lá.",
+      "whyItWorked": [
+        {
+          "textVi": "Bán hơn 1 triệu bản trong năm đầu mở bán sớm trên Steam.",
+          "sourceIds": [
+            "sts-gdc"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Họ ghi lại từng ván chơi thử. Hai con số quan trọng nhất: lá được chọn bao nhiêu lần khi đưa ra, và lá có mặt bao nhiêu lần trong bộ bài thắng.",
+          "sourceIds": [
+            "sts-data"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Hiện sẵn kẻ địch sắp làm gì. Lúc đầu không hiện, người chơi thử bối rối vì không biết nên dùng lá nào lúc nào. Khi hiện cả con số cụ thể, họ thấy cuốn hơn và nghĩ ra cách chơi mới.",
+          "sourceIds": [
+            "sts-wiki"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nghĩ ra hàng nghìn lá, cắt bỏ phần lớn, rồi chơi thử nhiều năm.",
+          "sourceIds": [
+            "sts-igf"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Chơi một mình nên cho phép các bộ bài rất mạnh, vì không có đối thủ nào phải bực.",
+          "sourceIds": [
+            "sts-igf"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Balatro",
+      "year": 2024,
+      "url": "https://en.wikipedia.org/wiki/Balatro",
+      "whatItDoesVi": "Xếp các tay bài poker để đủ điểm. Mua lá joker để đổi cách tính điểm.",
+      "whyItWorked": [
+        {
+          "textVi": "Hơn 5 triệu bản tính tới tháng 1/2025, do một người phát triển chính.",
+          "sourceIds": [
+            "bal-wiki"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Mượn thứ nhiều người đã biết (bài tây, tên các tay bài poker) để vào game nhanh, dù tác giả không chơi poker.",
+          "sourceIds": [
+            "bal-pcg"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Tự đặt luật: mô tả lá joker không quá 4 dòng và 20 từ. Lá phải dễ hiểu mới được vào game.",
+          "sourceIds": [
+            "bal-gi"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Lúc tính điểm, từng lá lần lượt cộng vào, số nhảy lên kèm âm thanh dồn dập.",
+          "sourceIds": [
+            "gmtk"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Thử công khai khoảng 7 tháng. Lá nào quá mạnh, không ai lấy, hoặc chỉ dùng được trong rất ít trường hợp thì chỉnh lại con số; nhưng thường là bỏ hẳn.",
+          "sourceIds": [
+            "bal-gi"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Hearthstone",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/Hearthstone",
+      "whatItDoesVi": "Hai người đấu nhau bằng bộ 30 lá chuẩn bị trước, mỗi lượt có thêm mana để ra bài.",
+      "whyItWorked": [
+        {
+          "textVi": "Blizzard báo hơn 100 triệu người chơi tính tới tháng 11/2018.",
+          "sourceIds": [
+            "hs-wiki"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Bỏ việc đối thủ chen ngang trong lượt của mình, nên trận đấu qua mạng nhanh gọn hơn.",
+          "sourceIds": [
+            "hs-wiki"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Luật dễ vào, chiều sâu lộ dần khi chơi. Có bộ bài dựng sẵn và dấu hiệu cho biết lá nào đang đánh được.",
+          "sourceIds": [
+            "hs-wiki"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Cho cảm giác bài thật: lá đung đưa trên tay, đập mạnh xuống bàn, bàn rung khi sát thương lớn.",
+          "sourceIds": [
+            "hs-wiki"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Dominion",
+      "year": 2008,
+      "url": "https://en.wikipedia.org/wiki/Dominion_(card_game)",
+      "whatItDoesVi": "Trò bài trên bàn: cả nhóm bắt đầu với bộ bài yếu giống nhau và mua dần lá mới.",
+      "whyItWorked": [
+        {
+          "textVi": "Được coi là trò xây bộ bài đầu tiên và mở ra cả một dòng game.",
+          "sourceIds": [
+            "domw"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Tác giả bỏ hết phần nhiệm vụ và quái, chỉ giữ một ý: xây bộ bài.",
+          "sourceIds": [
+            "dom-hist"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Lá chỉ ghi một con số có sẵn. Bản nháp trước bắt người chơi tự nhân số, và bạn của tác giả vừa tính lâu vừa tính sai.",
+          "sourceIds": [
+            "dom-hist"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Buổi chơi thử đầu chỉ có 10 loại lá, mất cân bằng nặng, mà cả nhóm vẫn rất thích.",
+          "sourceIds": [
+            "dom-hist"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    }
+  ],
+  "failedExamples": [
+    {
+      "title": "Artifact",
+      "year": 2018,
+      "url": "https://en.wikipedia.org/wiki/Artifact_(video_game)",
+      "whatHappenedVi": "Game bài đấu mạng của Valve, do Richard Garfield (cha đẻ Magic: The Gathering) thiết kế. Cách chơi được khen, nhưng bị chê khó học và chê cách thu tiền: game không miễn phí, và lá để xếp bộ bài phải mua bằng tiền. Mất 95% người chơi trong hai tháng, tới giữa 2019 còn khoảng một trăm người chơi cùng lúc. Valve làm lại bản 2.0 rồi dừng hẳn.",
+      "lessonVi": "Luật hay và người thiết kế giỏi vẫn chưa đủ. Người mới cần hiểu nhanh và có mục tiêu ngắn để chơi tiếp: chính Garfield cho rằng thiếu mục tiêu ngắn hạn có thể đã góp phần khiến game bị chấm điểm thấp hàng loạt. Đồng thiết kế Skaff Elias thừa nhận giá tiền không khớp với giá trị người chơi cảm thấy. Nguyên nhân chính xác thì chính họ cũng không chắc.",
+      "sourceIds": [
+        "art-wiki",
+        "art-pcg",
+        "art-gd"
+      ]
+    }
+  ],
+  "ui": [
+    {
+      "textVi": "Với game bài, giao diện gần như chính là game. Người thiết kế giao diện của Hearthstone nói thẳng: \"game của chúng tôi là giao diện\".",
+      "sourceIds": [
+        "hs-ui"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Chữ trên lá là vấn đề giao diện hàng đầu. Tác giả Cultist Simulator nói nhét chi tiết vào ô chú thích hiện khi rê chuột là chưa đủ, và phải xem thử chữ nằm trên lá trông thế nào.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Nhìn tên và hình là đoán được lá làm gì, ví dụ lá tên \"Heroic Strike\" vẽ thanh kiếm đang chém trong SteamWorld Quest.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Hiện ý định của kẻ địch bằng biểu tượng kèm con số ngay trên màn chơi. Bắt bấm vào từng con để xem thì rối khi có nhiều địch.",
+      "sourceIds": [
+        "sts-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Cho xem còn lá nào trong bộ. Balatro thêm phần này sau khi biết nhiều người chơi thử đang phải tự nhẩm đếm.",
+      "sourceIds": [
+        "gmtk"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Người chơi ngồi rất lâu ở màn xếp bộ bài để nghĩ, nên phải coi màn đó là một phần cách chơi, không phải menu phụ.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Lá đang đánh được nên sáng lên, lá thiếu năng lượng nên mờ đi.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "storytelling": [
+    {
+      "textVi": "Có thể kể rất ít mà vẫn thành công: Balatro không có nhân vật chính, dùng hình ảnh và từ ngữ poker để cả game thấy liền một khối.",
+      "sourceIds": [
+        "bal-sol",
+        "bal-pcg"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Kể bằng chính lá bài: Balatro có lá chuối Gros Michel. Khi nó \"tuyệt chủng\" thì lá chuối Cavendish mới xuất hiện, giống chuyện có thật.",
+      "sourceIds": [
+        "bal-gi"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Dùng một thế giới có sẵn để có nhân vật cho lá bài, như Hearthstone dùng thế giới Warcraft.",
+      "sourceIds": [
+        "hs-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Nhiều chuyện chưa cứu được game: Artifact cho từng lá kể thêm chuyện và có lồng tiếng đầy đủ, nhưng vẫn mất người chơi.",
+      "sourceIds": [
+        "art-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Đoạn thoại dài xen giữa các trận dễ làm đứt nhịp, nên để người chơi bỏ qua được.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "controls": [
+    {
+      "textVi": "Lá phải tự về đúng chỗ. Tác giả Cultist Simulator tiếc vì ra mắt mà thiếu phần tự hút lá vào ô, và người chơi phải tự làm bản bổ sung chỉ sau vài ngày.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Theo lượt nên không cần phản xạ nhanh, hợp cả chuột lẫn màn cảm ứng: Slay the Spire và Balatro đều có bản điện thoại.",
+      "sourceIds": [
+        "sts-wiki",
+        "bal-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Để việc chờ đối thủ không kéo dài, Hearthstone đặt giờ cho mỗi lượt.",
+      "sourceIds": [
+        "hs-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Nên cho cả hai cách: kéo thả lá, hoặc bấm chọn lá rồi bấm mục tiêu. Cần chỗ huỷ khi lỡ chọn nhầm.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    },
+    {
+      "textVi": "Nên có nút tăng tốc hoạt cảnh cho người đã quen.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "difficultyForAiUser": {
+    "levelVi": "Dựng bản chơi được: dễ. Làm cho hay: khó.",
+    "easyPartsVi": [
+      "Lá bài chỉ cần khung chữ nhật có tên, giá và một câu",
+      "Chơi theo lượt nên không cần chỉnh phản xạ, va chạm hay hoạt ảnh nhân vật",
+      "Luật viết thành bảng, dễ nhờ AI sửa và kiểm",
+      "Máy có thể tự chơi hàng nghìn ván để tìm lá quá mạnh"
+    ],
+    "hardPartsVi": [
+      "Nghĩ ra lá ăn khớp nhau mà không trùng ý. AI hay cho ra lá chỉ khác con số",
+      "Cân bằng: sửa một lá kéo theo cả nhóm lá",
+      "Biết game có vui không: máy tự chơi chỉ đo được mạnh yếu",
+      "Khi nhiều lá cùng có tác dụng một lúc, phải quyết cái nào tính trước; chỗ này rất dễ sinh lỗi",
+      "Hình vẽ cho cả bộ lá phải cùng một kiểu"
+    ],
+    "status": "đoán"
+  },
+  "commonMistakes": [
+    {
+      "mistakeVi": "Có một cách chơi luôn thắng",
+      "effectOnPlayerVi": "Người chơi lặp lại đúng cách đó và không thử gì khác. Slay the Spire từng sửa lá Dual Wield, làm nó mạnh tới mức nhân bài vô hạn, và tác giả nói điều đó khiến việc chơi thành vô nghĩa.",
+      "howToSpotVi": "Ghi lại bộ bài của các ván thắng. Lá nào có mặt quá thường xuyên thì xem lại.",
+      "sourceIds": [
+        "sts-data"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Có lá không ai thèm lấy",
+      "effectOnPlayerVi": "Mỗi lần chọn thưởng thực ra chỉ còn hai lựa chọn hoặc ít hơn. Tác giả Slay the Spire coi lá hiếm khi được chọn gần như không tồn tại trong game.",
+      "howToSpotVi": "Đếm số lần lá được đưa ra và số lần được chọn.",
+      "sourceIds": [
+        "sts-data"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Thêm nhiều lá để che cách chơi chưa vui",
+      "effectOnPlayerVi": "Càng nhiều thứ phải đọc mà vẫn chán. Tác giả Book of Demons khuyên: vài lá cơ bản đã phải vui, chưa vui thì nghĩ lại từ đầu.",
+      "howToSpotVi": "Chơi thử chỉ với các lá cơ bản. Hỏi người chơi có muốn chơi thêm ván nữa không.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Bắt người chơi tính nhẩm",
+      "effectOnPlayerVi": "Lượt chơi kéo dài và tính sai, như bản nháp trước Dominion.",
+      "howToSpotVi": "Bấm giờ một lượt, và hỏi người chơi đoán kết quả trước khi đánh.",
+      "sourceIds": [
+        "dom-hist"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Đưa quá nhiều luật mới cùng lúc",
+      "effectOnPlayerVi": "Người mới bị ngợp. Đưa quá chậm thì lại chán.",
+      "howToSpotVi": "Đếm số từ khoá mới trong mười phút đầu, và xem người chơi có đọc lại lá nhiều lần không.",
+      "sourceIds": [
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Không cho thấy tình huống cần đối phó",
+      "effectOnPlayerVi": "Người chơi bối rối, không biết lá nào hợp với lúc nào. Slay the Spire gặp đúng chuyện này trước khi hiện ý định kẻ địch.",
+      "howToSpotVi": "Hỏi người chơi: vì sao chọn lá này? Nếu trả lời \"đại thôi\" là lỗi.",
+      "sourceIds": [
+        "sts-wiki"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Chỉ tin số liệu, hoặc chỉ tin lời góp ý",
+      "effectOnPlayerVi": "Số liệu không nói được game có vui không. Người chơi thì giỏi nói lá nào gây khó chịu hơn là lá nào thật sự mạnh yếu.",
+      "howToSpotVi": "Mỗi lần sửa lá, ghi cả số liệu lẫn một câu cảm nhận của người chơi thử.",
+      "sourceIds": [
+        "sts-data",
+        "deck-gd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Thua hoàn toàn do rút bài",
+      "effectOnPlayerVi": "Người chơi thấy thua oan, không phải do mình chơi dở.",
+      "howToSpotVi": "Xem lại ván thua: có lượt nào đánh khác đi thì thắng không?",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "aiSlopVersion": {
+    "descriptionVi": "Một bản sao Slay the Spire mặc áo khác: bản đồ rẽ nhánh, 3 năng lượng, tay 5 lá, chọn một trong ba. Có 60 đến 100 lá, nhưng gần hết là \"gây X sát thương\", \"nhận X giáp\", \"rút X lá\" với con số khác nhau. Lá nào cũng có tranh lộng lẫy, nhưng mỗi tranh một kiểu. Chơi một ván là biết hết, vì cứ đánh lá số to nhất là thắng.",
+    "tellsVi": [
+      "Xếp các lá theo việc chúng làm: quá nửa chỉ khác nhau con số",
+      "Đánh các lá theo thứ tự nào cũng ra cùng kết quả",
+      "Luôn chọn lá số to nhất vẫn thắng đều",
+      "Bỏ hết tranh đi thì không phân biệt được game này với Slay the Spire",
+      "Tranh lệch nhau về nét, ánh sáng, góc nhìn, hoặc hình không ăn nhập với tác dụng của lá",
+      "Tên lá kêu mà rỗng, kiểu \"Đòn Bóng Tối Vĩnh Hằng\", đọc xong không đoán được lá làm gì",
+      "Lá ghi một đằng, game tính một nẻo, hoặc hai hiệu ứng gặp nhau là lỗi",
+      "Đánh một lá xong chỉ thấy số máu đổi, không có nhịp, không có tiếng",
+      "Ba lá thưởng luôn có một lá rõ ràng hơn hẳn, nên không phải lựa chọn",
+      "Kẻ địch chỉ khác nhau lượng máu, không con nào buộc phải đổi cách đánh"
+    ],
+    "insteadVi": [
+      "Bắt đầu bằng một luật lạ của riêng game, nói được trong một câu, rồi mới nghĩ lá phục vụ luật đó",
+      "Làm khoảng 10 đến 15 lá, mỗi lá phải có ít nhất hai lá khác mà đi cùng thì đổi cách dùng (con số này là gợi ý, chưa có nguồn)",
+      "Nghĩ dư rồi cắt mạnh: lá nào bỏ đi không ai tiếc thì bỏ",
+      "Đặt giới hạn chữ cho mỗi lá như Balatro",
+      "Mỗi kẻ địch hoặc mỗi vòng làm khó một kiểu bộ bài khác nhau",
+      "Dùng khung chữ nhật và biểu tượng đồng bộ trước, chỉ làm tranh khi lá đã chốt",
+      "Cho máy đánh kiểu \"luôn chọn số to nhất\". Nếu nó thắng thường xuyên thì thiết kế lại"
+    ],
+    "status": "chưa kiểm"
+  },
+  "firstPrototype": {
+    "buildVi": [
+      "Một màn đánh duy nhất: chồng bài, tay bài, chồng bài bỏ, nút hết lượt",
+      "Khoảng 10 đến 15 loại lá, chỉ có chữ và màu, trong đó có vài cặp ăn khớp rõ ràng",
+      "Một giới hạn mỗi lượt (năng lượng hoặc số lần đánh)",
+      "Ba trận liên tiếp với ba thử thách khác kiểu, hiện rõ điều sắp xảy ra",
+      "Sau mỗi trận chọn một trong ba lá, được phép bỏ qua",
+      "Từng lá kích hoạt lần lượt, có số nhảy và một tiếng động đơn giản",
+      "Tự ghi lại: lá nào được đưa ra, lá nào được chọn, thắng hay thua"
+    ],
+    "leaveOutVi": [
+      "Tranh vẽ cho từng lá",
+      "Đấu với người khác qua mạng",
+      "Cửa hàng bán gói bài hoặc bất kỳ cách thu tiền nào",
+      "Bản đồ rẽ nhánh, nhiều nhân vật, mở khoá giữa các ván",
+      "Cốt truyện và lồng tiếng",
+      "Lá thứ 16 trở đi, cho tới khi 15 lá đầu đã vui"
+    ],
+    "questionToAnswerVi": "Chỉ với chừng 15 lá không tranh, người chơi có tự tìm ra một cặp lá hay, kể lại được nó, và muốn chơi thêm ván nữa để thử cách khác không?"
+  },
+  "sources": [
+    {
+      "id": "sts-data",
+      "title": "How Slay the Spire's devs use data to balance their roguelike deck-builder",
+      "url": "https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Phỏng vấn hai tác giả: ghi lại mọi ván, hai chỉ số chính, chuyện lá Dual Wield, và số liệu không nói được cảm giác."
+    },
+    {
+      "id": "sts-gdc",
+      "title": "GDC Vault: Slay the Spire: Metrics Driven Design and Balance",
+      "url": "https://gdcvault.com/play/1025731/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Chỉ đọc phần giới thiệu bài nói, chưa xem video. Nêu hơn 1 triệu bản trong năm đầu và cách cân bằng theo số liệu."
+    },
+    {
+      "id": "sts-igf",
+      "title": "Road to the IGF: Mega Crit Games' Slay the Spire",
+      "url": "https://www.gamedeveloper.com/game-platforms/road-to-the-igf-mega-crit-games-i-slay-the-spire-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Tác giả nói về nghĩ hàng nghìn lá rồi cắt, thưởng cho cách phối bài hay, và lợi thế của chơi một mình."
+    },
+    {
+      "id": "sts-pcg",
+      "title": "Slay the Spire designer discusses new characters and card game inspirations (PC Gamer)",
+      "url": "https://www.pcgamer.com/slay-the-spire-designer-discusses-new-characters-and-card-game-inspirations/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Vì sao có năng lượng, vì sao phải ép thích ứng, tỉ lệ thắng thấp có chủ ý."
+    },
+    {
+      "id": "sts-wiki",
+      "title": "Slay the Spire (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Slay_the_Spire",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Luật chơi, và quá trình đi tới việc hiện ý định kẻ địch."
+    },
+    {
+      "id": "bal-wiki",
+      "title": "Balatro (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Balatro",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Luật chơi, ngày ra mắt, số bản bán."
+    },
+    {
+      "id": "bal-gi",
+      "title": "Balatro Was Almost Called Joker Poker, And Other Details From Its Creator (Game Informer)",
+      "url": "https://www.gameinformer.com/interview/2024/03/21/balatro-was-almost-called-joker-poker-and-other-details-from-its-creator",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "LocalThunk nói về giới hạn 4 dòng 20 từ, thử 7 tháng, cách bỏ joker, và lá chuối."
+    },
+    {
+      "id": "bal-pcg",
+      "title": "'I don't play poker at all' says solo developer who made the poker roguelike (PC Gamer)",
+      "url": "https://www.pcgamer.com/i-dont-play-poker-at-all-says-solo-developer-who-made-the-poker-roguelike-i-cant-stop-playing/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Dùng poker làm chỗ bám cho người mới, tránh từ ngữ kiểu game thủ."
+    },
+    {
+      "id": "bal-sol",
+      "title": "Balatro dev says solitaire was debatably the most important inspiration (GamesRadar+)",
+      "url": "https://www.gamesradar.com/games/roguelike/balatro-dev-says-solitaire-exists-at-the-peak-of-game-culture-and-was-debatably-the-most-important-inspiration-for-his-poker-roguelike",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Trích blog của tác giả: muốn cảm giác thư thả như xếp bài một mình, không nhân vật, không máu."
+    },
+    {
+      "id": "gmtk",
+      "title": "Balatro's 'Cursed' Design Problem (Game Maker's Toolkit)",
+      "url": "https://gmtk.substack.com/p/balatros-cursed-design-problem",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Vì sao Balatro không báo trước điểm, cách trình diễn lúc tính điểm, và phần xem bộ bài."
+    },
+    {
+      "id": "hs-wiki",
+      "title": "Hearthstone (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hearthstone",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Luật chơi, số người chơi, cách làm giao diện giống bài thật, cách giúp người mới."
+    },
+    {
+      "id": "hs-ui",
+      "title": "Video: Designing an immersive user interface for Hearthstone (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/video-designing-an-immersive-user-interface-for-i-hearthstone-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bài giới thiệu buổi nói GDC 2015 của Derek Sakamoto, có câu \"our game is UI\". Chưa xem video."
+    },
+    {
+      "id": "dom-hist",
+      "title": "The Secret History of Dominion (Donald X. Vaccarino)",
+      "url": "https://dominionstrategy.com/2013/06/24/the-secret-history-of-dominion/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Tác giả kể bản nháp tính quá khó, rút gọn thành xây bộ bài, và buổi thử đầu với 10 loại lá."
+    },
+    {
+      "id": "domw",
+      "title": "Dominion (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dominion_(card_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Ra mắt 2008, là trò xây bộ bài đầu tiên."
+    },
+    {
+      "id": "rldeck",
+      "title": "Roguelike deck-building game (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Roguelike_deck-building_game",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Đặc điểm chung của dòng xây bộ bài dần: chọn lá thưởng, bỏ lá, giữ bộ bài gọn."
+    },
+    {
+      "id": "deck-gd",
+      "title": "Designing for deck-building in video games (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/designing-for-deck-building-in-video-games",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Nhiều nhóm làm game bài chia sẻ: vài lá đã phải vui, chữ trên lá, tự hút lá vào ô, độ khó tăng dần."
+    },
+    {
+      "id": "art-wiki",
+      "title": "Artifact (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Artifact_(video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Mất 95% người chơi trong hai tháng, bị chê khó học và cách thu tiền, dừng phát triển."
+    },
+    {
+      "id": "art-pcg",
+      "title": "Why Artifact failed to take off, according to designer Richard Garfield (PC Gamer)",
+      "url": "https://www.pcgamer.com/why-artifact-failed-to-take-off-according-to-designer-richard-garfield/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Garfield và Elias nói về cách thu tiền, bị chấm điểm thấp hàng loạt, thiếu mục tiêu ngắn hạn."
+    },
+    {
+      "id": "art-gd",
+      "title": "Artifact's pricing and value didn't quite line up, says consulting designer (Game Developer)",
+      "url": "https://www.gamedeveloper.com/game-platforms/-i-artifact-i-s-pricing-and-value-didn-t-quite-line-up-says-consulting-designer",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Skaff Elias: giá và giá trị người chơi cảm thấy không khớp, khó chỉ ra đúng một nguyên nhân."
+    }
+  ],
+  "unverified": [
+    "Cả phần aiSlopVersion là suy luận từ lời các tác giả về lá trùng ý, một cách chơi luôn thắng và chữ trên lá. Không tìm thấy nguồn nào mô tả thẳng bản AI làm ẩu của game bài.",
+    "Số lá 10 đến 15 cho bản thử đầu là gợi ý. Chỗ dựa gần nhất là Dominion chơi thử buổi đầu với 10 loại lá.",
+    "Toàn bộ điểm số là trọng số tự chọn (bắt buộc 70, hay gặp 30), không lấy từ nguồn nào.",
+    "Mức độ khó cho người dùng AI là đoán.",
+    "Các mục “cách phát hiện” (howToSpotVi) và một phần “ảnh hưởng tới người chơi” (effectOnPlayerVi) trong lỗi hay gặp là đề xuất của người viết, trừ chỗ nói rõ một nhóm làm game đã gặp.",
+    "Cách phân biệt với cờ bàn và cờ bạc lấy từ danh sách bước 1; phần phân biệt với game tự đánh và ví dụ Teamfight Tactics theo hiểu biết chung, chưa mở nguồn.",
+    "Hai buổi nói GDC (Slay the Spire, Hearthstone) mới đọc trang giới thiệu, chưa xem video.",
+    "Các ý ghi \"chưa kiểm\": cảm giác tức mà muốn chơi lại, lá sáng hoặc mờ, thoại dài làm đứt nhịp, hai cách chọn lá, nút tăng tốc, thua hoàn toàn do rút bài."
+  ]
+}

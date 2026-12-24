@@ -1,0 +1,794 @@
+{
+  "id": "interactive-story",
+  "nameVi": "Truyện tương tác",
+  "nameEn": "Interactive story",
+  "summaryVi": "Game mà việc chính là đọc hoặc xem một câu chuyện rồi chọn nhân vật sẽ nói gì, làm gì. Chuyện vẫn đi tiếp dù chọn gì, nhưng đi theo hướng khác. Ví dụ: trong Until Dawn, lựa chọn của bạn quyết định ai còn sống tới sáng. Cái khó không nằm ở kỹ thuật mà ở chỗ viết sao cho người chơi quan tâm tới nhân vật và thấy lựa chọn của mình có tác dụng.",
+  "feelings": [
+    {
+      "textVi": "Gắn bó với nhân vật rồi bị thử thách tình cảm đó. Nhóm làm The Walking Dead nói điều quan trọng nhất là ở bên các nhân vật tới khi hiểu họ như người thật, rồi đem sự gắn bó ấy ra thử.",
+      "sourceIds": [
+        "twd-gdc"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Hồi hộp vì phải chọn khi chưa biết hết. Nhóm làm Until Dawn muốn người chơi quyết định dựa trên điều họ nghĩ là mình biết, rồi sau đó mới phát hiện sự thật khác.",
+      "sourceIds": [
+        "ud-interview"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Lo cho nhân vật vì họ chết là chết hẳn. Trong Until Dawn, cả tám người đều có thể sống hoặc chết, chuyện vẫn chạy tiếp khi thiếu họ, và game tự lưu nên không quay lại được.",
+      "sourceIds": [
+        "wiki-until-dawn"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Muốn biết chuyện gì xảy ra nếu chọn khác. David Cage, đạo diễn Detroit: Become Human, nói việc cho xem các nhánh của chuyện đã khiến người chơi chơi lại.",
+      "sourceIds": [
+        "detroit-flowchart"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Vui vì khoảng cách giữa hành động rất nhỏ và hậu quả rất lớn. Trong Reigns, chỉ gạt thẻ sang trái hoặc phải mà có thể đẩy người ta tới chỗ chết hoặc chặn được một cuộc xâm lược.",
+      "sourceIds": [
+        "reigns-pcgamer"
+      ],
+      "status": "có nguồn"
+    }
+  ],
+  "coreLoop": {
+    "stepsVi": [
+      "Đọc hoặc xem một đoạn ngắn, hiểu ai đang cần gì",
+      "Thấy một tình huống buộc phải chọn",
+      "Cân nhắc: được gì, mất gì, nhân vật nào sẽ buồn",
+      "Chọn",
+      "Thấy phản ứng ngay, và có thứ được nhớ lại để dùng về sau",
+      "Sang đoạn tiếp, tình huống đã khác đi một chút"
+    ],
+    "claims": [
+      {
+        "textVi": "80 Days đẩy người chơi đi tiếp bằng những mẩu chuyện rất ngắn. Người làm game ví nó như chơi bài xì dách: cứ rút thêm lá nữa, nhưng mỗi lá làm cùng một lựa chọn trở nên liều hơn.",
+        "sourceIds": [
+          "inkle-igf"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Reigns đặt toàn bộ game quanh một vòng: gạt thẻ, thấy hậu quả, luôn gạt được thẻ tiếp theo.",
+        "sourceIds": [
+          "reigns-pcgamer"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Phần dẫn dắt trước lúc chọn có thể quan trọng hơn cả kết quả. Nhóm The Walking Dead rút ra rằng thêm nhiều nhánh không làm chuyện có ý nghĩa hơn nếu bản thân việc chọn không có ý nghĩa.",
+        "sourceIds": [
+          "twd-gdc"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Có nhiều cách xếp nhánh. Cách để chuyện vẫn quản lý được là tách nhánh rồi nhập lại ở các sự kiện chung, và ghi nhớ lựa chọn cũ để chúng không bị xoá mất tác dụng. Tên tiếng Anh là branch and bottleneck.",
+        "sourceIds": [
+          "ashwell"
+        ],
+        "status": "có nguồn"
+      },
+      {
+        "textVi": "Cách khác là chia chuyện thành nhiều mẩu nhỏ, mỗi mẩu gồm đoạn văn, lựa chọn và kết quả, chỉ mở ra khi đủ điều kiện. Fallen London làm như vậy.",
+        "sourceIds": [
+          "short-qbn"
+        ],
+        "status": "có nguồn"
+      }
+    ]
+  },
+  "mustHaveSigns": [
+    {
+      "signVi": "Đọc hoặc xem rồi chọn chiếm phần lớn thời gian",
+      "howToCheckVi": "Chơi hoặc hình dung 10 phút (số phút này là đoán), ghi mỗi lúc người chơi đang làm gì. Hơn một nửa là đọc, xem, chọn thì đạt. Nếu phần lớn là đánh nhau, giải đố hay đi tìm đồ thì không đạt.",
+      "points": 30,
+      "whyPointsVi": "Cao nhất vì đây là thứ tách thể loại này khỏi mọi thể loại khác. Nhiều game nhập vai cũng có lựa chọn rẽ nhánh, nhưng thời gian chính lại là đánh nhau."
+    },
+    {
+      "signVi": "Có ít nhất hai lựa chọn dẫn tới cảnh hoặc kết khác nhau",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: có ít nhất hai chỗ chọn mà mỗi hướng dẫn tới một cảnh hoặc kết mà hướng kia không thấy không? Chỉ khác một câu trả lời rồi nhập lại ngay thì không tính. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì vẽ sơ đồ các cảnh để đếm.",
+      "points": 25,
+      "whyPointsVi": "Không có nhánh thật thì chỉ là truyện có nút bấm để đọc tiếp. Thấp hơn dấu hiệu đầu vì The Walking Dead rẽ nhánh cốt chính rất ít mà vẫn được khen."
+    },
+    {
+      "signVi": "Chọn xong thấy được hậu quả ngay hoặc về sau",
+      "howToCheckVi": "Đọc ý tưởng rồi hỏi: có nói được một điều cụ thể (câu nói, cảnh, chỉ số) sẽ đổi vì lựa chọn và người chơi nhìn thấy không? Có là đạt; chọn gì cũng như nhau là không đạt. Ý tưởng không nói tới thì ghi “chưa đủ thông tin”. Có bản thử thì đưa người khác chơi rồi hỏi: 'Việc bạn chọn đã làm gì đổi?' Họ không kể được thì không đạt.",
+      "points": 20,
+      "whyPointsVi": "Có nhánh mà người chơi không nhận ra thì với họ coi như không có. Điểm thấp nhất trong ba vì đây là chỗ sửa được sau, không quyết định game thuộc thể loại nào."
+    }
+  ],
+  "commonSigns": [
+    {
+      "signVi": "Game ghi nhớ lựa chọn cũ và nhắc lại sau, ví dụ một nhân vật giận vì chuyện ở chương trước",
+      "points": 7,
+      "whyPointsVi": "Cao nhất trong nhóm hay gặp vì nó cho phép nhập nhánh lại mà lựa chọn vẫn còn tác dụng.",
+      "sourceIds": [
+        "ashwell",
+        "wiki-twd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Nhân vật chính có thể chết hoặc biến mất mà chuyện vẫn đi tiếp, không có màn 'thua, chơi lại'",
+      "points": 5,
+      "whyPointsVi": "Dấu hiệu mạnh của kiểu phim có lựa chọn, nhưng truyện chữ thường không cần.",
+      "sourceIds": [
+        "wiki-detroit",
+        "wiki-until-dawn"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Một số lựa chọn có đồng hồ đếm ngược",
+      "points": 4,
+      "whyPointsVi": "Hay gặp ở kiểu phim có lựa chọn, nhưng thể loại khác cũng dùng.",
+      "sourceIds": [
+        "wiki-twd",
+        "wiki-detroit",
+        "wiki-until-dawn"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Có thứ phải giữ cân bằng khi chọn, như tiền, thời gian, quan hệ",
+      "points": 5,
+      "whyPointsVi": "Giúp lựa chọn có lý do rõ ràng, như ở 80 Days và Reigns. Không bắt buộc vì nhiều truyện chỉ dựa vào tình cảm.",
+      "sourceIds": [
+        "inkle-pgc",
+        "reigns-deepdive"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "signVi": "Có chỗ cho thấy còn đường khác chưa đi, như sơ đồ nhánh hay bản đồ",
+      "points": 4,
+      "whyPointsVi": "Khuyến khích chơi lại và chứng minh chuyện có rẽ nhánh. Nhiều game hay không có nên điểm thấp.",
+      "sourceIds": [
+        "detroit-flowchart",
+        "inkle-igf"
+      ],
+      "status": "có nguồn"
+    }
+  ],
+  "confusedWith": [
+    {
+      "id": "adventure",
+      "howToTellVi": "Hỏi: chọn 'sai' thì có bị đứng lại không? Chuyện đi tiếp, chỉ khác hướng, là truyện tương tác. Phải tìm đúng manh mối hoặc đúng đồ vật mới đi tiếp được là phiêu lưu, như Monkey Island. Detroit nằm sát ranh giới: Wikipedia xếp nó là game phiêu lưu."
+    },
+    {
+      "id": "rpg",
+      "howToTellVi": "Hỏi: kết quả do đâu mà ra? Do việc bạn chọn là truyện tương tác. Do nhân vật đủ mạnh nhờ nâng chỉ số và trang bị là nhập vai, như The Witcher 3: có nhiều lựa chọn nhưng phần lớn thời gian là đánh và nâng cấp."
+    }
+  ],
+  "goodExamples": [
+    {
+      "title": "80 Days",
+      "year": 2014,
+      "url": "https://en.wikipedia.org/wiki/80_Days_(2014_video_game)",
+      "whatItDoesVi": "Bạn là người hầu đưa ông chủ đi vòng quanh thế giới. Bạn chọn đường, chọn cách ứng xử, và lo tiền, hành lý, thời gian, sức khoẻ của chủ.",
+      "whyItWorked": [
+        {
+          "textVi": "Bản đồ cho người chơi nhìn thấy các ngả đường, còn thời gian, tiền và hành lý cho họ lý do để chọn ngả này thay vì ngả kia. Theo người làm game, game trước của họ là Sorcery! còn thiếu đúng lý do đó.",
+          "sourceIds": [
+            "inkle-igf",
+            "inkle-pgc"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Lượng chữ rất lớn, khoảng nửa triệu từ, 150 thành phố và 450 chuyến đi. Theo Jon Ingold, chính lượng nội dung là chìa khoá thành công.",
+          "sourceIds": [
+            "inkle-pgc"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Không khí vui và phiêu lưu nhẹ nhàng, cố ý tránh kiểu 'giết người này hay người kia'.",
+          "sourceIds": [
+            "inkle-pgc"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "The Daily Telegraph gọi bản iOS là một trong những ví dụ hay nhất về kể chuyện rẽ nhánh.",
+          "sourceIds": [
+            "wiki-80days"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "The Walking Dead (Telltale)",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)",
+      "whatItDoesVi": "Bạn là Lee, chăm sóc bé Clementine giữa nạn thây ma. Phần lớn là nói chuyện và chọn trong thời gian có hạn.",
+      "whyItWorked": [
+        {
+          "textVi": "Được khen nhiều vì cảm xúc, cốt chuyện và mối quan hệ giữa Lee với Clementine.",
+          "sourceIds": [
+            "wiki-twd"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Clementine được tạo ra để người chơi có lý do ở lại với nhóm người khó chịu, và em vừa ảnh hưởng tới quyết định vừa bị quyết định ảnh hưởng.",
+          "sourceIds": [
+            "twd-gdc"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nhóm viết cố giữ lời thoại trung lập để không lộ ra lựa chọn 'đúng', nhằm chia người chơi về các phía.",
+          "sourceIds": [
+            "wiki-twd"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nhóm từng cho người chơi quyết gần hết các việc lớn ở đầu tập 2. Khi chơi thử, người chơi thấy mất liên hệ với ý nghĩa của mọi việc. Bài học là ít lựa chọn hơn nhưng có dẫn dắt.",
+          "sourceIds": [
+            "twd-gdc"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Until Dawn",
+      "year": 2015,
+      "url": "https://en.wikipedia.org/wiki/Until_Dawn",
+      "whatItDoesVi": "Phim kinh dị mà bạn điều khiển tám người trẻ. Lựa chọn quyết định ai sống tới sáng.",
+      "whyItWorked": [
+        {
+          "textVi": "Có dấu hiệu 'hiệu ứng cánh bướm' báo rằng bạn vừa làm một việc có hậu quả lớn, và cho xem lại chuỗi sự kiện dẫn tới hậu quả.",
+          "sourceIds": [
+            "ud-interview"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Không cho quay lại bản lưu cũ, nên cú lật của cốt chuyện mới có tác dụng.",
+          "sourceIds": [
+            "ud-interview"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Giới phê bình khen chuyện rẽ nhánh, hệ thống cánh bướm và nhân vật, nhưng chê phần điều khiển.",
+          "sourceIds": [
+            "wiki-until-dawn"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nhóm đo phản ứng của da người chơi thử để biết họ có sợ thật không, thay vì tự đoán.",
+          "sourceIds": [
+            "wiki-until-dawn"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Detroit: Become Human",
+      "year": 2018,
+      "url": "https://en.wikipedia.org/wiki/Detroit:_Become_Human",
+      "whatItDoesVi": "Ba nhân vật người máy, ba tuyến chuyện. Cuối mỗi chương có sơ đồ các nhánh đã đi và chưa đi.",
+      "whyItWorked": [
+        {
+          "textVi": "Giới phê bình khen tác động của lựa chọn lên chuyện và khen sơ đồ nhánh. Họ chê điều khiển bằng cách nghiêng tay cầm và một phần cốt chuyện.",
+          "sourceIds": [
+            "wiki-detroit"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "David Cage nói việc cho xem một phần những gì đã bỏ lỡ góp phần lớn vào thành công, và ở các game trước, giấu đi có lẽ là quyết định không tốt.",
+          "sourceIds": [
+            "detroit-flowchart"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Nhân vật chính chết thì chuyện vẫn tiếp tục, không có màn thua.",
+          "sourceIds": [
+            "wiki-detroit"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    },
+    {
+      "title": "Reigns",
+      "year": 2016,
+      "url": "https://en.wikipedia.org/wiki/Reigns_(video_game)",
+      "whatItDoesVi": "Bạn là vua. Mỗi thẻ là một lời xin hoặc rắc rối, gạt trái hoặc phải để trả lời. Phải giữ bốn thế lực không quá mạnh cũng không quá yếu.",
+      "whyItWorked": [
+        {
+          "textVi": "Bốn thế lực (nhà thờ, dân, quân đội, tiền) làm cho một cú gạt đơn giản có rất nhiều ý nghĩa.",
+          "sourceIds": [
+            "reigns-deepdive"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Chỉ với 50 thẻ đầu tiên, người chơi đã tự nối các sự kiện không liên quan thành chuyện của riêng họ.",
+          "sourceIds": [
+            "reigns-deepdive"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Đặt nhân vật lên thẻ khiến người chơi tự biết phải gạt, không cần hướng dẫn.",
+          "sourceIds": [
+            "reigns-pcgamer"
+          ],
+          "status": "có nguồn"
+        },
+        {
+          "textVi": "Bán được hai triệu bản tính tới tháng 8 năm 2019. Một số nhà phê bình vẫn chê chơi lâu thì lặp lại.",
+          "sourceIds": [
+            "wiki-reigns"
+          ],
+          "status": "có nguồn"
+        }
+      ]
+    }
+  ],
+  "failedExamples": [
+    {
+      "title": "Jurassic Park: The Game",
+      "year": 2011,
+      "url": "https://en.wikipedia.org/wiki/Jurassic_Park:_The_Game",
+      "whatHappenedVi": "Game của chính hãng Telltale, ra một năm trước The Walking Dead. Điểm tổng hợp trên Metacritic chỉ khoảng 53–60/100 tuỳ máy. GameSpot viết rằng xem chuyện thì vui nhưng chơi thì không vui mấy, lựa chọn khi nói chuyện thiếu bối cảnh, và ví game như xe chạy trên đường ray: người chơi chỉ ngồi đi theo.",
+      "lessonVi": "Bấm nút đúng lúc để phim chạy tiếp không thay được lựa chọn. Trước khi cho chọn, người chơi phải hiểu mình đang chọn chuyện gì.",
+      "sourceIds": [
+        "wiki-jurassic"
+      ]
+    },
+    {
+      "title": "Các game Telltale sau The Walking Dead (bị chê về lựa chọn, không phải thất bại hoàn toàn)",
+      "year": 2015,
+      "url": "https://www.gameinformer.com/b/features/archive/2015/02/03/why-your-choices-dont-matter-in-telltale-games.aspx",
+      "whatHappenedVi": "Năm 2015, một cây viết của Game Informer kể rằng mình thấy hơi bị lừa: game báo nhân vật 'sẽ nhớ điều đó' nhưng về sau không phải lúc nào cũng nhớ, và trong The Walking Dead có những người được cứu rồi vẫn chết sau. Người viết cũng nêu vài ngoại lệ. Wikipedia, dẫn The Verge, ghi rằng lãnh đạo Telltale bám chặt vào công thức The Walking Dead và ngăn nhóm thử cách khác. Hãng đóng cửa năm 2018 sau khi nhà đầu tư cuối cùng rút vốn; không nên coi lựa chọn giả là nguyên nhân.",
+      "lessonVi": "Lời hứa 'lựa chọn của bạn quan trọng' càng lớn thì càng dễ làm người chơi thất vọng. Đã báo là sẽ nhớ thì phải nhớ thật.",
+      "sourceIds": [
+        "telltale-gi",
+        "wiki-telltale"
+      ]
+    }
+  ],
+  "ui": [
+    {
+      "textVi": "Chữ cũng là hình ảnh: người chơi nhìn khối chữ trước khi đọc. Kiểu chữ xấu làm người ta không đọc, chuyển đoạn vụng làm họ lạc mất chỗ đang đọc.",
+      "sourceIds": [
+        "inkle-ui"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Tránh để người chơi ngợp vì quá nhiều lựa chọn cùng lúc, và giới thiệu từng phần giao diện đúng lúc nó có ích.",
+      "sourceIds": [
+        "inkle-ui"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Cắt gọt câu chữ cho vừa màn hình, giống như viết truyện tranh.",
+      "sourceIds": [
+        "inkle-ui"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Lựa chọn có giới hạn thời gian thì phải hiện rõ thời gian còn lại. The Walking Dead hiện nó ở cuối màn hình, hết giờ thì tính là im lặng.",
+      "sourceIds": [
+        "wiki-twd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Sơ đồ nhánh giúp muốn chơi lại, nhưng có mặt trái: một nhà báo thấy nó biến cảnh bạo lực gia đình trong Detroit thành một cỗ máy lạnh lùng.",
+      "sourceIds": [
+        "detroit-flowchart",
+        "detroit-alphr"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Nên có chỗ xem lại đoạn vừa đọc và nút chỉnh cỡ chữ.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "storytelling": [
+    {
+      "textVi": "Dẫn dắt trước rồi mới cho chọn: người chơi cần biết ai đang ở đó và vì sao chuyện này quan trọng.",
+      "sourceIds": [
+        "twd-gdc"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Cho người chơi thấy lựa chọn khó đang tới gần, để họ kịp lo và nghĩ. Emily Short, một tác giả truyện tương tác, gọi đây là dùng lựa chọn như lời đe doạ.",
+      "sourceIds": [
+        "short-threat"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Với việc liều lĩnh, hỏi lại vài lần, mỗi lần nguy hiểm hơn. Người chơi đã đồng ý nhiều lần thì chịu hậu quả cũng thấy đáng.",
+      "sourceIds": [
+        "short-small"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Rẽ nhánh mãi mà không nhập lại thì khối lượng viết tăng quá nhanh. Đa số game cỡ vừa trở lên không làm như vậy.",
+      "sourceIds": [
+        "short-storylets"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Chỉ cần một phần nhỏ nội dung nhớ lựa chọn cũ, người chơi đã thấy mọi thứ đều có thể liên quan, vì khó phân biệt thẻ ngẫu nhiên với thẻ được sắp đặt. Reigns làm như vậy.",
+      "sourceIds": [
+        "reigns-deepdive"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Không cần u ám mới có ý nghĩa: 80 Days cố ý chọn không khí vui và nguy hiểm nhẹ.",
+      "sourceIds": [
+        "inkle-pgc"
+      ],
+      "status": "có nguồn"
+    }
+  ],
+  "controls": [
+    {
+      "textVi": "Càng ít thao tác càng tốt: Reigns chỉ có gạt trái và gạt phải, và nhóm làm game bỏ nhiều thời gian cho cách thẻ di chuyển theo ngón tay.",
+      "sourceIds": [
+        "reigns-pcgamer"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Thao tác chạm phải sướng tay. Với 80 Days, xoay quả địa cầu và lật vali được coi là một phần của game.",
+      "sourceIds": [
+        "inkle-ui"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Kiểu phim có lựa chọn hay dùng cảnh bấm nút đúng lúc. Until Dawn còn bắt giữ yên tay cầm khi nhân vật đang trốn.",
+      "sourceIds": [
+        "wiki-until-dawn"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Điều khiển cầu kỳ dễ gây khó chịu: cách nghiêng tay cầm trong Detroit bị nhiều nhà phê bình chê.",
+      "sourceIds": [
+        "wiki-detroit"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "textVi": "Trên trình duyệt, nên chọn được bằng cả chuột, chạm và phím số.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "difficultyForAiUser": {
+    "levelVi": "Dễ về kỹ thuật, khó về viết",
+    "easyPartsVi": [
+      "Chỉ cần chữ, nút bấm và vài biến ghi nhớ, không cần hình động hay va chạm",
+      "Sửa nhanh: đổi một đoạn chữ là chơi lại được ngay",
+      "Máy kiểm được phần kỹ thuật: có nhánh cụt không, có cảnh nào không bao giờ tới được không"
+    ],
+    "hardPartsVi": [
+      "Viết nhân vật có giọng riêng, vì AI hay viết ai cũng nói giống nhau",
+      "Làm hai phía của lựa chọn đều đáng chọn",
+      "Giữ cho chuyện không tự mâu thuẫn khi số nhánh tăng",
+      "Biết người chơi có quan tâm thật không: máy không kiểm được, phải có người chơi thử"
+    ],
+    "status": "đoán"
+  },
+  "commonMistakes": [
+    {
+      "mistakeVi": "Lựa chọn giả: chọn gì cũng ra cùng kết quả mà game vẫn hứa là quan trọng",
+      "effectOnPlayerVi": "Thấy hơi bị lừa vì lời hứa không được giữ",
+      "howToSpotVi": "Chơi hai lần, chọn ngược nhau, đặt cạnh nhau xem khác gì. Chỉ khác một câu là lựa chọn giả.",
+      "sourceIds": [
+        "telltale-gi"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Quá nhiều lựa chọn, quá ít dẫn dắt",
+      "effectOnPlayerVi": "Mất liên hệ với chuyện, bấm cho qua",
+      "howToSpotVi": "Dừng ở mỗi lựa chọn, hỏi người chơi thử: 'Vì sao bạn chọn vậy?' Trả lời 'bấm đại' là hỏng.",
+      "sourceIds": [
+        "twd-gdc"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Chọn mà không có lý do, ví dụ rẽ trái hay phải khi không biết gì về hai bên",
+      "effectOnPlayerVi": "Coi như tung đồng xu, không thấy đó là quyết định của mình",
+      "howToSpotVi": "Đọc riêng phần trước lựa chọn, tìm xem có thông tin nào giúp nghiêng về một bên không.",
+      "sourceIds": [
+        "inkle-igf"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Một lựa chọn rõ ràng tốt hơn hẳn",
+      "effectOnPlayerVi": "Không phải nghĩ, chỉ tìm đáp án đúng",
+      "howToSpotVi": "Đếm người chơi thử chọn mỗi bên. Gần như ai cũng chọn một bên thì xem lại. Nhóm The Walking Dead chỉnh lời thoại khi thấy lệch nhiều.",
+      "sourceIds": [
+        "choice-gd",
+        "wiki-twd"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Rẽ nhánh khắp nơi mà không nhập lại",
+      "effectOnPlayerVi": "Mỗi lượt chơi ngắn và bỏ lỡ khá nhiều nội dung. Người viết thì phải làm quá nhiều việc",
+      "howToSpotVi": "Vẽ sơ đồ: số cảnh tăng gấp đôi sau mỗi lựa chọn là dấu hiệu xấu.",
+      "sourceIds": [
+        "ashwell",
+        "short-storylets"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Nội dung lặp lại sớm",
+      "effectOnPlayerVi": "Mất cảm giác câu chuyện đang sống, thấy máy móc bên trong",
+      "howToSpotVi": "Chơi liền vài lượt, đánh dấu lần đầu gặp lại đoạn cũ.",
+      "sourceIds": [
+        "wiki-reigns"
+      ],
+      "status": "có nguồn"
+    },
+    {
+      "mistakeVi": "Khối chữ dài trước mỗi lựa chọn",
+      "effectOnPlayerVi": "Đọc lướt rồi chọn mà không hiểu",
+      "howToSpotVi": "Nhìn người chơi thử: họ cuộn nhanh hơn tốc độ đọc là đang bỏ qua.",
+      "sourceIds": [],
+      "status": "chưa kiểm"
+    }
+  ],
+  "aiSlopVersion": {
+    "descriptionVi": "Mở đầu: 'Bạn tỉnh dậy trong một căn phòng tối, không nhớ gì.' Mỗi màn là ba đoạn văn tả sương mù, ánh trăng và 'một cảm giác lạ', rồi ba nút: 'Đi vào rừng', 'Quay lại làng', 'Quan sát xung quanh'. Bấm nút nào cũng nhận một đoạn khen 'Lựa chọn của bạn sẽ thay đổi tất cả', rồi về cùng một cảnh. Mười phút sau có một ông già bí ẩn nói về lời tiên tri. Kết thúc là 'kết tốt' và 'kết xấu' do nút cuối cùng quyết định. Không ai trong chuyện có tên đáng nhớ hay muốn điều gì cụ thể.",
+    "tellsVi": [
+      "Đổi lựa chọn rồi chơi lại, hai cảnh kế tiếp giống nhau gần từng chữ",
+      "Hiện dòng 'nhân vật sẽ nhớ điều này' nhưng trong mã không có chỗ nào đọc lại biến đó",
+      "Che tên người nói đi thì không đoán được câu nào của ai",
+      "Lựa chọn chỉ là hướng đi hoặc tốt/xấu/trung lập, không có thứ gì phải mất",
+      "Nhân vật chính mất trí nhớ, là người được chọn, hoặc có lời tiên tri mà không lý do nào gắn với cách chơi",
+      "Kết cục chỉ phụ thuộc nút bấm cuối, mọi việc trước đó không ảnh hưởng",
+      "Tự mâu thuẫn: người đã chết xuất hiện lại, đồ đã cho đi vẫn còn",
+      "Có thanh máu, kho đồ, cấp độ nhưng không lựa chọn nào dùng tới",
+      "Hình nền do AI vẽ rất đẹp nhưng không liên quan tới điều đang phải quyết định"
+    ],
+    "insteadVi": [
+      "Viết trước một câu: nhân vật này muốn gì, sợ mất gì. Không viết được thì chưa làm cảnh",
+      "Mỗi lựa chọn lớn ghi rõ được gì và mất gì cho từng phía",
+      "Mỗi thứ game hứa sẽ nhớ phải được dùng lại ít nhất một lần, và chỉ ra được ở cảnh nào",
+      "Ít cảnh nhưng có nhớ, thay vì nhiều cảnh nhạt",
+      "Chọn một tình huống nhỏ, cụ thể, quen thuộc thay cho cứu thế giới",
+      "Đọc to từng câu thoại, xoá câu nào nhân vật khác cũng nói được"
+    ],
+    "status": "chưa kiểm"
+  },
+  "firstPrototype": {
+    "buildVi": [
+      "Một tình huống, một nơi, hai hoặc ba nhân vật, khoảng 10–15 cảnh ngắn (số đoán)",
+      "Khoảng 5 lựa chọn (số đoán), trong đó ít nhất hai cái dẫn tới cảnh khác hẳn",
+      "Hai hoặc ba điều được ghi nhớ, mỗi điều được nhắc lại ít nhất một lần",
+      "Một lựa chọn khó được báo trước từ sớm rồi mới tới",
+      "Hai hoặc ba kết, do nhiều lựa chọn cộng lại chứ không do nút cuối",
+      "Chữ dễ đọc trên nền trơn, nút to, xem lại được đoạn trước",
+      "Sơ đồ nhánh riêng cho người làm để kiểm, người chơi không thấy"
+    ],
+    "leaveOutVi": [
+      "Hình nhân vật, lồng tiếng, nhạc",
+      "Thanh chỉ số, kho đồ, cấp độ",
+      "Cảnh bấm nút đúng lúc",
+      "Nhiều chương và cốt chuyện dài",
+      "Cho AI viết chữ ngay trong lúc chơi: AI Dungeon từng bị chê vì quên nhân vật và quyết định cũ (nguồn: ai-dungeon)"
+    ],
+    "questionToAnswerVi": "Ở lựa chọn khó nhất, người chơi có dừng lại nghĩ, và chơi xong có tự muốn thử lại hướng khác không?"
+  },
+  "sources": [
+    {
+      "id": "ashwell",
+      "title": "Standard Patterns in Choice-Based Games (Sam Kabo Ashwell)",
+      "url": "https://heterogenoustasks.wordpress.com/2015/01/26/standard-patterns-in-choice-based-games/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Phân loại các kiểu xếp nhánh, mỗi kiểu có tác dụng và ví dụ."
+    },
+    {
+      "id": "short-qbn",
+      "title": "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures (Emily Short)",
+      "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Giải thích cách kể bằng các mẩu chuyện mở theo điều kiện, như Fallen London."
+    },
+    {
+      "id": "short-storylets",
+      "title": "Storylets: You Want Them (Emily Short)",
+      "url": "https://emshort.blog/2019/11/29/storylets-you-want-them/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Đa số game cỡ vừa trở lên không rẽ nhánh mãi mà không nhập lại, vì quá tốn công."
+    },
+    {
+      "id": "short-small",
+      "title": "Small-Scale Structures in CYOA (Emily Short)",
+      "url": "https://emshort.blog/2016/11/05/small-scale-structures-in-cyoa/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Các mẫu nhỏ, có mẫu bắt người chơi xác nhận nhiều lần việc liều lĩnh."
+    },
+    {
+      "id": "short-threat",
+      "title": "Choice as Threat (Emily Short)",
+      "url": "https://emshort.blog/2010/07/30/choice-as-threat/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Báo trước một lựa chọn khó để người chơi lo và nghĩ trước."
+    },
+    {
+      "id": "inkle-igf",
+      "title": "Road to the IGF: inkle's 80 Days (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/road-to-the-igf-inkle-s-i-80-days-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Jon Ingold nói về cách cho người chơi tin lựa chọn có tác dụng, và bài học từ Sorcery!."
+    },
+    {
+      "id": "inkle-pgc",
+      "title": "Threats, luggage and mild peril: Designing 80 Days (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/threats-luggage-and-mild-peril-designing-i-80-days-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Jon Ingold nói về lượng nội dung, tài nguyên và không khí của 80 Days."
+    },
+    {
+      "id": "inkle-ui",
+      "title": "The Makers of Mobile Hit '80 Days' on the Importance of Amazing UI (VICE)",
+      "url": "https://www.vice.com/en/article/the-makers-of-mobile-hit-80-days-on-the-importance-of-amazing-ui-852",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Hai người sáng lập inkle nói về chữ, giao diện và cảm giác chạm."
+    },
+    {
+      "id": "wiki-80days",
+      "title": "80 Days (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/80_Days_(2014_video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Thông tin cơ bản và đánh giá."
+    },
+    {
+      "id": "twd-gdc",
+      "title": "GDC 2013: panel 'Saving Doug' về The Walking Dead (PC Gamer)",
+      "url": "https://www.pcgamer.com/the-walking-dead-panel-gdc-2013-clementine",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Jake Rodkin nói về dẫn dắt trước lựa chọn, vai trò của Clementine và lần thử có quá nhiều lựa chọn."
+    },
+    {
+      "id": "wiki-twd",
+      "title": "The Walking Dead (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/The_Walking_Dead_(video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Lựa chọn có giới hạn thời gian, cách viết trung lập, đánh giá."
+    },
+    {
+      "id": "telltale-gi",
+      "title": "Why Your Choices Don't Matter In Telltale Games (Game Informer)",
+      "url": "https://www.gameinformer.com/b/features/archive/2015/02/03/why-your-choices-dont-matter-in-telltale-games.aspx",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bài ý kiến chê lựa chọn trong game Telltale ít có hậu quả lâu dài."
+    },
+    {
+      "id": "wiki-telltale",
+      "title": "Telltale Games (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Telltale_Games",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Lịch sử hãng, việc bám công thức và đóng cửa năm 2018."
+    },
+    {
+      "id": "ud-interview",
+      "title": "Afterwords: Until Dawn (Game Informer)",
+      "url": "https://www.gameinformer.com/b/features/archive/2015/10/18/afterwords-until-dawn.aspx",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Will Byles nói về hiệu ứng cánh bướm, việc không cho quay lại và cách theo dõi nhánh."
+    },
+    {
+      "id": "wiki-until-dawn",
+      "title": "Until Dawn (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Until_Dawn",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Cách chơi, cách thử độ sợ, đánh giá."
+    },
+    {
+      "id": "wiki-detroit",
+      "title": "Detroit: Become Human (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Detroit:_Become_Human",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Cách chơi, không có màn thua, khen chê của giới phê bình."
+    },
+    {
+      "id": "detroit-flowchart",
+      "title": "David Cage về sơ đồ nhánh trong Detroit (PlayStation LifeStyle)",
+      "url": "https://www.playstationlifestyle.net/2019/07/15/detroit-become-human-flowchart/",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Cage nói cho xem các nhánh giúp người chơi muốn chơi lại."
+    },
+    {
+      "id": "detroit-alphr",
+      "title": "The problem with Detroit: Become Human's handling of domestic abuse (Alphr)",
+      "url": "https://www.alphr.com/games/1009162/detroit-become-human-preview-interactivity-domestic-abuse",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Chê sơ đồ nhánh làm cảnh bạo lực gia đình trở nên lạnh lùng."
+    },
+    {
+      "id": "reigns-deepdive",
+      "title": "Game Design Deep Dive: Creating an adaptive narrative in Reigns (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "François Alliot giải thích bốn thế lực và cách chọn thẻ tiếp theo."
+    },
+    {
+      "id": "reigns-pcgamer",
+      "title": "How Reigns and its forthcoming sequel make their 'Tinderocracy' work (PC Gamer)",
+      "url": "https://www.pcgamer.com/how-reigns-and-its-forthcoming-sequel-make-their-tinderocracy-work",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Phỏng vấn Alliot về cú gạt, thẻ bài và chơi thử."
+    },
+    {
+      "id": "wiki-reigns",
+      "title": "Reigns (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Reigns_(video_game)",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Doanh số và lời chê lặp lại."
+    },
+    {
+      "id": "wiki-jurassic",
+      "title": "Jurassic Park: The Game (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Jurassic_Park:_The_Game",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Điểm Metacritic và lời chê của GameSpot."
+    },
+    {
+      "id": "choice-gd",
+      "title": "Illusion of choice is better than choice (Game Developer)",
+      "url": "https://www.gamedeveloper.com/design/illusion-of-choice-is-better-than-choice-choices-and-illusions-as-narrative-mechanics",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Bài của một người làm game: có đáp án tốt hơn hẳn thì đó là phép tính, không phải lựa chọn."
+    },
+    {
+      "id": "ai-dungeon",
+      "title": "AI Dungeon (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/AI_Dungeon",
+      "accessed": "2026-12-24",
+      "whatItSaysVi": "Có lời chê AI quên nội dung cũ, làm lựa chọn yếu đi."
+    }
+  ],
+  "unverified": [
+    "Mọi điểm số (75 điểm bắt buộc, 25 điểm hay gặp) là do người viết chọn, chưa thử trên game thật.",
+    "Số cảnh, số lựa chọn và số phút ở phần kiểm tra và bản thử đầu tiên là đoán.",
+    "Mô tả bản AI slop là suy ra từ các lỗi có nguồn và hiểu biết chung, chưa có nguồn mô tả trực tiếp và chưa so với bản AI thật.",
+    "Cách phân biệt với phiêu lưu và nhập vai lấy từ danh sách bước 1, cùng ví dụ Monkey Island và The Witcher 3 theo hiểu biết chung, chưa mở nguồn.",
+    "Các cách nhận ra lỗi (howToSpotVi) và một phần mô tả ảnh hưởng tới người chơi (effectOnPlayerVi) là đề xuất của người viết, trừ chỗ nói rõ một nhóm làm game đã làm.",
+    "Ý kiến về lựa chọn giả dựa trên bài của một người viết, không phải số liệu người chơi."
+  ]
+}
