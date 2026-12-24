@@ -1,0 +1,9 @@
+{
+  "type": "module",
+  "name": "building-game",
+  "private": true,
+  "scripts": {
+    "start": "node web/server.mjs",
+    "test": "node --test"
+  }
+}

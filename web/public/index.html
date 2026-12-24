@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app/style.css">
+</head>
+<body>
+<aside id="side" aria-label="Danh sách"></aside>
+<div id="work"><header id="head"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer></div>
+<dialog id="new-game" aria-labelledby="new-title"><form method="dialog"><h2 id="new-title">Tạo game mới</h2>
+<label>Tên tạm<input name="title" maxlength="80" required></label>
+<label>Ý tưởng, một câu cũng được<textarea name="idea" rows="4" maxlength="2000" required></textarea></label>
+<p class="hint">Web tạo thư mục trống trong <code>games/</code>. Sau đó anh bảo Claude Code làm tiếp game này.</p>
+<p class="error" role="alert"></p>
+<div class="row"><button class="primary" value="ok">Tạo thư mục</button><button type="button" id="cancel-new">Thôi</button></div></form></dialog>
+<script type="module" src="/app/app.js"></script>
+</body>
+</html>

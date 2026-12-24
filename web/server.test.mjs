@@ -1,0 +1,54 @@
+import {test, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
+import {request} from 'node:http';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {startServer} from './server.mjs';
+import {toSlug} from './new-game.mjs';
+import {renderMarkdown} from './public/markdown.js';
+
+let root, server, base;
+
+before(async () => {
+  root = await mkdtemp(join(tmpdir(), 'game-web-'));
+  await mkdir(join(root, 'games')); await mkdir(join(root, 'knowledge', 'genres'), {recursive: true});
+  await writeFile(join(root, '.env'), 'SECRET=1'); await writeFile(join(root, 'games', '.env'), 'SECRET=1');
+  server = await startServer(0, root);
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(async () => { server.close(); await rm(root, {recursive: true}); });
+
+const post = (path, body, headers = {}) => fetch(base + path, {method: 'POST', headers: {'content-type': 'application/json', ...headers}, body: JSON.stringify(body)});
+const raw = (path, headers = {}) => new Promise(done => request({host: '127.0.0.1', port: server.address().port, path, headers}, res => { res.resume(); done(res.statusCode); }).end());
+
+test('creates a game folder, reads it back and refuses a duplicate', async () => {
+  const made = await post('/api/games', {title: 'Đèn & Biển', idea: 'Soi thuyền'});
+  assert.equal(made.status, 201); assert.deepEqual(await made.json(), {slug: 'den-bien'});
+  const game = await (await fetch(`${base}/api/games/den-bien`)).json();
+  assert.equal(game.oneLineVi, 'Soi thuyền'); assert.equal(game.tabs.length, 10);
+  assert.equal((await post('/api/games', {title: 'Đèn biển', idea: 'x'})).status, 409);
+});
+
+test('keeps every note when several are saved at once', async () => {
+  await post('/api/games', {title: 'Ghi chú', idea: 'x'});
+  await Promise.all([1, 2, 3, 4, 5].map(n => post('/api/games/ghi-chu/notes', {feeling: 'chán', text: `câu ${n}`})));
+  assert.equal(JSON.parse(await readFile(join(root, 'games/ghi-chu/notes.json'), 'utf8')).length, 5);
+});
+
+test('does not serve files outside the public folders', async () => {
+  for (const path of ['/games/../.env', '/games/%2e%2e/.env', '/games/.env', '/games/..%2f..%2f.env', '/.env', '/web/server.mjs']) assert.notEqual(await raw(path), 200, path);
+});
+
+test('refuses requests coming from another website', async () => {
+  assert.equal(await raw('/api/games', {host: 'evil.example'}), 403);
+  assert.equal((await post('/api/games', {title: 'a', idea: 'b'}, {origin: 'https://evil.example'})).status, 403);
+  assert.equal((await post('/api/games', {title: 'a', idea: 'b'}, {'content-type': 'text/plain'})).status, 403);
+});
+
+test('makes readable folder names', () => assert.equal(toSlug('  Một luồng đèn! '), 'mot-luong-den'));
+
+test('markdown escapes html and draws tables', () => {
+  const html = renderMarkdown('# <script>\n\n| A | B |\n|---|---|\n| **x** | y |');
+  assert.ok(!html.includes('<script>')); assert.ok(html.includes('<td><strong>x</strong></td>'));
+});
