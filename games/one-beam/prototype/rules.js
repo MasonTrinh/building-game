@@ -15,17 +15,24 @@ export const RULES = {
   gains: {oil: {halfAngle: 0.06}, mechanic: {swingRate: 1.2}}
 };
 
+// Heavier boats are slower, turn slower, take more room and carry more. load: baskets of fish.
+export const SIZES = {
+  small: {speed: 1.25, turn: 1.4, hull: 7, load: 1},
+  medium: {speed: 1, turn: 1, hull: 9, load: 2},
+  large: {speed: 0.65, turn: 0.55, hull: 14, load: 4}
+};
+
 // Boats arrive in waves so that several need the lamp at the same moment.
-// fish: boats that count for tonight. oil, mechanic: help the lamp from the next night on. creatures: at = second they show up.
+// fish: [small, medium, large] boats. needFish: baskets needed tonight. oil, mechanic: help the lamp from the next night on. creatures: at = second they show up.
 export const NIGHTS = [
-  {fish: 4, tools: ['oil', 'mechanic'], needFish: 2, wave: 2, waveGap: 8, speed: 40, current: 0, rocks: [[300, 330, 34], [640, 300, 38], [480, 200, 26]]},
-  {fish: 6, tools: ['oil', 'mechanic', 'oil'], needFish: 4, wave: 4, waveGap: 8, speed: 42, current: 5, rocks: [[260, 390, 32], [400, 250, 30], [600, 360, 34], [740, 220, 34]], creatures: [{kind: 'shark', at: 6}]},
-  {fish: 8, tools: ['mechanic', 'oil', 'mechanic', 'oil'], needFish: 5, wave: 5, waveGap: 8, speed: 44, current: -8, rocks: [[230, 300, 34], [370, 420, 26], [500, 260, 34], [640, 420, 28], [760, 300, 36]], creatures: [{kind: 'octopus', at: 0}]},
-  {fish: 12, tools: [], needFish: 8, wave: 5, waveGap: 7, speed: 46, current: 10, rocks: [[200, 380, 32], [330, 240, 32], [450, 400, 24], [560, 220, 32], [650, 390, 30], [790, 280, 36]], creatures: [{kind: 'serpent', at: 4}, {kind: 'shark', at: 14}]}
+  {fish: [2, 1, 1], tools: ['oil', 'mechanic'], needFish: 4, wave: 2, waveGap: 8, speed: 40, current: 0, rocks: [[300, 330, 34], [640, 300, 38], [480, 200, 26]]},
+  {fish: [2, 2, 2], tools: ['oil', 'mechanic', 'oil'], needFish: 9, wave: 4, waveGap: 8, speed: 42, current: 5, rocks: [[260, 390, 32], [400, 250, 30], [600, 360, 34], [740, 220, 34]], creatures: [{kind: 'shark', at: 6}]},
+  {fish: [3, 3, 2], tools: ['mechanic', 'oil', 'mechanic', 'oil'], needFish: 11, wave: 5, waveGap: 8, speed: 44, current: -8, rocks: [[230, 300, 34], [370, 420, 26], [500, 260, 34], [640, 420, 28], [760, 300, 36]], creatures: [{kind: 'octopus', at: 0}]},
+  {fish: [5, 4, 3], tools: [], needFish: 15, wave: 5, waveGap: 7, speed: 46, current: 10, rocks: [[200, 380, 32], [330, 240, 32], [450, 400, 24], [560, 220, 32], [650, 390, 30], [790, 280, 36]], creatures: [{kind: 'serpent', at: 4}, {kind: 'shark', at: 14}]}
 ];
 
 // One night per creature with everything else equal, so they can be compared.
-const TRIAL = {fish: 12, tools: [], needFish: 9, wave: 4, waveGap: 8, speed: 44, current: 5, rocks: NIGHTS[1].rocks};
+const TRIAL = {fish: [5, 4, 3], tools: [], needFish: 19, wave: 4, waveGap: 8, speed: 44, current: 5, rocks: NIGHTS[1].rocks};
 export const TRIALS = {
   rocks: {...TRIAL, creatures: []},
   shark: {...TRIAL, creatures: [{kind: 'shark', at: 4}]},
@@ -74,7 +81,7 @@ export function step(state, input, dt) {
 
 export function getResult(state) {
   const home = state.ships.filter(ship => ship.fate === 'home');
-  const fish = home.filter(ship => ship.cargo === 'fish').length;
+  const fish = home.filter(ship => ship.cargo === 'fish').reduce((sum, ship) => sum + SIZES[ship.size].load, 0);
   const gear = {...state.gear};
   for (const ship of home) if (ship.cargo !== 'fish') gear[ship.cargo]++;
   return {home, lost: state.ships.filter(ship => ship.done && ship.fate !== 'home'), fish, needFish: state.night.needFish, passed: fish >= state.night.needFish, gear};
@@ -95,13 +102,14 @@ export function willArrive(ship, night, creatures) {
 // Where a ship ends up, and in how many seconds, if nobody lights it. Sharks are left out: nobody can plan their path.
 export function forecast(ship, night, creatures = []) {
   let {x, y} = ship;
-  for (let t = 0; t < 32; t += 0.4) {
+  const extra = SIZES[ship.size].hull - RULES.boatRadius;
+  for (let t = 0; t < 45; t += 0.4) {
     x += (Math.cos(ship.heading) * ship.speed + night.current) * 0.4;
     y += Math.sin(ship.heading) * ship.speed * 0.4;
     if (isInHarbour(x, y)) return {fate: 'home', seconds: t};
-    if (hitsRock(x, y, night) || isCreatureAt(creatures, x, y, t + 0.4) || isOutside(x, y) || y >= RULES.shoreY) return {fate: 'lost', seconds: t};
+    if (hitsRock(x, y, night, extra) || isCreatureAt(creatures, x, y, t + 0.4, extra) || isOutside(x, y) || y >= RULES.shoreY) return {fate: 'lost', seconds: t};
   }
-  return {fate: 'lost', seconds: 32};
+  return {fate: 'lost', seconds: 45};
 }
 
 export function angleDiff(a, b) {
@@ -109,18 +117,19 @@ export function angleDiff(a, b) {
 }
 
 function buildSchedule(night, random) {
-  const cargo = shuffle([...Array(night.fish).fill('fish'), ...night.tools], random);
-  return cargo.map((kind, id) => {
+  const boats = shuffle([...Object.keys(SIZES).flatMap((size, i) => Array(night.fish[i]).fill({cargo: 'fish', size})), ...night.tools.map(cargo => ({cargo, size: 'medium'}))], random);
+  return boats.map(({cargo, size}, id) => {
     const place = id % night.wave, lane = (RULES.width - 160) / night.wave;
     const x = 80 + lane * (place + 0.15 + random() * 0.7), y = -16;
-    return {id, cargo: kind, x, y, heading: pickLostHeading(x, y, night, random), speed: night.speed * (0.95 + random() * 0.15), enterAt: 1 + Math.floor(id / night.wave) * night.waveGap + random() * 1.5, lit: false, done: false, fate: null};
+    const pace = night.speed * SIZES[size].speed;
+    return {id, cargo, size, x, y, heading: pickLostHeading({x, y, size, speed: pace}, night, random), speed: pace * (0.95 + random() * 0.15), enterAt: 1 + Math.floor(id / night.wave) * night.waveGap + random() * 1.5, lit: false, done: false, fate: null};
   });
 }
 
-function pickLostHeading(x, y, night, random) {
+function pickLostHeading(ship, night, random) {
   for (let i = 0; i < 30; i++) {
     const heading = Math.PI / 2 + (random() - 0.5) * 1.1;
-    if (!willArrive({x, y, heading, speed: night.speed}, night)) return heading;
+    if (!willArrive({...ship, heading}, night)) return heading;
   }
   return Math.PI / 2;
 }
@@ -132,7 +141,7 @@ function swingBeam(beam, input, dt) {
 }
 
 function turnTo(ship, heading, dt) {
-  const limit = (ship.cargo === 'fish' ? RULES.shipTurnRate : RULES.heavyTurnRate) * dt;
+  const limit = (ship.cargo === 'fish' ? RULES.shipTurnRate * SIZES[ship.size].turn : RULES.heavyTurnRate) * dt;
   ship.heading += Math.max(-limit, Math.min(limit, angleDiff(heading, ship.heading)));
 }
 
@@ -149,17 +158,17 @@ function getSafeHeading(ship, state) {
 
 function isClearAhead(ship, heading, {night, creatures}) {
   const reach = Math.min(170, Math.hypot(RULES.harbour.x - ship.x, RULES.harbour.y - ship.y));
-  const vx = Math.cos(heading) * ship.speed + night.current, vy = Math.sin(heading) * ship.speed, v = Math.hypot(vx, vy);
+  const vx = Math.cos(heading) * ship.speed + night.current, vy = Math.sin(heading) * ship.speed, v = Math.hypot(vx, vy), room = 9 + SIZES[ship.size].hull - RULES.boatRadius;
   for (let d = 10; d <= reach; d += 10) {
     const x = ship.x + vx / v * d, y = ship.y + vy / v * d;
-    if (hitsRock(x, y, night, 9) || isCreatureAt(creatures, x, y, d / v, 9)) return false;
+    if (hitsRock(x, y, night, room) || isCreatureAt(creatures, x, y, d / v, room)) return false;
   }
   return true;
 }
 
 function settle(ship, state) {
   if (isInHarbour(ship.x, ship.y)) return finish(ship, state, 'home');
-  if (hitsRock(ship.x, ship.y, state.night)) return finish(ship, state, 'wreck');
+  if (hitsRock(ship.x, ship.y, state.night, SIZES[ship.size].hull - RULES.boatRadius)) return finish(ship, state, 'wreck');
   if (ship.y >= RULES.shoreY) return finish(ship, state, 'aground');
   if (isOutside(ship.x, ship.y)) finish(ship, state, 'astray');
 }

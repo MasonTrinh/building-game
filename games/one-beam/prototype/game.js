@@ -1,4 +1,4 @@
-import {RULES, NIGHTS, TRIALS, createGear, createNight, step, getResult, willArrive} from './rules.js';
+import {RULES, SIZES, NIGHTS, TRIALS, createGear, createNight, step, getResult, willArrive} from './rules.js';
 import {CREATURES, getSerpentLinks} from './creatures.js';
 import {CREW} from './crew.js';
 import {play} from '../assets/sounds.js';
@@ -10,12 +10,17 @@ const LOOK = {
   oil: {color: '#c4553b', file: 'oil-boat', nameVi: 'Thuyền dầu', gainVi: 'luồng đèn rộng hơn'},
   mechanic: {color: '#5aa9a0', file: 'mechanic-boat', nameVi: 'Thuyền thợ máy', gainVi: 'đèn quay nhanh hơn'}
 };
+const FISH = {
+  small: {file: 'fish-boat-small', nameVi: 'Tàu nhỏ', size: 30, tellVi: 'chạy nhanh, rẽ gấp'},
+  medium: {file: 'fish-boat', nameVi: 'Tàu vừa', size: 38, tellVi: 'chạy vừa'},
+  large: {file: 'fish-boat-large', nameVi: 'Tàu to', size: 62, tellVi: 'nặng nên chạy chậm, rẽ chậm, dễ quệt đá'}
+};
 const BEASTS = {
   shark: {file: 'shark', nameVi: 'Cá mập', tellVi: 'Săn thuyền đang ở trong tối, kể cả thuyền đã có vạch vàng. Soi trúng nó thì nó lặn đi vài giây.'},
   octopus: {file: 'octopus', nameVi: 'Bạch tuộc', tellVi: 'Nấp cạnh đá, đổi chỗ liên tục, tóm thuyền đi ngang. Giữ đèn vào nó chừng hai giây thì nó thả, để hết vòng đỏ là mất thuyền.'},
   serpent: {file: 'serpent-head', nameVi: 'Thủy quái', tellVi: 'Bơi ngang vịnh như một bức tường biết đi, đèn không đuổi được. Soi thuyền để thuyền lái vòng qua nó.'}
 };
-const images = Object.fromEntries([...Object.values(LOOK).map(l => l.file), ...Object.values(BEASTS).map(b => b.file), 'serpent-body', 'rock', 'lighthouse'].map(f => [f, loadImage(f)]));
+const images = Object.fromEntries([...Object.values(LOOK).map(l => l.file), ...Object.values(FISH).map(f => f.file), ...Object.values(BEASTS).map(b => b.file), 'serpent-body', 'rock', 'lighthouse'].map(f => [f, loadImage(f)]));
 const LOST = {wreck: 'đâm đá', aground: 'dạt vào bờ', astray: 'đi lạc', bitten: 'bị cá mập cắn', dragged: 'bị bạch tuộc kéo', rammed: 'bị thủy quái húc'};
 const CALLS = {grabbed: 'bị tóm!', freed: 'thoát rồi', scared: 'Cá mập lặn', warned: 'Thủy quái tới'};
 const input = {angle: -Math.PI / 2};
@@ -102,16 +107,16 @@ function drawShore() {
 }
 
 function drawShip(ship) {
-  const look = LOOK[ship.cargo];
+  const look = ship.cargo === 'fish' ? {...LOOK.fish, ...FISH[ship.size]} : {...LOOK[ship.cargo], size: 38}, half = look.size / 2;
   const safe = willArrive(ship, state.night, state.creatures);
   ctx.strokeStyle = safe ? '#ffd978' : 'rgba(190,205,220,.55)'; ctx.lineWidth = safe ? 2.5 : 1.5; ctx.setLineDash(safe ? [] : [4, 6]);
   ctx.beginPath(); ctx.moveTo(ship.x, ship.y);
   ctx.lineTo(ship.x + (Math.cos(ship.heading) * ship.speed + state.night.current) * 1.6, ship.y + Math.sin(ship.heading) * ship.speed * 1.6); ctx.stroke(); ctx.setLineDash([]);
   ctx.save(); ctx.translate(ship.x, ship.y); ctx.rotate(ship.heading + Math.PI / 2); ctx.globalAlpha = ship.lit ? 1 : .78;
-  if (useArt) ctx.drawImage(images[look.file], -19, -19, 38, 38);
-  else drawShape(ship.cargo, look.color);
+  if (useArt) ctx.drawImage(images[look.file], -half, -half, look.size, look.size);
+  else { ctx.scale(look.size / 38, look.size / 38); drawShape(ship.cargo, look.color); }
   ctx.restore();
-  if (ship.lit) { ctx.strokeStyle = '#ffd978'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ship.x, ship.y, 21, 0, 7); ctx.stroke(); }
+  if (ship.lit) { ctx.strokeStyle = '#ffd978'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ship.x, ship.y, half + 3, 0, 7); ctx.stroke(); }
 }
 
 const DRAW = {shark: drawShark, octopus: drawOctopus, serpent: drawSerpent};
@@ -136,7 +141,7 @@ function drawOctopus(octopus, s, t) {
   if (!boat) return;
   ctx.lineCap = 'round';
   ctx.strokeStyle = '#a4508b'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(octopus.x, octopus.y); ctx.quadraticCurveTo(octopus.x, boat.y, boat.x, boat.y); ctx.stroke();
-  ctx.strokeStyle = '#ff6b52'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(boat.x, boat.y, 27, -Math.PI / 2, -Math.PI / 2 + (1 - octopus.clock / holdFor) * Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#ff6b52'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(boat.x, boat.y, boat.size === 'large' ? 38 : 27, -Math.PI / 2, -Math.PI / 2 + (1 - octopus.clock / holdFor) * Math.PI * 2); ctx.stroke();
   ctx.lineCap = 'butt';
 }
 
@@ -191,12 +196,12 @@ function drawArrivals() {
 function drawStatus(s) {
   const r = getResult(s), left = s.ships.filter(b => !b.done).length;
     ctx.fillStyle = r.passed ? '#ffd978' : '#efe6d2'; ctx.font = '600 16px sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(`${trial ? 'Thử riêng' : `Đêm ${s.index + 1}/4`}   Thuyền cá về: ${r.fish}/${r.needFish}   Còn ${left} thuyền`, 16, 628);
+  ctx.fillText(`${trial ? 'Thử riêng' : `Đêm ${s.index + 1}/4`}   Cá về: ${r.fish}/${r.needFish} giỏ   Còn ${left} thuyền`, 16, 628);
 }
 
 function showStart() {
-  show(`<h1>Một luồng đèn</h1><p>Bão. Thuyền trong tối cứ đi thẳng. Thuyền nào được đèn soi thì rẽ dần về bến và tránh đá, soi trễ quá thì không kịp. Bạn chỉ có một luồng đèn.</p>
-  <div class="key">${Object.entries(LOOK).map(([k, l]) => `<img src="../assets/${l.file}.svg" alt=""><span><b>${l.nameVi}:</b> ${k === 'fish' ? 'mỗi đêm phải về đủ số thuyền cá' : 'chở nặng nên rẽ chậm, phải soi lâu hơn. Cứu được thì từ đêm sau ' + l.gainVi}</span>`).join('')}</div>
+  show(`<h1>Một luồng đèn</h1><p>Bão. Thuyền trong tối cứ đi thẳng. Thuyền nào được đèn soi thì rẽ dần về bến và tránh đá, soi trễ quá thì không kịp. Bạn chỉ có một luồng đèn, và mỗi đêm phải đủ số giỏ cá xóm cần.</p>
+  <div class="key">${Object.entries(FISH).map(([k, f]) => `<img src="../assets/${f.file}.svg" alt="" style="width:${20 + f.size * .4}px;height:${20 + f.size * .4}px;justify-self:center"><span><b>${f.nameVi}, ${SIZES[k].load} giỏ cá:</b> ${f.tellVi}</span>`).join('')}${['oil', 'mechanic'].map(k => `<img src="../assets/${LOOK[k].file}.svg" alt=""><span><b>${LOOK[k].nameVi}:</b> rẽ chậm, phải soi lâu. Cứu được thì từ đêm sau ${LOOK[k].gainVi}</span>`).join('')}</div>
   <p>Rê chuột để xoay đèn, hoặc dùng phím trái phải. <b>Giữ đèn tới khi vạch trước mũi thuyền thành vạch vàng liền</b>, lúc đó thuyền tự về được, bạn quay sang chiếc khác. Đâm đá hoặc dạt vào bờ là mất thuyền.</p>`, 'Bắt đầu đêm 1', () => startNight(0), trialButtons('Hoặc thử riêng từng thứ, một đêm, cùng số thuyền:'));
 }
 
@@ -212,20 +217,20 @@ function meet(night) {
 
 function openTrial(id) {
   if (id === 'rocks') return startNight(0, id);
-  show(`<h2>Thử riêng: ${BEASTS[id].nameVi}</h2>${meet(TRIALS[id])}<p>Cần ${TRIALS[id].needFish} trong ${TRIALS[id].fish} thuyền cá về bến.</p>`, 'Bắt đầu', () => startNight(0, id));
+  show(`<h2>Thử riêng: ${BEASTS[id].nameVi}</h2>${meet(TRIALS[id])}<p>Cần ${TRIALS[id].needFish} trong ${Object.values(SIZES).reduce((sum, size, i) => sum + size.load * TRIALS[id].fish[i], 0)} giỏ cá về bến.</p>`, 'Bắt đầu', () => startNight(0, id));
 }
 
 function showResult() {
   const r = getResult(state), index = state.index, tools = r.home.filter(s => s.cargo !== 'fish');
   sound('nightEnd');
-  const row = (s, gone) => `<li class="${gone ? 'gone' : ''}">${names[s.id]} (${LOOK[s.cargo].nameVi.toLowerCase()}): ${gone ? LOST[s.fate] : 'về bến'}</li>`;
+  const row = (s, gone) => `<li class="${gone ? 'gone' : ''}">${names[s.id]} (${s.cargo === 'fish' ? `${FISH[s.size].nameVi.toLowerCase()}, ${SIZES[s.size].load} giỏ` : LOOK[s.cargo].nameVi.toLowerCase()}): ${gone ? LOST[s.fate] : 'về bến'}</li>`;
   const log = `<ul class="log">${r.home.map(s => row(s)).join('')}${r.lost.map(s => row(s, true)).join('')}</ul>`;
-  if (trial) return show(`<h2>${trial === 'rocks' ? 'Chỉ có đá' : BEASTS[trial].nameVi}: ${r.passed ? 'đủ cá' : 'thiếu cá'}</h2><p>${r.fish} thuyền cá về, cần ${r.needFish}.</p>${log}`, 'Thử lại', () => startNight(0, trial), `${trialButtons('Thử thứ khác:')}<div class="trials"><button type="button" data-trial="menu">Về màn đầu</button></div>`);
-  if (!r.passed) return show(`<h2>Đêm ${index + 1}: thiếu cá</h2><p>${r.fish} thuyền cá về, xóm cần ${r.needFish}. Trực lại đêm này, đèn vẫn giữ những gì đã có từ các đêm trước.</p>${log}`, `Trực lại đêm ${index + 1}`, () => startNight(index));
+  if (trial) return show(`<h2>${trial === 'rocks' ? 'Chỉ có đá' : BEASTS[trial].nameVi}: ${r.passed ? 'đủ cá' : 'thiếu cá'}</h2><p>${r.fish} giỏ cá về, cần ${r.needFish}.</p>${log}`, 'Thử lại', () => startNight(0, trial), `${trialButtons('Thử thứ khác:')}<div class="trials"><button type="button" data-trial="menu">Về màn đầu</button></div>`);
+  if (!r.passed) return show(`<h2>Đêm ${index + 1}: thiếu cá</h2><p>${r.fish} giỏ cá về, xóm cần ${r.needFish}. Trực lại đêm này, đèn vẫn giữ những gì đã có từ các đêm trước.</p>${log}`, `Trực lại đêm ${index + 1}`, () => startNight(index));
   gear = r.gear;
-  if (index === NIGHTS.length - 1) return show(`<h2>Bão tan</h2><p>Bạn đã giữ đèn đủ bốn đêm. ${r.fish} thuyền cá về trong đêm cuối.</p>${log}`, 'Chơi lại từ đầu', () => startNight(0));
+  if (index === NIGHTS.length - 1) return show(`<h2>Bão tan</h2><p>Bạn đã giữ đèn đủ bốn đêm. ${r.fish} giỏ cá về trong đêm cuối.</p>${log}`, 'Chơi lại từ đầu', () => startNight(0));
   const gain = tools.length ? `Đêm sau: ${tools.map(s => LOOK[s.cargo].gainVi).join('; ')}.` : 'Không có đồ nghề nào về, đèn đêm sau vẫn như cũ.';
-  show(`<h2>Sổ trực đêm ${index + 1}: qua đêm</h2><p>${r.fish} thuyền cá về, xóm cần ${r.needFish}. ${gain}</p>${log}${meet(NIGHTS[index + 1]) && `<h3>Đêm ${index + 2} có thêm</h3>${meet(NIGHTS[index + 1])}`}`, `Sang đêm ${index + 2}`, () => startNight(index + 1));
+  show(`<h2>Sổ trực đêm ${index + 1}: qua đêm</h2><p>${r.fish} giỏ cá về, xóm cần ${r.needFish}. ${gain}</p>${log}${meet(NIGHTS[index + 1]) && `<h3>Đêm ${index + 2} có thêm</h3>${meet(NIGHTS[index + 1])}`}`, `Sang đêm ${index + 2}`, () => startNight(index + 1));
 }
 
 function show(html, label, next, extra = '') {

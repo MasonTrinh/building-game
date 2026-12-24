@@ -1,8 +1,8 @@
 {
  "title": "Một luồng đèn",
  "sample": true,
- "version": "0.4",
- "statusVi": "Bản 0.4 có sinh vật, chờ anh chơi",
+ "version": "0.5",
+ "statusVi": "Bản 0.5 có tàu to nhỏ, chờ anh chơi",
  "oneLineVi": "Người trực đèn biển trong đêm bão chỉ có một luồng đèn, phải chọn soi cho thuyền nào về bến và thuyền nào phải tự lo.",
  "facts": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "nameVi": "Rủi ro lớn nhất",
-   "textVi": "Đêm có hai con cùng lúc có thể rối hơn là khó. Mới có máy chơi bản 0.4."
+   "textVi": "Bản 0.5 khó hơn bản 0.4 rõ rệt, có thể quá tay với người mới. Mới có máy chơi."
   }
  ],
  "steps": [
@@ -267,6 +267,12 @@
   }
  ],
  "versions": [
+  {
+   "version": "0.5",
+   "date": "2026-12-24",
+   "whatVi": "Tàu cá có ba cỡ. Tàu to chậm, khó rẽ, dễ quệt đá nhưng chở bốn giỏ cá. Mỗi đêm tính theo giỏ cá thay vì số tàu.",
+   "whyVi": "Anh chơi bản 0.4 thấy thích và muốn tàu khác khối lượng, tàu to đi chậm hơn."
+  },
   {
    "version": "0.4",
    "date": "2026-12-24",

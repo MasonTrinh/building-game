@@ -44,6 +44,16 @@
    "useVi": "Mũi nhọn, có vạch lưới"
   },
   {
+   "file": "fish-boat-small.svg",
+   "nameVi": "Tàu cá nhỏ",
+   "useVi": "Nhanh, chở 1 giỏ"
+  },
+  {
+   "file": "fish-boat-large.svg",
+   "nameVi": "Tàu cá to",
+   "useVi": "Chậm, chở 4 giỏ"
+  },
+  {
    "file": "oil-boat.svg",
    "nameVi": "Thuyền dầu",
    "useVi": "Thân vuông, ba thùng tròn"

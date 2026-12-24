@@ -2,7 +2,7 @@
 import {writeFileSync} from 'node:fs';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
 import {CREATURES} from './creatures.js';
-import {NIGHTS, TRIALS, RULES, createGear, createNight, step, getResult, forecast} from './rules.js';
+import {NIGHTS, TRIALS, RULES, SIZES, createGear, createNight, step, getResult, forecast} from './rules.js';
 
 const GAMES = Number(process.env.GAMES) || 200;
 const DT = 1 / 30;
@@ -15,6 +15,9 @@ const STYLES = [
   {id: 'sweep', nameVi: 'Quét đèn qua lại liên tục', aim: s => -Math.PI / 2 + Math.sin(s.time * 0.9) * 1.2},
   {id: 'soonest', nameVi: 'Thuyền nào sắp đắm nhất thì soi, không nhìn hàng', aim: s => aimAt(pick(s, () => 0))},
   {id: 'fish', nameVi: 'Luôn ưu tiên thuyền cá', aim: s => aimAt(pick(s, b => isFish(b) ? 0 : 1))},
+  {id: 'large', nameVi: 'Luôn ưu tiên tàu to', aim: s => aimAt(pick(s, b => isFish(b) ? -SIZES[b.size].load : 0))},
+  {id: 'small', nameVi: 'Luôn ưu tiên tàu nhỏ', aim: s => aimAt(pick(s, b => isFish(b) ? SIZES[b.size].load : 9))},
+  {id: 'skipLarge', nameVi: 'Bỏ hẳn tàu to', aim: s => aimAt(pick(s, b => b.size === 'large' ? null : isFish(b) ? 0 : 1))},
   {id: 'fishGuard', nameVi: 'Ưu tiên thuyền cá, cá mập tới gần thì soi cá mập', aim: s => guard(s) ?? aimAt(pick(s, b => isFish(b) ? 0 : 1))},
   {id: 'investGuard', nameVi: 'Đêm 1 lo đồ nghề, sau lo cá, có canh cá mập', aim: s => guard(s) ?? aimAt(pick(s, b => isFish(b) === s.index > 0 ? 0 : 1))},
   {id: 'tools', nameVi: 'Luôn ưu tiên thuyền đồ nghề', aim: s => aimAt(pick(s, b => isFish(b) ? 1 : 0))},

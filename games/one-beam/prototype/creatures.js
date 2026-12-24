@@ -1,7 +1,7 @@
 // Creatures that move. Each one breaks a different habit:
 // shark: a boat left on a good course is no longer safe. octopus: an emergency with a short clock. serpent: a wall that moves.
 // Every number is a guess ("đoán") until the owner has played it.
-import {RULES} from './rules.js';
+import {RULES, SIZES} from './rules.js';
 
 export const CREATURES = {
   shark: {speed: 90, biteRadius: 16, scaredFor: 5, fullFor: 4, litRadius: 14},
@@ -114,7 +114,7 @@ function moveSerpent(serpent, state, dt) {
   const rule = CREATURES.serpent;
   if (serpent.mood === 'cross') {
     serpent.x += serpent.side * rule.speed * dt;
-    for (const boat of getBoats(state)) if (isCreatureAt([serpent], boat.x, boat.y, 0)) state.lose(boat, 'rammed');
+    for (const boat of getBoats(state)) if (isCreatureAt([serpent], boat.x, boat.y, 0, SIZES[boat.size].hull - RULES.boatRadius)) state.lose(boat, 'rammed');
     if (getSerpentLinks(serpent).every(link => link.x < -40 || link.x > RULES.width + 40)) {
       if ((serpent.x - RULES.width / 2) * serpent.side > 0) Object.assign(serpent, {mood: 'away', rest: rule.every - rule.warnFor});
     }

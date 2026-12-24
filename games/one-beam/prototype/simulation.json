@@ -11,9 +11,9 @@
      "averageFish": 0,
      "averageGrabbed": 0,
      "averageLost": {
-      "wreck": 5.4,
-      "aground": 5.3,
-      "astray": 1.3
+      "wreck": 5.5,
+      "aground": 5.1,
+      "astray": 1.4
      }
     },
     "shark": {
@@ -21,21 +21,21 @@
      "averageFish": 0,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 3.6,
-      "aground": 3.1,
+      "bitten": 3.7,
+      "aground": 3,
       "wreck": 4.8,
-      "astray": 0.5
+      "astray": 0.6
      }
     },
     "octopus": {
      "winPercent": 0,
      "averageFish": 0,
-     "averageGrabbed": 1.1,
+     "averageGrabbed": 1.3,
      "averageLost": {
-      "wreck": 5.1,
-      "dragged": 1.1,
-      "aground": 4.5,
-      "astray": 1.3
+      "wreck": 5,
+      "dragged": 1.3,
+      "aground": 4.3,
+      "astray": 1.4
      }
     },
     "serpent": {
@@ -43,10 +43,10 @@
      "averageFish": 0,
      "averageGrabbed": 0,
      "averageLost": {
-      "wreck": 4.9,
-      "aground": 4.5,
-      "astray": 1.1,
-      "rammed": 1.5
+      "wreck": 5,
+      "aground": 4.2,
+      "rammed": 1.6,
+      "astray": 1.2
      }
     }
    },
@@ -64,7 +64,7 @@
     0
    ],
    "averageSeconds": [
-    33,
+    34,
     0,
     0,
     0
@@ -75,66 +75,66 @@
    "nameVi": "Quét đèn qua lại liên tục",
    "trials": {
     "rocks": {
-     "winPercent": 0,
-     "averageFish": 4.1,
+     "winPercent": 1,
+     "averageFish": 7.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 4,
-      "wreck": 3.8,
+      "aground": 3.8,
+      "wreck": 3.9,
       "astray": 0.1
      }
     },
     "shark": {
-     "winPercent": 0,
-     "averageFish": 4.1,
+     "winPercent": 1,
+     "averageFish": 7.4,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 3.3,
-      "wreck": 3.7,
-      "bitten": 0.9,
+      "aground": 3.1,
+      "wreck": 3.8,
+      "bitten": 1,
       "astray": 0
      }
     },
     "octopus": {
      "winPercent": 0,
-     "averageFish": 3.1,
-     "averageGrabbed": 1.7,
+     "averageFish": 5.2,
+     "averageGrabbed": 1.8,
      "averageLost": {
-      "dragged": 1.7,
-      "aground": 3.5,
-      "wreck": 3.7,
+      "dragged": 1.8,
+      "aground": 3.4,
+      "wreck": 3.8,
       "astray": 0.1
      }
     },
     "serpent": {
      "winPercent": 0,
-     "averageFish": 3.3,
+     "averageFish": 6,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 3.4,
-      "wreck": 3.6,
-      "rammed": 1.6,
+      "aground": 3.2,
+      "wreck": 3.7,
+      "rammed": 1.7,
       "astray": 0.1
      }
     }
    },
    "winPercent": 0,
    "reached": [
-    27,
+    20,
     1,
     0,
     0
    ],
    "averageFish": [
-    0.9,
-    1.3,
+    1.7,
+    2.4,
     1,
     0
    ],
    "averageSeconds": [
-    33,
-    30,
+    35,
     32,
+    31,
     0
    ]
   },
@@ -143,65 +143,67 @@
    "nameVi": "Thuyền nào sắp đắm nhất thì soi, không nhìn hàng",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 55,
+   "winPercent": 37,
    "reached": [
     100,
-    76,
     63,
-    55
+    43,
+    37
    ],
    "averageFish": [
-    3.9,
-    4.3,
-    5.9,
-    9.9
+    7.8,
+    9.3,
+    12.1,
+    18.7
    ],
    "averageSeconds": [
+    36,
     34,
-    31,
-    35,
-    29
+    38,
+    34
    ]
   },
   {
@@ -209,65 +211,271 @@
    "nameVi": "Luôn ưu tiên thuyền cá",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 60,
+   "winPercent": 40,
    "reached": [
     100,
-    97,
-    89,
-    60
+    77,
+    69,
+    40
    ],
    "averageFish": [
-    4,
-    5,
-    7,
-    8.4
+    8,
+    10.3,
+    15,
+    15.1
    ],
    "averageSeconds": [
+    36,
     33,
+    40,
+    33
+   ]
+  },
+  {
+   "id": "large",
+   "nameVi": "Luôn ưu tiên tàu to",
+   "trials": {
+    "rocks": {
+     "winPercent": 44,
+     "averageFish": 18,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 2.5,
+      "aground": 2.1,
+      "astray": 0.3
+     }
+    },
+    "shark": {
+     "winPercent": 14,
+     "averageFish": 14.2,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "bitten": 2.5,
+      "wreck": 2.2,
+      "aground": 1.3,
+      "astray": 0.2
+     }
+    },
+    "octopus": {
+     "winPercent": 29,
+     "averageFish": 17,
+     "averageGrabbed": 2.4,
+     "averageLost": {
+      "dragged": 0.6,
+      "wreck": 2.5,
+      "aground": 2.1,
+      "astray": 0.4
+     }
+    },
+    "serpent": {
+     "winPercent": 22,
+     "averageFish": 15.5,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 2.6,
+      "rammed": 1.2,
+      "aground": 1.9,
+      "astray": 0.4
+     }
+    }
+   },
+   "winPercent": 5,
+   "reached": [
+    100,
+    51,
+    33,
+    5
+   ],
+   "averageFish": [
+    7.7,
+    8.4,
+    11.3,
+    11.1
+   ],
+   "averageSeconds": [
+    36,
+    33,
+    39,
+    33
+   ]
+  },
+  {
+   "id": "small",
+   "nameVi": "Luôn ưu tiên tàu nhỏ",
+   "trials": {
+    "rocks": {
+     "winPercent": 50,
+     "averageFish": 17.8,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 1.4,
+      "aground": 0.8,
+      "astray": 0.1
+     }
+    },
+    "shark": {
+     "winPercent": 17,
+     "averageFish": 14.8,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "bitten": 2.1,
+      "wreck": 1.1,
+      "aground": 0.4,
+      "astray": 0
+     }
+    },
+    "octopus": {
+     "winPercent": 32,
+     "averageFish": 16,
+     "averageGrabbed": 2.4,
+     "averageLost": {
+      "dragged": 0.4,
+      "wreck": 1.5,
+      "aground": 0.9,
+      "astray": 0.2
+     }
+    },
+    "serpent": {
+     "winPercent": 25,
+     "averageFish": 15.2,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 1.5,
+      "aground": 0.8,
+      "rammed": 0.9,
+      "astray": 0.2
+     }
+    }
+   },
+   "winPercent": 3,
+   "reached": [
+    100,
+    59,
     31,
+    3
+   ],
+   "averageFish": [
+    7.8,
+    9.1,
+    10.7,
+    8.9
+   ],
+   "averageSeconds": [
+    36,
+    33,
+    39,
+    30
+   ]
+  },
+  {
+   "id": "skipLarge",
+   "nameVi": "Bỏ hẳn tàu to",
+   "trials": {
+    "rocks": {
+     "winPercent": 8,
+     "averageFish": 14.9,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 1.2,
+      "aground": 1,
+      "astray": 0.4
+     }
+    },
+    "shark": {
+     "winPercent": 4,
+     "averageFish": 13.2,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "bitten": 2.1,
+      "wreck": 1,
+      "aground": 0.3,
+      "astray": 0.1
+     }
+    },
+    "octopus": {
+     "winPercent": 5,
+     "averageFish": 14.3,
+     "averageGrabbed": 2.5,
+     "averageLost": {
+      "wreck": 1.1,
+      "aground": 0.9,
+      "dragged": 0.5,
+      "astray": 0.4
+     }
+    },
+    "serpent": {
+     "winPercent": 3,
+     "averageFish": 13.5,
+     "averageGrabbed": 0,
+     "averageLost": {
+      "wreck": 1.4,
+      "aground": 0.9,
+      "rammed": 0.7,
+      "astray": 0.3
+     }
+    }
+   },
+   "winPercent": 2,
+   "reached": [
+    100,
+    16,
+    5,
+    2
+   ],
+   "averageFish": [
+    4.5,
+    6.1,
+    10.4,
+    11.7
+   ],
+   "averageSeconds": [
     35,
-    29
+    31,
+    36,
+    31
    ]
   },
   {
@@ -275,66 +483,67 @@
    "nameVi": "Ưu tiên thuyền cá, cá mập tới gần thì soi cá mập",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 94,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.7,
+      "aground": 0.8,
       "wreck": 0.2,
       "bitten": 0.1,
       "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
    "winPercent": 51,
    "reached": [
     100,
-    98,
-    87,
+    96,
+    85,
     51
    ],
    "averageFish": [
-    4,
-    5.7,
-    7,
-    8.3
+    8,
+    13.2,
+    15,
+    15.8
    ],
    "averageSeconds": [
-    33,
-    32,
+    36,
     35,
-    29
+    40,
+    35
    ]
   },
   {
@@ -342,66 +551,67 @@
    "nameVi": "Đêm 1 lo đồ nghề, sau lo cá, có canh cá mập",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 94,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.7,
+      "aground": 0.8,
       "wreck": 0.2,
       "bitten": 0.1,
       "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 66,
+   "winPercent": 56,
    "reached": [
-    100,
-    99,
-    92,
-    66
+    96,
+    94,
+    87,
+    56
    ],
    "averageFish": [
-    3.5,
-    5.8,
-    7.3,
-    8.9
+    7.2,
+    13.5,
+    15.5,
+    16.6
    ],
    "averageSeconds": [
-    34,
-    32,
+    36,
     35,
-    30
+    40,
+    35
    ]
   },
   {
@@ -409,65 +619,67 @@
    "nameVi": "Luôn ưu tiên thuyền đồ nghề",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 12,
+   "winPercent": 10,
    "reached": [
-    100,
-    44,
-    14,
-    12
+    96,
+    39,
+    11,
+    10
    ],
    "averageFish": [
-    3.5,
-    3.3,
-    3.6,
-    9.9
+    7.2,
+    7.5,
+    7.8,
+    18.8
    ],
    "averageSeconds": [
+    36,
     34,
-    31,
-    35,
-    29
+    38,
+    34
    ]
   },
   {
@@ -475,65 +687,67 @@
    "nameVi": "Chỉ soi thuyền cá, bỏ hẳn đồ nghề",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 9,
+   "winPercent": 12,
    "reached": [
     100,
-    91,
-    68,
-    9
+    76,
+    54,
+    12
    ],
    "averageFish": [
-    4,
-    4.7,
-    5.8,
-    5.4
+    8,
+    10.1,
+    12.7,
+    10
    ],
    "averageSeconds": [
-    33,
-    30,
     35,
-    29
+    34,
+    39,
+    32
    ]
   },
   {
@@ -541,65 +755,67 @@
    "nameVi": "Đêm 1 lo đồ nghề, các đêm sau lo cá",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 67,
+   "winPercent": 43,
    "reached": [
-    100,
-    95,
-    89,
-    67
+    96,
+    77,
+    72,
+    43
    ],
    "averageFish": [
-    3.5,
-    5.1,
-    7.3,
-    8.8
+    7.2,
+    10.6,
+    15.7,
+    15.9
    ],
    "averageSeconds": [
+    36,
     34,
-    31,
-    35,
-    29
+    39,
+    34
    ]
   },
   {
@@ -607,65 +823,67 @@
    "nameVi": "Hai đêm đầu lo đủ cá rồi lo đồ nghề, sau đó chỉ lo cá",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 62,
+   "winPercent": 39,
    "reached": [
     100,
-    97,
-    90,
-    62
+    78,
+    69,
+    39
    ],
    "averageFish": [
-    3.9,
-    5,
-    7.1,
-    8.4
+    8,
+    10.3,
+    15.1,
+    15.2
    ],
    "averageSeconds": [
-    34,
-    31,
-    35,
-    29
+    36,
+    33,
+    39,
+    33
    ]
   },
   {
@@ -673,65 +891,67 @@
    "nameVi": "Lo đủ cá trước, dư sức mới cứu đồ nghề",
    "trials": {
     "rocks": {
-     "winPercent": 93,
-     "averageFish": 11.1,
+     "winPercent": 80,
+     "averageFish": 22.2,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 0.6,
-      "wreck": 0.3
+      "aground": 0.8,
+      "wreck": 0.2,
+      "astray": 0
      }
     },
     "shark": {
-     "winPercent": 88,
-     "averageFish": 9.7,
+     "winPercent": 57,
+     "averageFish": 18.7,
      "averageGrabbed": 0,
      "averageLost": {
-      "bitten": 2,
+      "bitten": 2.1,
       "aground": 0.2,
-      "wreck": 0.1
+      "wreck": 0.1,
+      "astray": 0
      }
     },
     "octopus": {
-     "winPercent": 79,
-     "averageFish": 10.1,
-     "averageGrabbed": 2.7,
+     "winPercent": 68,
+     "averageFish": 20.4,
+     "averageGrabbed": 2.8,
      "averageLost": {
-      "aground": 1.3,
       "wreck": 0.4,
+      "aground": 1.2,
       "dragged": 0.2,
       "astray": 0
      }
     },
     "serpent": {
-     "winPercent": 62,
-     "averageFish": 9.2,
+     "winPercent": 52,
+     "averageFish": 18.5,
      "averageGrabbed": 0,
      "averageLost": {
-      "aground": 1.4,
       "wreck": 0.7,
-      "rammed": 0.6,
-      "astray": 0
+      "rammed": 0.7,
+      "aground": 1.2,
+      "astray": 0.1
      }
     }
    },
-   "winPercent": 63,
+   "winPercent": 41,
    "reached": [
     100,
-    97,
-    90,
-    63
+    78,
+    69,
+    41
    ],
    "averageFish": [
-    3.9,
-    5,
-    6.9,
-    8.5
+    8,
+    10.3,
+    14.8,
+    15.3
    ],
    "averageSeconds": [
-    34,
-    31,
-    35,
-    29
+    36,
+    33,
+    40,
+    34
    ]
   }
  ]
