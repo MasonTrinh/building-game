@@ -34,29 +34,49 @@
  ],
  "images": [
   {
-   "file": "hai-dang.svg",
+   "file": "lighthouse.svg",
    "nameVi": "Hải đăng",
    "useVi": "Chỗ người chơi đứng"
   },
   {
-   "file": "thuyen-ca.svg",
+   "file": "fish-boat.svg",
    "nameVi": "Thuyền cá",
    "useVi": "Mũi nhọn, có vạch lưới"
   },
   {
-   "file": "thuyen-dau.svg",
+   "file": "oil-boat.svg",
    "nameVi": "Thuyền dầu",
    "useVi": "Thân vuông, ba thùng tròn"
   },
   {
-   "file": "thuyen-tho-may.svg",
+   "file": "mechanic-boat.svg",
    "nameVi": "Thuyền thợ máy",
    "useVi": "Mũi vát, bánh răng"
   },
   {
-   "file": "da-ngam.svg",
+   "file": "rock.svg",
    "nameVi": "Đá ngầm",
    "useVi": "Chạm là đắm"
+  },
+  {
+   "file": "shark.svg",
+   "nameVi": "Cá mập",
+   "useVi": "Săn thuyền trong tối"
+  },
+  {
+   "file": "octopus.svg",
+   "nameVi": "Bạch tuộc",
+   "useVi": "Tóm thuyền đi ngang"
+  },
+  {
+   "file": "serpent-head.svg",
+   "nameVi": "Đầu thủy quái",
+   "useVi": "Bơi ngang vịnh"
+  },
+  {
+   "file": "serpent-body.svg",
+   "nameVi": "Thân thủy quái",
+   "useVi": "Ghép nhiều đốt thành thân dài"
   }
  ]
 }

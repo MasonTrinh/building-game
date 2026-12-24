@@ -28,6 +28,7 @@ test('creates a game folder, reads it back and refuses a duplicate', async () =>
   const game = await (await fetch(`${base}/api/games/den-bien`)).json();
   assert.equal(game.oneLineVi, 'Soi thuyền'); assert.equal(game.tabs.length, 10);
   assert.equal((await post('/api/games', {title: 'Đèn biển', idea: 'x'})).status, 409);
+  assert.deepEqual(await (await post('/api/games', {title: 'Đèn biển', folder: 'Sea Lamp', idea: 'x'})).json(), {slug: 'sea-lamp'});
 });
 
 test('keeps every note when several are saved at once', async () => {

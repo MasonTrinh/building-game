@@ -18,8 +18,8 @@ function viewOverview(game) {
 
 function viewGenre(game, tab, part) {
   if (!game.genreMatches.length) return setMain(notYet('Chưa định vị thể loại.'));
-  const parts = {khop: ['Khớp thể loại nào', genreMatches], giong: ['Game gần giống', similarGames], huong: ['Các hướng đã xét', () => renderMarkdown(game.docs[tab.file] || '')]};
-  const id = parts[part] ? part : 'khop';
+  const parts = {match: ['Khớp thể loại nào', genreMatches], similar: ['Game gần giống', similarGames], directions: ['Các hướng đã xét', () => renderMarkdown(game.docs[tab.file] || '')]};
+  const id = parts[part] ? part : 'match';
   setMain(`${pills(`#/game/${game.slug}/${tab.id}`, Object.entries(parts).map(([key, [name]]) => ({id: key, name})), id)}<div class="doc">${parts[id][1](game)}</div>`);
 }
 
@@ -64,8 +64,8 @@ async function viewAssets(game, tab) {
 function viewReviews(game, tab, part) {
   if (!game.reviews.length) return setMain(notYet('Chưa vai nào chấm game này.'));
   const all = game.reviews.flatMap(r => r.findings.map(f => ({...f, roleVi: r.roleVi}))), open = all.filter(f => f.stateVi === 'Còn mở');
-  const items = [{id: 'con-mo', name: `Còn mở (${open.length})`}, ...game.reviews.map((r, i) => ({id: String(i + 1), name: r.roleVi}))];
-  const review = game.reviews[Number(part) - 1], id = review ? part : 'con-mo';
+  const items = [{id: 'open', name: `Còn mở (${open.length})`}, ...game.reviews.map((r, i) => ({id: String(i + 1), name: r.roleVi}))];
+  const review = game.reviews[Number(part) - 1], id = review ? part : 'open';
   const body = review
     ? `<p class="lead">${esc(review.verdictVi)}</p><p><span class="tag">Chấm bản ${esc(review.version)}</span></p>${findings(review.findings)}`
     : `<p>${all.length} góp ý từ ${game.reviews.length} lượt chấm, còn ${open.length} chỗ chưa xử lý xong.</p>${open.length ? findings(open, true) : ''}`;
@@ -100,7 +100,7 @@ function bindNoteForm(game, reopen) {
       await api(`games/${game.slug}/notes`, Object.fromEntries(new FormData(form)));
       delete noteDrafts[game.slug]; form.reset();
       status.textContent = 'Đã lưu.';
-      if (location.hash.endsWith('/ghi-chu')) await reopen();
+      if (location.hash.endsWith('/notes')) await reopen();
     } catch (error) { status.textContent = `Chưa lưu được: ${error.message}`; }
     button.disabled = false;
   };

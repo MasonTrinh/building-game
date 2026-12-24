@@ -421,7 +421,7 @@
   ],
   "proposedRoles": [
     {
-      "id": "nguoi-thiet-ke",
+      "id": "designer",
       "nameVi": "Người thiết kế",
       "kind": "làm",
       "oneLineVi": "Viết toàn bộ phần trên giấy: ý tưởng, hướng chơi, luật, chuyện, màn hình, hướng hình ảnh, hướng âm thanh và danh sách cắt bỏ.",
@@ -447,7 +447,7 @@
       ]
     },
     {
-      "id": "nguoi-viet-ho-so",
+      "id": "profile-writer",
       "nameVi": "Người viết hồ sơ",
       "kind": "làm",
       "oneLineVi": "Viết hồ sơ thể loại và các quy tắc trong kho kiến thức, làm trước và tách khỏi từng ý tưởng.",
@@ -468,7 +468,7 @@
       "sourceIds": []
     },
     {
-      "id": "nguoi-dung",
+      "id": "prototype-builder",
       "nameVi": "Người dựng bản thử",
       "kind": "làm",
       "oneLineVi": "Làm ra mọi thứ xem và bấm được: bản chơi thử, màn hình mẫu, hình và tiếng mẫu, và chương trình chạy thử nhiều ván.",
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "id": "cham-luat-choi",
+      "id": "rules-critic",
       "nameVi": "Chấm luật chơi",
       "kind": "chấm",
       "oneLineVi": "Đọc luật và chơi thử trên giấy để xem người chơi có gì đáng nghĩ và có lý do chơi tiếp không. Vòng chơi chính là việc lặp đi lặp lại suốt game, như Tetris: xoay khối, thả khối, xoá hàng.",
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "id": "cham-cot-chuyen",
+      "id": "story-critic",
       "nameVi": "Chấm cốt chuyện",
       "kind": "chấm",
       "oneLineVi": "Chỉ gọi khi game có chuyện: xem chuyện có khớp với việc người chơi đang làm không. Các câu hỏi lấy từ yêu cầu của bạn, không phải từ nguồn ngoài.",
@@ -562,7 +562,7 @@
       "sourceIds": []
     },
     {
-      "id": "cham-man-hinh",
+      "id": "screen-critic",
       "nameVi": "Chấm màn hình",
       "kind": "chấm",
       "oneLineVi": "Nhìn ảnh chụp lúc đang chơi để xem có đọc được, có phản hồi và có thống nhất không.",
@@ -602,7 +602,7 @@
       ]
     },
     {
-      "id": "cham-lam-duoc",
+      "id": "feasibility-critic",
       "nameVi": "Chấm làm được",
       "kind": "chấm",
       "oneLineVi": "Xem có làm nổi không, phải cắt gì, và bản chơi thử có đúng như lời hứa không.",
@@ -632,7 +632,7 @@
       ]
     },
     {
-      "id": "soi-trung-lap",
+      "id": "similarity-scout",
       "nameVi": "Soi trùng lặp",
       "kind": "chấm",
       "oneLineVi": "Mở game thật ra so, chỉ chỗ nào giống quá, chỗ nào là công thức AI hay viết.",
@@ -668,7 +668,7 @@
       ]
     },
     {
-      "id": "nguoi-choi-moi",
+      "id": "new-player",
       "nameVi": "Người chơi mới",
       "kind": "chấm",
       "oneLineVi": "Một AI chưa đọc gì về game, chỉ được nhìn và bấm trong trình duyệt rồi ghi chỗ bị kẹt. Mỗi lượt góp ý dùng một AI mới.",
@@ -706,7 +706,7 @@
       ]
     },
     {
-      "id": "chay-thu-nhieu-van",
+      "id": "simulation",
       "nameVi": "Chạy thử nhiều ván",
       "kind": "chương trình tự chạy",
       "oneLineVi": "Chương trình chơi rất nhiều ván theo vài cách chơi khác nhau rồi đếm kết quả; không phải AI.",
@@ -734,7 +734,7 @@
       ]
     },
     {
-      "id": "kiem-may",
+      "id": "auto-check",
       "nameVi": "Kiểm máy",
       "kind": "chương trình tự chạy",
       "oneLineVi": "Chương trình mở bản thử, bấm tự động và báo lỗi máy móc; không phải AI.",
@@ -763,7 +763,7 @@
       ]
     },
     {
-      "id": "so-ket-luan",
+      "id": "verdict-log",
       "nameVi": "Sổ kết luận",
       "kind": "chương trình tự chạy",
       "oneLineVi": "Giữ các quyết định đã chốt, đếm lượt góp ý và trả lại lời chê điền thiếu; không phải AI nên chỉ kiểm hình thức.",
@@ -844,74 +844,74 @@
   "stepMatrix": [
     {
       "step": "Ý tưởng",
-      "maker": "nguoi-thiet-ke",
+      "maker": "designer",
       "critics": [],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Mới là hỏi bạn từng câu và viết lại cho rõ, chưa có gì để chấm. Bạn đọc và xác nhận đúng ý.",
       "conditionalCritics": []
     },
     {
       "step": "Định vị thể loại",
-      "maker": "nguoi-thiet-ke",
+      "maker": "designer",
       "critics": [
-        "soi-trung-lap"
+        "similarity-scout"
       ],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Lỗi dễ gặp nhất là trích sai nguồn, cho điểm khớp quá tay hoặc bỏ sót game giống. Cả ba đều phải mở nguồn ra mới thấy.",
       "conditionalCritics": []
     },
     {
       "step": "Chọn hướng",
-      "maker": "nguoi-thiet-ke",
+      "maker": "designer",
       "critics": [
-        "cham-luat-choi",
-        "soi-trung-lap"
+        "rules-critic",
+        "similarity-scout"
       ],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Kiểm các hướng có khác nhau thật về cách chơi và hướng mới có trùng game cũ không. Thể loại đã có hồ sơ thì lấy độ khó từ hồ sơ. Bạn chọn.",
       "conditionalCritics": [
         {
-          "role": "cham-lam-duoc",
+          "role": "feasibility-critic",
           "whenVi": "Thể loại của hướng này chưa có hồ sơ."
         }
       ]
     },
     {
       "step": "Vòng chơi chính",
-      "maker": "nguoi-thiet-ke, nguoi-dung",
+      "maker": "designer, prototype-builder",
       "critics": [
-        "cham-luat-choi",
-        "cham-lam-duoc"
+        "rules-critic",
+        "feasibility-critic"
       ],
       "scripts": [
-        "chay-thu-nhieu-van",
-        "so-ket-luan"
+        "simulation",
+        "verdict-log"
       ],
       "whyVi": "Sửa trên giấy rẻ hơn sửa bản chơi. Nếu luật tính được thành số, Người dựng viết chương trình chạy thử. Chấm luật chơi nêu cách chơi cần thử và tự tính lại một ván để kiểm chương trình. Luật không tính được thành số thì để sang bước sau.",
       "conditionalCritics": []
     },
     {
       "step": "Bản thử bằng hình khối đơn giản",
-      "maker": "nguoi-dung",
+      "maker": "prototype-builder",
       "critics": [
-        "nguoi-choi-moi",
-        "cham-lam-duoc"
+        "new-player",
+        "feasibility-critic"
       ],
       "scripts": [
-        "kiem-may",
-        "chay-thu-nhieu-van",
-        "so-ket-luan"
+        "auto-check",
+        "simulation",
+        "verdict-log"
       ],
       "whyVi": "Kiểm có chơi được, có hiểu được và có đúng luật không trước khi tốn thời gian của bạn. Có chạy thử nhiều ván thì Chấm luật chơi kiểm bảng số. Chưa chấm hình đẹp.",
       "conditionalCritics": [
         {
-          "role": "cham-luat-choi",
+          "role": "rules-critic",
           "whenVi": "Có bảng số chạy thử nhiều ván cần kiểm."
         }
       ]
@@ -921,76 +921,76 @@
       "maker": "chủ dự án (người thật)",
       "critics": [],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Chỉ người thật mới nói được vui hay chán. Không cho AI chen ý trước khi bạn nói, để bạn không bị dẫn.",
       "conditionalCritics": []
     },
     {
       "step": "Sửa hoặc bỏ",
-      "maker": "nguoi-thiet-ke, nguoi-dung",
+      "maker": "designer, prototype-builder",
       "critics": [
-        "cham-luat-choi",
-        "nguoi-choi-moi"
+        "rules-critic",
+        "new-player"
       ],
       "scripts": [
-        "kiem-may",
-        "chay-thu-nhieu-van",
-        "so-ket-luan"
+        "auto-check",
+        "simulation",
+        "verdict-log"
       ],
       "whyVi": "Tìm nguyên nhân trước khi sửa, rồi kiểm bản sửa có đúng chỗ bạn thấy chán hoặc rối không. Bản chơi có đổi thì gọi Chấm làm được, chỉ so các luật vừa đổi. Người chơi mới phải là AI mới, chưa thấy bản cũ. Nếu bỏ ý tưởng thì không gọi vai chấm, chỉ ghi lý do. AI chấm bản sửa phải khác AI đã nêu nguyên nhân.",
       "conditionalCritics": [
         {
-          "role": "cham-lam-duoc",
+          "role": "feasibility-critic",
           "whenVi": "Bản chơi có đổi luật."
         }
       ]
     },
     {
       "step": "Cốt chuyện, UI, hình ảnh",
-      "maker": "nguoi-thiet-ke, nguoi-dung",
+      "maker": "designer, prototype-builder",
       "critics": [
-        "cham-man-hinh",
-        "soi-trung-lap",
-        "nguoi-choi-moi"
+        "screen-critic",
+        "similarity-scout",
+        "new-player"
       ],
       "scripts": [
-        "kiem-may",
-        "so-ket-luan"
+        "auto-check",
+        "verdict-log"
       ],
       "whyVi": "Chỉ tới đây khi vòng chơi chính đã ổn. Bỏ Chấm cốt chuyện nếu game không có chuyện. Người thiết kế viết hướng; Người dựng làm màn hình mẫu bấm được, kèm hình và tiếng mẫu để bạn chọn. Người chơi mới chỉ thử đường đi giữa các màn và nhãn nút, không chấm cách chơi. Chấm màn hình không chấm lời tả.",
       "conditionalCritics": [
         {
-          "role": "cham-cot-chuyen",
+          "role": "story-critic",
           "whenVi": "Game có chuyện."
         }
       ]
     },
     {
       "step": "Bản thử đầy đủ hơn",
-      "maker": "nguoi-dung",
+      "maker": "prototype-builder",
       "critics": [
-        "nguoi-choi-moi",
-        "cham-man-hinh",
-        "cham-lam-duoc"
+        "new-player",
+        "screen-critic",
+        "feasibility-critic"
       ],
       "scripts": [
-        "kiem-may",
-        "chay-thu-nhieu-van",
-        "so-ket-luan"
+        "auto-check",
+        "simulation",
+        "verdict-log"
       ],
       "whyVi": "Giờ mới có đủ thứ để nhìn, để kẹt và để so với lời hứa. Ba vai luôn gọi, ba vai còn lại chỉ gọi khi đúng điều kiện ghi kèm. Chỉ chạy thử nhiều ván lại khi luật hoặc con số đổi. Sau đó bạn chơi lại.",
       "conditionalCritics": [
         {
-          "role": "soi-trung-lap",
+          "role": "similarity-scout",
           "whenVi": "Có tên, hình, đoạn chuyện hoặc luật chưa từng được soi."
         },
         {
-          "role": "cham-luat-choi",
+          "role": "rules-critic",
           "whenVi": "Luật hoặc con số đã đổi so với bản được duyệt."
         },
         {
-          "role": "cham-cot-chuyen",
+          "role": "story-critic",
           "whenVi": "Chuyện đã đổi so với bản được duyệt."
         }
       ]
@@ -1000,7 +1000,7 @@
       "maker": "phiên chính (không phải vai)",
       "critics": [],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Chỉ lưu phiên bản, quyết định, lý do và những gì còn là đoán. Không cần chấm thêm.",
       "conditionalCritics": []
@@ -1009,23 +1009,23 @@
   "knowledgeMatrix": [
     {
       "step": "Viết hồ sơ thể loại",
-      "maker": "nguoi-viet-ho-so",
+      "maker": "profile-writer",
       "critics": [
-        "soi-trung-lap"
+        "similarity-scout"
       ],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Hồ sơ sai nguồn thì mọi điểm khớp về sau đều lệch. Người chấm mở lại từng nguồn, rồi bạn duyệt mẫu trước khi viết tiếp."
     },
     {
       "step": "Viết quy tắc cho kho kiến thức",
-      "maker": "nguoi-viet-ho-so",
+      "maker": "profile-writer",
       "critics": [
-        "soi-trung-lap"
+        "similarity-scout"
       ],
       "scripts": [
-        "so-ket-luan"
+        "verdict-log"
       ],
       "whyVi": "Kiểm nguồn, ví dụ game thật và phần \"khi nào không đúng\". Quy tắc rút ra từ lần bạn chơi thử chỉ thêm khi bạn đồng ý."
     }
@@ -1171,164 +1171,164 @@
       "ownerRole": "1. Thiết kế gameplay",
       "questionVi": "Vòng chơi có rõ không?",
       "coveredBy": [
-        "cham-luat-choi"
+        "rules-critic"
       ]
     },
     {
       "ownerRole": "1. Thiết kế gameplay",
       "questionVi": "Người chơi có lựa chọn đáng nghĩ không?",
       "coveredBy": [
-        "cham-luat-choi"
+        "rules-critic"
       ]
     },
     {
       "ownerRole": "1. Thiết kế gameplay",
       "questionVi": "Vì sao muốn chơi tiếp?",
       "coveredBy": [
-        "cham-luat-choi"
+        "rules-critic"
       ]
     },
     {
       "ownerRole": "2. Cân bằng",
       "questionVi": "Độ khó có ổn không?",
       "coveredBy": [
-        "cham-luat-choi",
-        "chay-thu-nhieu-van"
+        "rules-critic",
+        "simulation"
       ]
     },
     {
       "ownerRole": "2. Cân bằng",
       "questionVi": "Phần thưởng có ý nghĩa không?",
       "coveredBy": [
-        "cham-luat-choi",
-        "chay-thu-nhieu-van"
+        "rules-critic",
+        "simulation"
       ]
     },
     {
       "ownerRole": "2. Cân bằng",
       "questionVi": "Có cách chơi nào quá mạnh khiến phần còn lại vô nghĩa không?",
       "coveredBy": [
-        "cham-luat-choi",
-        "chay-thu-nhieu-van"
+        "rules-critic",
+        "simulation"
       ]
     },
     {
       "ownerRole": "3. Cốt chuyện",
       "questionVi": "Có động cơ không?",
       "coveredBy": [
-        "cham-cot-chuyen"
+        "story-critic"
       ]
     },
     {
       "ownerRole": "3. Cốt chuyện",
       "questionVi": "Có xung đột không?",
       "coveredBy": [
-        "cham-cot-chuyen"
+        "story-critic"
       ]
     },
     {
       "ownerRole": "3. Cốt chuyện",
       "questionVi": "Có khớp với thứ người chơi đang làm không?",
       "coveredBy": [
-        "cham-cot-chuyen"
+        "story-critic"
       ]
     },
     {
       "ownerRole": "3. Cốt chuyện",
       "questionVi": "Có sáo rỗng không?",
       "coveredBy": [
-        "soi-trung-lap"
+        "similarity-scout"
       ]
     },
     {
       "ownerRole": "4. UI/UX",
       "questionVi": "Người mới có biết phải làm gì không?",
       "coveredBy": [
-        "nguoi-choi-moi"
+        "new-player"
       ]
     },
     {
       "ownerRole": "4. UI/UX",
       "questionVi": "Có đọc được lúc đang chơi không?",
       "coveredBy": [
-        "cham-man-hinh"
+        "screen-critic"
       ]
     },
     {
       "ownerRole": "4. UI/UX",
       "questionVi": "Bấm có phản hồi không?",
       "coveredBy": [
-        "cham-man-hinh"
+        "screen-critic"
       ]
     },
     {
       "ownerRole": "5. Hình ảnh và âm thanh",
       "questionVi": "Có một phong cách thống nhất không (cả hình và tiếng)?",
       "coveredBy": [
-        "cham-man-hinh"
+        "screen-critic"
       ]
     },
     {
       "ownerRole": "5. Hình ảnh và âm thanh",
       "questionVi": "Có nhìn ra ngay thứ nào quan trọng không?",
       "coveredBy": [
-        "cham-man-hinh"
+        "screen-critic"
       ]
     },
     {
       "ownerRole": "6. Kỹ thuật và phạm vi",
       "questionVi": "Có làm nổi không?",
       "coveredBy": [
-        "cham-lam-duoc"
+        "feasibility-critic"
       ]
     },
     {
       "ownerRole": "6. Kỹ thuật và phạm vi",
       "questionVi": "Phải cắt gì?",
       "coveredBy": [
-        "cham-lam-duoc"
+        "feasibility-critic"
       ]
     },
     {
       "ownerRole": "6. Kỹ thuật và phạm vi",
       "questionVi": "Phần nào khó nhất?",
       "coveredBy": [
-        "cham-lam-duoc"
+        "feasibility-critic"
       ]
     },
     {
       "ownerRole": "7. Người chơi mới",
       "questionVi": "Đi qua bản chơi thử như người chưa biết gì, bị kẹt hoặc không hiểu ở đâu?",
       "coveredBy": [
-        "nguoi-choi-moi"
+        "new-player"
       ]
     },
     {
       "ownerRole": "8. Phản biện chống slop",
       "questionVi": "Chỗ nào chép công thức?",
       "coveredBy": [
-        "soi-trung-lap"
+        "similarity-scout"
       ]
     },
     {
       "ownerRole": "8. Phản biện chống slop",
       "questionVi": "Giống game khác ở đâu?",
       "coveredBy": [
-        "soi-trung-lap"
+        "similarity-scout"
       ]
     },
     {
       "ownerRole": "8. Phản biện chống slop",
       "questionVi": "Chỗ nào thừa tính năng?",
       "coveredBy": [
-        "cham-luat-choi"
+        "rules-critic"
       ]
     },
     {
       "ownerRole": "8. Phản biện chống slop",
       "questionVi": "Chỗ nào nói hay mà không chơi được?",
       "coveredBy": [
-        "cham-lam-duoc"
+        "feasibility-critic"
       ]
     }
   ],

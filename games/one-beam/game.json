@@ -1,8 +1,8 @@
 {
  "title": "Một luồng đèn",
  "sample": true,
- "version": "0.3",
- "statusVi": "Bản thử chờ anh chơi",
+ "version": "0.4",
+ "statusVi": "Bản 0.4 có sinh vật, chờ anh chơi",
  "oneLineVi": "Người trực đèn biển trong đêm bão chỉ có một luồng đèn, phải chọn soi cho thuyền nào về bến và thuyền nào phải tự lo.",
  "facts": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "nameVi": "Rủi ro lớn nhất",
-   "textVi": "Chọn thuyền có thể vẫn chưa đủ đáng nghĩ với người thật. Máy không nhìn hàng còn thắng 68%, máy biết đổi ưu tiên thắng 88%."
+   "textVi": "Đêm có hai con cùng lúc có thể rối hơn là khó. Mới có máy chơi bản 0.4."
   }
  ],
  "steps": [
@@ -72,15 +72,15 @@
  ],
  "tabs": [
   {
-   "id": "tong-quan",
+   "id": "overview",
    "nameVi": "Tổng quan",
    "kind": "overview"
   },
   {
-   "id": "the-loai",
+   "id": "genre",
    "nameVi": "Thể loại",
    "kind": "genre",
-   "file": "01-huong-choi.md"
+   "file": "01-direction.md"
   },
   {
    "id": "gameplay",
@@ -90,44 +90,50 @@
    "extra": "simulation"
   },
   {
-   "id": "choi-thu",
+   "id": "creatures",
+   "nameVi": "Sinh vật",
+   "kind": "doc",
+   "file": "07-creatures.md"
+  },
+  {
+   "id": "play",
    "nameVi": "Chơi thử",
    "kind": "play"
   },
   {
-   "id": "cot-chuyen",
+   "id": "story",
    "nameVi": "Cốt chuyện",
    "kind": "doc",
-   "file": "03-cot-chuyen.md",
+   "file": "03-story.md",
    "draft": true
   },
   {
-   "id": "man-hinh",
+   "id": "screens",
    "nameVi": "Màn hình",
    "kind": "doc",
-   "file": "04-man-hinh.md",
+   "file": "04-screens.md",
    "draft": true
   },
   {
-   "id": "hinh-tieng",
+   "id": "art",
    "nameVi": "Hình và tiếng",
    "kind": "assets",
-   "file": "05-hinh-va-tieng.md",
+   "file": "05-art-and-sound.md",
    "draft": true
   },
   {
-   "id": "cat-bo",
+   "id": "cuts",
    "nameVi": "Cắt bỏ và rủi ro",
    "kind": "doc",
-   "file": "06-cat-bo-va-rui-ro.md"
+   "file": "06-cuts-and-risks.md"
   },
   {
-   "id": "phan-bien",
+   "id": "reviews",
    "nameVi": "Phản biện",
    "kind": "reviews"
   },
   {
-   "id": "ghi-chu",
+   "id": "notes",
    "nameVi": "Nhận xét của anh",
    "kind": "notes"
   }
@@ -246,9 +252,27 @@
    "url": "https://en.wikipedia.org/wiki/Flight_Control_(video_game)",
    "sameVi": "Dẫn nhiều phương tiện về đích cùng lúc.",
    "differentVi": "Vẽ đường cho máy bay tự theo. Ở đây quay đèn đi là hết dẫn."
+  },
+  {
+   "title": "Eldritch Shores",
+   "sameVi": "Dẫn nhiều thuyền tránh đá bằng ánh đèn, có bạch tuộc khổng lồ.",
+   "differentVi": "Họ soi vào đá để thuyền thấy mà tránh. Bạch tuộc của họ bị soi thì tấn công.",
+   "url": "https://both-potatoes.itch.io/eldritch-shores"
+  },
+  {
+   "title": "The Beasts of Keelbarrow Coast",
+   "sameVi": "Gác đèn ban đêm, soi đèn đuổi quái.",
+   "differentVi": "Họ bảo vệ tháp, không dẫn thuyền.",
+   "url": "https://kwabsi.itch.io/the-beasts-of-keelbarrow-coast"
   }
  ],
  "versions": [
+  {
+   "version": "0.4",
+   "date": "2026-12-24",
+   "whatVi": "Thêm cá mập, bạch tuộc, thủy quái biết di chuyển. Có nút chơi thử riêng từng con.",
+   "whyVi": "Anh chơi bản 0.3 thấy thích nhưng đá đứng yên chưa đủ khó."
+  },
   {
    "version": "0.3",
    "date": "2026-12-24",

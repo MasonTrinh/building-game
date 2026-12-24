@@ -13,6 +13,8 @@ Vòng chơi chính là việc lặp đi lặp lại suốt game, như Tetris là
 - Thuyền đang được soi rẽ dần về bến và tránh đá. Soi trễ quá thì không kịp.
 - Thuyền đồ nghề chở nặng nên rẽ chậm, phải soi lâu hơn thuyền cá nhiều.
 - Thuyền vào theo từng đợt, mỗi đợt nhiều chiếc cùng lúc.
+- Từ đêm 2 có sinh vật biết di chuyển. Xem phần *Sinh vật*.
+- Vạch vàng nghĩa là thuyền tự về được nếu không gặp cá mập.
 - Đâm đá hoặc dạt vào bờ là đắm. Trôi khỏi màn hình là đi lạc.
 - Mỗi đêm cần đủ số thuyền cá về. Thiếu thì trực lại đêm đó. Đồ nghề của các đêm trước vẫn giữ, đồ nghề cứu được trong đêm thua thì không tính.
 
@@ -31,8 +33,8 @@ Vòng chơi chính là việc lặp đi lặp lại suốt game, như Tetris là
 | Đêm | Thuyền cá | Cần về | Đồ nghề | Có gì mới |
 |---|---|---|---|---|
 | 1 | 4 | 2 | Dầu, thợ máy | Học xoay đèn, mỗi đợt 2 thuyền |
-| 2 | 6 | 4 | 2 dầu, 1 thợ máy | Dòng nước đẩy nhẹ, mỗi đợt 4 thuyền |
-| 3 | 8 | 5 | 2 dầu, 2 thợ máy | Nhiều đá hơn, nước đẩy ngược lại, mỗi đợt 5 thuyền |
-| 4 | 12 | 8 | Không có | Đông thuyền nhất |
+| 2 | 6 | 4 | 2 dầu, 1 thợ máy | **Cá mập**, dòng nước đẩy nhẹ, mỗi đợt 4 thuyền |
+| 3 | 8 | 5 | 2 dầu, 2 thợ máy | **Bạch tuộc**, nhiều đá hơn, nước đẩy ngược lại, mỗi đợt 5 thuyền |
+| 4 | 12 | 8 | Không có | **Thủy quái và cá mập**, đông thuyền nhất |
 
-Mọi con số ở đây là **đoán**. Chúng được chọn nhờ máy chạy thử, chưa có người chơi.
+Mọi con số ở đây là **đoán**. Chúng được chọn nhờ máy chạy thử, sau khi anh chơi bản 0.3 và thấy cần khó hơn.

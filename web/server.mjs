@@ -90,7 +90,7 @@ async function readGame(folder, slug) {
 async function createGame(root, body) {
   const title = cleanText(body.title, 80), idea = cleanText(body.idea, 2000);
   if (!title || !idea) throw fail(400, 'Cần tên và ý tưởng.');
-  const slug = toSlug(title);
+  const slug = toSlug(cleanText(body.folder, 60) || title);
   if (!slug) throw fail(400, 'Tên cần có chữ hoặc số.');
   const folder = join(root, 'games', slug);
   if (await exists(folder)) throw fail(409, 'Đã có game trùng tên thư mục này.');

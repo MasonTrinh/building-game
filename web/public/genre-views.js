@@ -11,16 +11,16 @@ const FAMILIES = [
 ];
 const FIT = {easy: 'Dễ làm bản thử', medium: 'Làm được, cần cắt bớt', hard: 'Khó làm bản thử', 'not-fit': 'Không hợp bản thử một người'};
 const AXES = {theme: ['Chủ đề', 'Game lấy bối cảnh và không khí gì.'], visualStyle: ['Hình ảnh', 'Nhìn vào thấy kiểu vẽ nào.'], narrative: ['Kể chuyện', 'Có chuyện không, kể bằng cách nào.'], structure: ['Cấu trúc', 'Màn chơi, cách làm lại, số người và góc nhìn được sắp ra sao.']};
-export const LIST_TABS = {'the-loai': ['Thể loại', viewCards], 'phoi-hop': ['Chơi phối hợp', viewCoop], ...Object.fromEntries(Object.entries(AXES).map(([k, [name]]) => [k, [name, (data, images, profiles) => viewAxis(data, k)]])), 'cach-chia': ['Cách chia', viewRule], 'khong-tinh': ['Tên bị loại', viewRejected], 'thu-xep': ['Xếp thử', viewStress], nguon: ['Nguồn', viewSources]};
-const GENRE_TABS = {'tom-tat': ['Tóm tắt', tabSummary], 'nhan-biet': ['Dấu hiệu nhận biết', tabSigns], 'game-mau': ['Game mẫu', tabExamples], 'cach-lam': ['UI, chuyện, điều khiển', tabCraft], 'loi-slop': ['Lỗi và AI slop', tabMistakes], 'ban-thu': ['Làm bản thử', tabPrototype], nguon: ['Nguồn', tabSources]};
-const SHORT_TABS = ['tom-tat', 'nhan-biet', 'game-mau', 'ban-thu', 'nguon'];
+export const LIST_TABS = {'all': ['Thể loại', viewCards], 'co-op': ['Chơi phối hợp', viewCoop], ...Object.fromEntries(Object.entries(AXES).map(([k, [name]]) => [k, [name, (data, images, profiles) => viewAxis(data, k)]])), 'rules': ['Cách chia', viewRule], 'rejected': ['Tên bị loại', viewRejected], 'sorting-test': ['Xếp thử', viewStress], sources: ['Nguồn', viewSources]};
+const GENRE_TABS = {'summary': ['Tóm tắt', tabSummary], 'signs': ['Dấu hiệu nhận biết', tabSigns], 'examples': ['Game mẫu', tabExamples], 'craft': ['UI, chuyện, điều khiển', tabCraft], 'mistakes': ['Lỗi và AI slop', tabMistakes], 'prototype': ['Làm bản thử', tabPrototype], sources: ['Nguồn', tabSources]};
+const SHORT_TABS = ['summary', 'signs', 'examples', 'prototype', 'sources'];
 
 export async function drawGenreList(tabId, profiles, isCurrent) {
   const [data, images, coop] = await Promise.all([...loadResearch(), loadFile('/research/step-1/coop.json')]);
   if (!isCurrent()) return;
-  const id = LIST_TABS[tabId] ? tabId : 'the-loai';
-  setHead({title: `${data.genres.length} thể loại`, note: 'Mỗi thể loại là một việc người chơi làm đi làm lại, và điều làm việc đó khó.', base: '#/genres', current: id, parts: toTabs(LIST_TABS), path: `research/step-1/${id === 'phoi-hop' ? 'coop' : 'genres'}.json`});
-  setMain(`<div class="doc wide">${LIST_TABS[id][1](id === 'phoi-hop' ? {...data, coop} : data, images, profiles)}</div>`);
+  const id = LIST_TABS[tabId] ? tabId : 'all';
+  setHead({title: `${data.genres.length} thể loại`, note: 'Mỗi thể loại là một việc người chơi làm đi làm lại, và điều làm việc đó khó.', base: '#/genres', current: id, parts: toTabs(LIST_TABS), path: `research/step-1/${id === 'co-op' ? 'coop' : 'genres'}.json`});
+  setMain(`<div class="doc wide">${LIST_TABS[id][1](id === 'co-op' ? {...data, coop} : data, images, profiles)}</div>`);
 }
 
 export async function drawGenre(genreId, tabId, profiles, isCurrent) {
@@ -28,7 +28,7 @@ export async function drawGenre(genreId, tabId, profiles, isCurrent) {
   if (!isCurrent()) return;
   const genre = data.genres.find(g => g.id === genreId), profile = profiles.find(p => p.id === genreId);
   if (!genre) throw new Error('Không có thể loại này.');
-  const tabs = toTabs(GENRE_TABS).filter(t => profile || SHORT_TABS.includes(t.id)), id = tabs.some(t => t.id === tabId) ? tabId : 'tom-tat';
+  const tabs = toTabs(GENRE_TABS).filter(t => profile || SHORT_TABS.includes(t.id)), id = tabs.some(t => t.id === tabId) ? tabId : 'summary';
   setHead({title: genre.nameVi, note: `${genre.nameEn}. ${profile ? 'Hồ sơ đầy đủ, có nguồn cho từng ý.' : 'Mới có thông tin ngắn, chưa có hồ sơ đầy đủ.'}`, base: `#/genre/${genreId}`, partsOf: profile ? '' : genre.nameVi, current: id, parts: tabs, path: profile ? `knowledge/genres/${genreId}.json` : 'research/step-1/genres.json'});
   setMain(`<div class="doc">${GENRE_TABS[id][1]({genre, profile, data, images})}</div>`);
 }

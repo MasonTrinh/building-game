@@ -45,9 +45,9 @@ async function listPages() {
   const page = (href, name, where, words = '') => ({href, name, where, key: simplify(`${name} ${where} ${words}`)});
   return [
     ...games.flatMap(g => [page(`#/game/${g.slug}`, g.title, 'Game'), ...g.tabs.map(t => page(`#/game/${g.slug}/${t.id}`, t.nameVi, g.title))]),
-    ...reports.map(r => page(`#/reports/${r.id}`, r.title, 'Báo cáo')), page('#/reports/quyet-dinh', 'Quyết định đã chốt', 'Báo cáo'), page('#/reports/ban-goc', 'Ghi chép gốc', 'Báo cáo'),
+    ...reports.map(r => page(`#/reports/${r.id}`, r.title, 'Báo cáo')), page('#/reports/decisions', 'Quyết định đã chốt', 'Báo cáo'), page('#/reports/working-notes', 'Ghi chép gốc', 'Báo cáo'),
     ...genres.map(g => page(`#/genre/${g.id}`, g.nameVi, profiles.some(p => p.id === g.id) ? 'Thể loại, hồ sơ đầy đủ' : 'Thể loại', `${g.nameEn} ${g.examples.map(e => e.title).join(' ')}`)),
-    ...Object.entries(LIST_TABS).map(([id, [name]]) => page(`#/genres/${id}`, name, 'Bản đồ thể loại', id === 'phoi-hop' ? 'co-op coop' : '')),
+    ...Object.entries(LIST_TABS).map(([id, [name]]) => page(`#/genres/${id}`, name, 'Bản đồ thể loại', id === 'co-op' ? 'co-op coop' : '')),
     ...Object.entries(ROLE_TABS).map(([id, [name]]) => page(`#/roles/${id}`, name, 'Các vai'))
   ];
 }

@@ -1,73 +1,91 @@
 # Building game
 
-Một harness giúp AI biến ý tưởng game còn thô thành bản thiết kế và bản chơi thử nhỏ trên trình duyệt, dành cho người không biết làm game.
+A harness that helps AI turn a rough game idea into a design and a small playable browser prototype, made for someone who has never designed a game.
 
-Harness ở đây là bộ quy trình, kiến thức và các vai AI kiểm tra lẫn nhau. Nó có ba nhiệm vụ:
+The harness is a process, a knowledge base and a set of AI roles that check each other. It has three jobs:
 
-- Bù phần kiến thức làm game mà chủ dự án chưa có.
-- Chặn game làm cho có: vòng chơi nhạt, chép ý tưởng cũ, số liệu bịa.
-- Cho chơi thử sớm để bỏ sớm ý tưởng dở.
+- Fill in the game design knowledge the owner does not have.
+- Block low-effort AI games: dull core loops, copied ideas, made-up numbers.
+- Get to a playable test early, so weak ideas are dropped early.
 
-**Đang ở bước 2/5.** Chưa chứng minh được harness làm ra game tốt hơn AI tự làm. Bước 4 sẽ trả lời câu này.
+**Currently at step 2 of 5.** It is not yet proven that the harness makes better games than AI working alone. Step 4 answers that.
 
-## Chạy web
+## Run the web app
 
-Cần Node.js 22, không phải cài thêm gì.
+Needs Node.js 22. There is nothing to install.
 
 ```
 npm start
 ```
 
-Mở http://localhost:4310. Web chỉ chạy trên máy này. Tắt bằng `Ctrl + C`. Ảnh game mẫu lấy từ Wikipedia nên cần mạng mới hiện.
+Open http://localhost:4310. The app only listens on this machine. Stop it with `Ctrl + C`. Pictures of real games load from Wikipedia, so they need an internet connection.
 
-Chạy kiểm tra tự động:
+Run the automated tests:
 
 ```
 npm test
 ```
 
-## Trong web có gì
+## What is in the app
 
-Mọi mục nằm ở cột trái. Bấm một mục thì các phần của nó xổ ra ngay bên dưới. Bấm phím `/` để tìm nhanh, gõ không dấu cũng được. Cuối cột trái có nút đổi nền sáng, tối và nút tạo game.
+The app's text is in Vietnamese. Everything is in the left column: click an item and its parts open below it. Press `/` to search; accents are optional. The light/dark switch and the button for a new game are at the bottom of the column.
 
-| Mục ở cột trái | Xem được gì |
+| Item | What it shows |
 |---|---|
-| Tất cả game | Trang đầu, mỗi game một ảnh lớn |
-| Từng game | Mỗi game có các phần hướng chơi, gameplay, cốt chuyện, hình và tiếng, chơi thử, các vai chấm, ghi chú |
-| Báo cáo | Tiến độ, kết quả từng bước, quyết định đã chốt, ghi chép gốc |
-| Bản đồ thể loại | 37 thể loại, chơi phối hợp, chủ đề, hình ảnh, cách kể chuyện, cấu trúc |
-| Các vai | Ai làm, ai chấm, bước nào gọi vai nào |
-| Hồ sơ thể loại đầy đủ | Vòng chơi, dấu hiệu nhận biết, game mẫu, lỗi hay gặp, cách làm bản thử |
+| Tất cả game (All games) | Home page, one large picture per game |
+| One game | Genre, gameplay, story, screens, art and sound, playable prototype, reviews, notes |
+| Báo cáo (Reports) | Progress, results of each step, decisions, original working notes |
+| Bản đồ thể loại (Genre map) | 37 genres, co-op, themes, visual styles, storytelling, structure |
+| Các vai (Roles) | Who makes, who reviews, and which step calls which role |
+| Hồ sơ đầy đủ (Full profiles) | Core loop, signs, example games, common mistakes, how to prototype |
 
-## Dùng thế nào
+## How to use it
 
-1. Đọc `Báo cáo` để biết dự án đang tới đâu.
-2. Mở game *Một luồng đèn*, vào phần `Chơi thử`, chơi rồi ghi nhận xét ngay bên cạnh.
-3. Có ý tưởng mới thì bấm `Tạo game mới`. Web tạo thư mục và lưu ý tưởng.
-4. Mở Claude Code trong thư mục này và nhờ làm tiếp game đó. Web chỉ để xem và ghi chú, chưa tự gọi AI.
+1. Read the reports to see where the project stands.
+2. Open the sample game *Một luồng đèn* (`games/one-beam`), go to `Chơi thử`, play, and write a note next to the game.
+3. For a new idea, click `Tạo game mới`. The app creates a folder and saves the idea.
+4. Open Claude Code in this folder and ask it to continue that game. The app only shows files and saves notes; it does not call AI.
 
-## Quy trình làm một game
+## Process for one game
 
-Ý tưởng → định vị thể loại → chọn hướng → vòng chơi chính → bản thử bằng hình đơn giản → chủ dự án chơi → sửa hoặc bỏ → chuyện, màn hình, hình ảnh → bản thử đầy đủ hơn → lưu.
+Idea → place the genre → choose a direction → core loop → prototype with simple shapes → owner plays → fix or drop → story, screens, art → fuller prototype → save.
 
-Vòng chơi chính chưa ổn thì chưa viết chuyện dài và chưa làm hình đẹp. Bỏ một ý tưởng dở cũng là kết quả tốt, miễn là ghi lại lý do.
+No long story and no polished art until the core loop works. Dropping a weak idea is a good result, as long as the reason is written down.
 
-## Thư mục
+## Folders
 
 ```
-BRIEF.md          Yêu cầu gốc của dự án
-decisions.json    Các quyết định đã chốt
-reports/          Báo cáo hiện trên web
-games/            Mỗi game một thư mục
-knowledge/genres/ Hồ sơ thể loại đầy đủ
-research/step-1/  Nghiên cứu về thể loại, phối hợp và vai
-web/              Máy chủ và giao diện web
+BRIEF.md          Original brief. Section 1 is the owner's prompt, word for word
+decisions.json    Decisions already made
+reports/          Reports shown in the app
+games/            One folder per game
+knowledge/genres/ Full genre profiles. FORMAT.md describes the format
+research/step-1/  Research on genres, co-op and roles
+web/              Server and web app
 ```
 
-Trong mỗi thư mục game, `game.json` khai báo các phần hiện ở cột trái và ảnh bìa (`cover`). Thêm file `.json` vào `knowledge/genres/` hoặc `.md` vào `reports/` là web tự hiện.
+Inside a game folder (`one-beam` as the example):
 
-## Quy ước
+```
+game.json              Parts shown in the left column, cover, status, versions
+01-direction.md        Directions considered
+02-gameplay.md         Rules and core loop
+03-story.md            Story
+04-screens.md          Screens and interface
+05-art-and-sound.md    Art and sound
+06-cuts-and-risks.md   What was cut, and the risks
+07-creatures.md        Extra page, only in one-beam
+assets/                Images and sounds
+prototype/             Playable version and simulation
+reviews/               Findings from each reviewing role
+notes.json             The owner's notes
+```
 
-- Số chưa có người chơi kiểm thì ghi là "đoán". Điều chưa mở nguồn thì ghi là "chưa kiểm".
-- Học cách làm từ game thật, không chép nhân vật, hình, tên hay cốt chuyện.
-- Khóa API để trong `.env`, không đưa lên git.
+A new `.json` file in `knowledge/genres/` or a new `.md` file in `reports/` shows up in the app by itself.
+
+## Conventions
+
+- File names, folder names, ids and guides are in English. Reports and text shown in the app are in Vietnamese.
+- A number nobody has playtested is marked "đoán" (guess). A claim whose source was not opened is marked "chưa kiểm" (unchecked).
+- Learn how real games work. Do not copy their characters, art, names or stories.
+- API keys stay in `.env`, never in git.

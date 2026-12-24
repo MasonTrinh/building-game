@@ -15,11 +15,11 @@ Web xem kết quả được làm sớm hơn thứ tự này theo yêu cầu c�
 ## Đang chờ chủ dự án
 
 1. Đọc ba hồ sơ mẫu và nói mẫu này ổn chưa.
-2. Chơi thử game *Một luồng đèn* đủ bốn đêm rồi ghi nhận xét.
+2. Chơi bản 0.4 của *Một luồng đèn*, có cá mập, bạch tuộc và thủy quái, rồi ghi nhận xét.
 3. Đưa một ý tưởng nhỏ cho bước 3.
 
 ## Điều chưa biết
 
 - Harness có làm ra game tốt hơn AI tự làm hay không. Bước 4 mới trả lời được.
 - Sáu vai chấm có hơn một vai chấm kỹ hay không.
-- Game mẫu có khiến người thật phải phân vân hay không. Tới giờ mới có máy và AI chơi.
+- Game mẫu có khiến người thật phải phân vân hay không. Anh thích bản 0.3 nhưng thấy chưa đủ khó.

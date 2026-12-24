@@ -75,7 +75,7 @@ details>div{padding:0 16px 16px}
 </style>
 </head>
 <body>
-<nav class="bar"><div><a href="#chot">Cần chốt</a><a href="#theloai">Thể loại</a><a href="#nhom">Bốn nhóm khác</a><a href="#vai">Các vai</a><a href="#vi-sao">Vì sao chia vậy</a><a href="#nguon">Nguồn và chỗ chưa kiểm</a></div></nav>
+<nav class="bar"><div><a href="#decide">Cần chốt</a><a href="#genres">Thể loại</a><a href="#groups">Bốn nhóm khác</a><a href="#roles">Các vai</a><a href="#why">Vì sao chia vậy</a><a href="#sources">Nguồn và chỗ chưa kiểm</a></div></nav>
 <main id="app"></main>
 <dialog id="dlg" aria-label="Chi tiết thể loại"></dialog>
 <script id="data" type="application/json">"__DATA__"</script>
@@ -103,7 +103,7 @@ function render() {
 }
 
 function askSection() {
-  return `<section id="chot"><h1>Bước 1: chốt ${G.genres.length} thể loại và ${R.proposedRoles.length} vai</h1>
+  return `<section id="decide"><h1>Bước 1: chốt ${G.genres.length} thể loại và ${R.proposedRoles.length} vai</h1>
   <p>Danh sách đã qua người làm và người chấm riêng, tối đa 3 vòng. Anh chọn ở dưới, bấm nút, rồi dán câu trả lời vào khung chat. Chưa có hồ sơ hay game nào được viết.</p>
   <div class="panel">${D.questions.map(q => `<div class="q"><div><h3>${esc(q.title)}</h3><p class="small" style="margin-top:6px">${esc(q.body)}</p></div><div role="radiogroup" aria-label="${esc(q.title)}">${q.options.map((o, i) => `<label><input type="radio" name="${q.id}" value="${i}"> ${esc(o)}${i === 0 ? ' <span class="dim">(em đề xuất)</span>' : ''}</label>`).join('')}</div></div>`).join('')}
   <div class="q"><div><h3>Anh muốn nói thêm</h3><p class="small" style="margin-top:6px">Thể loại nào đọc không hiểu, thiếu gì, thừa gì.</p></div><textarea id="note" rows="3" aria-label="Anh muốn nói thêm"></textarea></div>
@@ -112,7 +112,7 @@ function askSection() {
 }
 
 function genreSection() {
-  return `<section id="theloai"><h2>${G.genres.length} thể loại</h2>
+  return `<section id="genres"><h2>${G.genres.length} thể loại</h2>
   <p>Mỗi thể loại trả lời hai câu: người chơi làm đi làm lại việc gì, và điều gì làm việc đó khó. Bấm vào ảnh để xem dấu hiệu, chỗ dễ nhầm và game mẫu. Sáu nhóm bên dưới chỉ để dễ tìm.</p>
   <div class="filters" role="group" aria-label="Lọc theo mức dễ làm">${[['all','Tất cả'], ...Object.entries(FIT)].map(([k, v]) => `<button data-fit="${k}">${v} (${k === 'all' ? G.genres.length : G.genres.filter(g => g.prototypeFit.level === k).length})</button>`).join('')}</div>
   <p class="small dim">Mức dễ hay khó là đoán, chưa làm thử.</p><div id="cards"></div></section>`;
@@ -152,7 +152,7 @@ function openGenre(id) {
 
 function axisSection() {
   const names = {theme:['Chủ đề','Game lấy bối cảnh, không khí gì.'], visualStyle:['Phong cách hình ảnh','Nhìn vào thấy kiểu vẽ nào.'], narrative:['Kiểu kể chuyện','Có chuyện không, kể bằng cách nào.'], structure:['Cấu trúc (nhóm em thêm)','Màn chơi, cách làm lại, số người, góc nhìn được sắp ra sao.']};
-  return `<section id="nhom"><h2>Bốn nhóm tách riêng khỏi thể loại</h2><p>Ba nhóm đầu là anh yêu cầu. Nhóm Cấu trúc là đề xuất thêm: roguelike hay thế giới mở không nói người chơi làm gì. Slay the Spire đánh bài, Hades đánh cận chiến, cả hai đều là roguelike.</p><div class="axes">${Object.entries(names).map(([k, [n, t]]) => `<div class="panel"><h3>${n}</h3><p class="small dim">${t}</p>${axisItems(G.otherAxes[k])}</div>`).join('')}</div></section>`;
+  return `<section id="groups"><h2>Bốn nhóm tách riêng khỏi thể loại</h2><p>Ba nhóm đầu là anh yêu cầu. Nhóm Cấu trúc là đề xuất thêm: roguelike hay thế giới mở không nói người chơi làm gì. Slay the Spire đánh bài, Hades đánh cận chiến, cả hai đều là roguelike.</p><div class="axes">${Object.entries(names).map(([k, [n, t]]) => `<div class="panel"><h3>${n}</h3><p class="small dim">${t}</p>${axisItems(G.otherAxes[k])}</div>`).join('')}</div></section>`;
 }
 
 function axisItems(items) {
@@ -162,7 +162,7 @@ function axisItems(items) {
 
 function roleSection() {
   const kinds = [['làm','Làm ra sản phẩm'],['chấm','Chấm, không được tự làm'],['chương trình tự chạy','Chương trình máy, không phải AI']];
-  return `<section id="vai"><h2>Các vai</h2><p>Mỗi vai phải bắt được một loại lỗi mà vai khác không bắt được, và phải có bằng chứng thật. Không vai nào được nói “game vui”.</p>
+  return `<section id="roles"><h2>Các vai</h2><p>Mỗi vai phải bắt được một loại lỗi mà vai khác không bắt được, và phải có bằng chứng thật. Không vai nào được nói “game vui”.</p>
   <h3 class="fam">8 vai của anh đổi thế nào</h3><div class="wrap"><table><thead><tr><th>Vai của anh</th><th>Đề xuất</th><th>Vì sao</th></tr></thead><tbody>${R.ownerRolesReview.map(r => `<tr><td><b>${esc(r.ownerRole)}</b></td><td>${cap(r.verdict)}</td><td>${you(r.whyVi)}</td></tr>`).join('')}</tbody></table></div>
   ${kinds.map(([k, t]) => { const l = R.proposedRoles.filter(r => r.kind === k); return `<h3 class="fam">${t} (${l.length})</h3><div class="roles">${l.map(roleCard).join('')}</div>`; }).join('')}
   <h3 class="fam">Bước nào gọi vai nào</h3><div class="wrap"><table><thead><tr><th>Bước</th><th>Ai làm</th><th>Luôn chấm</th><th>Chỉ gọi khi</th><th>Chương trình</th></tr></thead><tbody>${R.stepMatrix.map((s, i) => `<tr><td><b>${i + 1}. ${esc(s.step === 'Tôi chơi thử' ? 'Anh chơi thử' : s.step)}</b></td><td>${s.maker.split(', ').map(roleName).join(', ')}</td><td>${s.critics.map(roleName).join(', ') || 'Không gọi'}</td><td>${(s.conditionalCritics || []).map(c => `<b>${roleName(c.role)}:</b> ${you(c.whenVi)}`).join('<br>') || ''}</td><td>${s.scripts.map(roleName).join(', ')}</td></tr>`).join('')}</tbody></table></div>
@@ -176,7 +176,7 @@ function roleCard(r) {
 
 function whySection() {
   const t = G.stressTest, none = t.filter(s => !s.primary);
-  return `<section id="vi-sao"><h2>Vì sao chia vậy</h2><p>${esc(G.inclusionRule.summaryVi)}</p>
+  return `<section id="why"><h2>Vì sao chia vậy</h2><p>${esc(G.inclusionRule.summaryVi)}</p>
   <details open><summary>Năm phép thử để thành một thể loại</summary><div><ul>${G.inclusionRule.tests.map(x => `<li><b>${esc(x.nameVi)}:</b> ${esc(x.ruleVi)}</li>`).join('')}</ul></div></details>
   <details><summary>Các nguồn chia khác nhau ở đâu (${G.disagreements.length} chỗ)</summary><div>${G.disagreements.map(d => `<h3 style="margin-top:14px">${esc(d.topicVi)}</h3><ul>${d.positions.map(p => `<li>${sourceLink(p.sourceId)}: ${esc(p.saysVi)}</li>`).join('')}</ul><p><b>Em chọn:</b> ${esc(d.ourChoiceVi)} ${esc(d.whyVi)}</p>`).join('')}</div></details>
   <details><summary>Những tên không được tính là thể loại (${G.rejected.length})</summary><div><ul>${G.rejected.map(x => `<li><b>${esc(x.nameVi)}:</b> ${esc(x.whyVi)} <span class="dim">Chuyển về: ${esc(x.goesToVi)}</span></li>`).join('')}</ul></div></details>
@@ -185,7 +185,7 @@ function whySection() {
 
 function sourceSection() {
   const list = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.howItDividesVi ? `: ${esc(s.howItDividesVi)}` : ''}</li>`;
-  return `<section id="nguon"><h2>Nguồn và chỗ chưa kiểm</h2><details open><summary>Chưa kiểm được</summary><div><ul>${[...G.unverified, ...R.unverified].map(x => `<li>${you(typeof x === 'string' ? x : x.whatVi || x.itemVi || JSON.stringify(x))}</li>`).join('')}</ul></div></details><details><summary>Nguồn về thể loại (${G.sources.length})</summary><div><ul>${G.sources.map(list).join('')}</ul></div></details><details><summary>Nguồn về vai (${R.sources.length})</summary><div><ul>${R.sources.map(list).join('')}</ul></div></details><p class="small dim">Ảnh game tải thẳng từ Wikipedia để xem, không lưu trong dự án và không dùng trong game làm ra.</p></section>`;
+  return `<section id="sources"><h2>Nguồn và chỗ chưa kiểm</h2><details open><summary>Chưa kiểm được</summary><div><ul>${[...G.unverified, ...R.unverified].map(x => `<li>${you(typeof x === 'string' ? x : x.whatVi || x.itemVi || JSON.stringify(x))}</li>`).join('')}</ul></div></details><details><summary>Nguồn về thể loại (${G.sources.length})</summary><div><ul>${G.sources.map(list).join('')}</ul></div></details><details><summary>Nguồn về vai (${R.sources.length})</summary><div><ul>${R.sources.map(list).join('')}</ul></div></details><p class="small dim">Ảnh game tải thẳng từ Wikipedia để xem, không lưu trong dự án và không dùng trong game làm ra.</p></section>`;
 }
 
 function bind() {
