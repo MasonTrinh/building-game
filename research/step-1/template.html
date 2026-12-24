@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bước 1: chốt thể loại và vai</title>
+<style>
+:root{--bg:#eceff1;--card:#fff;--ink:#15202b;--dim:#566573;--line:#cfd6db;--mark:#0b5d57;--markbg:#dcefec;--no:#a5341f;--nobg:#f9e5e0;--shot:#1b2126}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h2{font-size:23px;line-height:1.25;margin:0 0 6px}
+h3{font-size:17px;line-height:1.3;margin:0}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--mark)}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b7de0;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.bar div{max-width:1240px;margin:auto;padding:0 20px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+.bar a{color:#fff;text-decoration:none;padding:13px 12px;white-space:nowrap;font-size:15px}
+.bar a:hover{background:#2b3947}
+main{max-width:1240px;margin:auto;padding:28px 20px 80px}
+section{margin:0 0 52px}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.q label{display:block;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin-bottom:8px;cursor:pointer}
+.q label:has(input:checked){border-color:var(--mark);background:var(--markbg)}
+.q textarea,.out{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px;background:#fff}
+.main-btn{background:var(--mark);color:#fff;border:0;border-radius:6px;padding:11px 18px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:7px 12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fam{font-size:18px;margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.g.off{opacity:.55}
+.shot{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--shot)}
+.open{border:0;background:none;padding:0;text-align:left;display:block;width:100%}
+.g .b{padding:12px 14px;flex:1;display:flex;flex-direction:column;gap:7px}
+.g p{margin:0;font-size:15px}
+.cap{font-size:13px;color:var(--dim)}
+.keep{display:flex;gap:6px;margin-top:auto;padding-top:6px}
+.keep button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px;font-size:14px}
+.keep button[aria-pressed=true][data-v=keep]{background:var(--markbg);border-color:var(--mark);font-weight:600}
+.keep button[aria-pressed=true][data-v=drop]{background:var(--nobg);border-color:var(--no);font-weight:600}
+dialog{border:0;border-radius:8px;padding:0;width:min(920px,94vw);max-height:90vh;color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,26,.6)}
+.d{padding:22px 24px 26px}
+.d h3{margin:18px 0 6px}
+.d ul{margin:0;padding-left:20px}
+.close{position:sticky;top:0;float:right;margin:10px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.noimg{display:grid;place-items:center;aspect-ratio:16/10;background:var(--shot);color:#c3ccd3;font-size:14px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:#f5f7f8;font-size:14px}
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.axes dt{font-weight:600}.axes dd{margin:0 0 9px;font-size:15px}
+.axes h4{margin:14px 0 6px;color:var(--dim);font-size:14px;font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+summary{cursor:pointer;padding:13px 16px;font-weight:600}
+details>div{padding:0 16px 16px}
+.roles details{border:0;margin:8px 0 0}.roles summary{padding:4px 0}.roles details>div{padding:0}
+.roles ul{margin:6px 0 10px;padding-left:20px;font-size:15px}
+@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr)}h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="bar"><div><a href="#chot">Cần chốt</a><a href="#theloai">Thể loại</a><a href="#nhom">Bốn nhóm khác</a><a href="#vai">Các vai</a><a href="#vi-sao">Vì sao chia vậy</a><a href="#nguon">Nguồn và chỗ chưa kiểm</a></div></nav>
+<main id="app"></main>
+<dialog id="dlg" aria-label="Chi tiết thể loại"></dialog>
+<script id="data" type="application/json">"__DATA__"</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const G = D.genres, R = D.roles, KEY = 'building-game-step-1';
+const FAMILIES = [
+  ['Khéo tay, phản xạ', ['platformer','shooter','melee-action','fighting','stealth','aim-release','rhythm','racing','vehicle-sim','sports','arcade-reflex','typing','photography']],
+  ['Nghĩ và tìm ra', ['puzzle','tile-matching','word','quiz','hidden-object']],
+  ['Chuyện và nhân vật', ['adventure','interactive-story','rpg','life-sim']],
+  ['Tính nước, điều quân', ['turn-based-tactics','real-time-tactics','turn-based-strategy','rts','tower-defense','auto-battler','moba','card','board']],
+  ['Quản lý, tích lũy', ['management','time-management','survival','idle']],
+  ['Khác', ['gambling','social-deduction']]
+];
+const FIT = {easy:'Dễ làm bản thử', medium:'Làm được, cần cắt bớt', hard:'Khó làm bản thử', 'not-fit':'Không hợp bản thử một người'};
+const state = load();
+let fitFilter = 'all';
+
+render();
+
+function render() {
+  document.getElementById('app').innerHTML = [askSection(), genreSection(), axisSection(), roleSection(), whySection(), sourceSection()].join('');
+  bind();
+  refresh();
+}
+
+function askSection() {
+  return `<section id="chot"><h1>Bước 1: chốt ${G.genres.length} thể loại và ${R.proposedRoles.length} vai</h1>
+  <p>Danh sách đã qua người làm và người chấm riêng, tối đa 3 vòng. Anh chọn ở dưới, bấm nút, rồi dán câu trả lời vào khung chat. Chưa có hồ sơ hay game nào được viết.</p>
+  <div class="panel">${D.questions.map(q => `<div class="q"><div><h3>${esc(q.title)}</h3><p class="small" style="margin-top:6px">${esc(q.body)}</p></div><div role="radiogroup" aria-label="${esc(q.title)}">${q.options.map((o, i) => `<label><input type="radio" name="${q.id}" value="${i}"> ${esc(o)}${i === 0 ? ' <span class="dim">(em đề xuất)</span>' : ''}</label>`).join('')}</div></div>`).join('')}
+  <div class="q"><div><h3>Anh muốn nói thêm</h3><p class="small" style="margin-top:6px">Thể loại nào đọc không hiểu, thiếu gì, thừa gì.</p></div><textarea id="note" rows="3" aria-label="Anh muốn nói thêm"></textarea></div>
+  <button class="main-btn" id="copy">Chép câu trả lời</button> <span id="copied" class="small" role="status"></span>
+  <textarea class="out small" id="out" rows="8" readonly aria-label="Câu trả lời để dán" style="margin-top:12px"></textarea></div></section>`;
+}
+
+function genreSection() {
+  return `<section id="theloai"><h2>${G.genres.length} thể loại</h2>
+  <p>Mỗi thể loại trả lời hai câu: người chơi làm đi làm lại việc gì, và điều gì làm việc đó khó. Bấm vào ảnh để xem dấu hiệu, chỗ dễ nhầm và game mẫu. Sáu nhóm bên dưới chỉ để dễ tìm.</p>
+  <div class="filters" role="group" aria-label="Lọc theo mức dễ làm">${[['all','Tất cả'], ...Object.entries(FIT)].map(([k, v]) => `<button data-fit="${k}">${v} (${k === 'all' ? G.genres.length : G.genres.filter(g => g.prototypeFit.level === k).length})</button>`).join('')}</div>
+  <p class="small dim">Mức dễ hay khó là đoán, chưa làm thử.</p><div id="cards"></div></section>`;
+}
+
+function drawCards() {
+  const placed = new Set(FAMILIES.flatMap(f => f[1]));
+  const families = [...FAMILIES, ['Chưa xếp nhóm', G.genres.filter(g => !placed.has(g.id)).map(g => g.id)]];
+  document.getElementById('cards').innerHTML = families.map(([name, ids]) => {
+    const list = ids.map(id => G.genres.find(g => g.id === id)).filter(g => g && (fitFilter === 'all' || g.prototypeFit.level === fitFilter));
+    return list.length ? `<h3 class="fam">${name}</h3><div class="grid">${list.map(card).join('')}</div>` : '';
+  }).join('');
+}
+
+function card(g) {
+  const pick = [...g.examples].sort((a, b) => rank(a) - rank(b))[0];
+  const dropped = state.genres[g.id] === 'drop';
+  return `<article class="g ${dropped ? 'off' : ''}"><button class="open" data-open="${g.id}" aria-label="Xem chi tiết ${esc(g.nameVi)}">${shot(pick)}</button>
+  <div class="b"><span class="cap">${esc(pick.title)}${image(pick) ? ', ' + image(pick).kindVi : ''}</span><h3>${esc(g.nameVi)} <span class="dim small">${esc(g.nameEn)}</span></h3>
+  <p>${esc(g.oneLineVi)}</p><p><b>Khó vì:</b> ${esc(g.pressureVi)}</p><p class="cap">Game mẫu: ${g.examples.map(e => esc(e.title)).join(', ')}</p><p class="cap">${FIT[g.prototypeFit.level]}</p>
+  <div class="keep"><button data-id="${g.id}" data-v="keep" aria-pressed="${!dropped}">Giữ</button><button data-id="${g.id}" data-v="drop" aria-pressed="${dropped}">Bỏ</button></div></div></article>`;
+}
+
+function openGenre(id) {
+  const g = G.genres.find(x => x.id === id), dlg = document.getElementById('dlg');
+  dlg.innerHTML = `<button class="close">Đóng</button><div class="d"><h2>${esc(g.nameVi)} <span class="dim small">${esc(g.nameEn)}</span></h2><p>${esc(g.oneLineVi)}</p>
+  <div class="ex">${g.examples.map(e => `<div>${shot(e)}<b>${esc(e.title)}</b> <span class="dim small">${e.year || 'năm: chưa kiểm'}</span><p class="small" style="margin:4px 0">${esc(e.whyVi)}</p><span class="small"><a href="${esc(e.url)}" target="_blank" rel="noopener">Wikipedia</a>${image(e) ? ` · <a href="${esc(image(e).credit)}" target="_blank" rel="noopener">nguồn ảnh</a>` : ''}</span></div>`).join('')}</div>
+  <h3>Người chơi tìm cảm giác gì</h3><p>${esc(g.feelingVi)}</p><h3>Vòng chơi chính</h3><p>${esc(g.loopVi)}</p><h3>Điều làm khó</h3><p>${esc(g.pressureVi)}</p>
+  <h3>Dấu hiệu bắt buộc</h3><ul>${li(g.mustHaveSignsVi)}</ul>
+  <h3>Dễ nhầm với</h3><ul>${g.confusedWith.map(c => `<li><b>${esc(genreName(c.id))}:</b> ${esc(c.howToTellVi)}</li>`).join('')}</ul>
+  <h3>Nhánh con</h3><ul>${g.commonSubtypes.map(s => `<li>${esc(s.nameVi || s)}${s.exampleGame ? `, ví dụ ${esc(s.exampleGame)}` : ''}</li>`).join('')}</ul>
+  <h3>Làm bản thử</h3><p>${FIT[g.prototypeFit.level]} (đoán). ${esc(g.prototypeFit.whyVi)}</p>
+  <h3>Nguồn có nhắc thể loại này</h3><ul>${g.sourceIds.map(s => G.sources.find(x => x.id === s)).filter(Boolean).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ul></div>`;
+  dlg.querySelector('.close').onclick = () => dlg.close();
+  dlg.showModal(); dlg.scrollTop = 0;
+}
+
+function axisSection() {
+  const names = {theme:['Chủ đề','Game lấy bối cảnh, không khí gì.'], visualStyle:['Phong cách hình ảnh','Nhìn vào thấy kiểu vẽ nào.'], narrative:['Kiểu kể chuyện','Có chuyện không, kể bằng cách nào.'], structure:['Cấu trúc (nhóm em thêm)','Màn chơi, cách làm lại, số người, góc nhìn được sắp ra sao.']};
+  return `<section id="nhom"><h2>Bốn nhóm tách riêng khỏi thể loại</h2><p>Ba nhóm đầu là anh yêu cầu. Nhóm Cấu trúc là đề xuất thêm: roguelike hay thế giới mở không nói người chơi làm gì. Slay the Spire đánh bài, Hades đánh cận chiến, cả hai đều là roguelike.</p><div class="axes">${Object.entries(names).map(([k, [n, t]]) => `<div class="panel"><h3>${n}</h3><p class="small dim">${t}</p>${axisItems(G.otherAxes[k])}</div>`).join('')}</div></section>`;
+}
+
+function axisItems(items) {
+  const groups = [...new Set(items.map(i => i.group || ''))];
+  return groups.map(gr => `${gr ? `<h4>${cap(gr)}</h4>` : ''}<dl>${items.filter(i => (i.group || '') === gr).map(i => `<dt>${esc(i.nameVi)}</dt><dd>${esc(i.oneLineVi)} <span class="dim">${esc(i.exampleGame)}</span></dd>`).join('')}</dl>`).join('');
+}
+
+function roleSection() {
+  const kinds = [['làm','Làm ra sản phẩm'],['chấm','Chấm, không được tự làm'],['chương trình tự chạy','Chương trình máy, không phải AI']];
+  return `<section id="vai"><h2>Các vai</h2><p>Mỗi vai phải bắt được một loại lỗi mà vai khác không bắt được, và phải có bằng chứng thật. Không vai nào được nói “game vui”.</p>
+  <h3 class="fam">8 vai của anh đổi thế nào</h3><div class="wrap"><table><thead><tr><th>Vai của anh</th><th>Đề xuất</th><th>Vì sao</th></tr></thead><tbody>${R.ownerRolesReview.map(r => `<tr><td><b>${esc(r.ownerRole)}</b></td><td>${cap(r.verdict)}</td><td>${you(r.whyVi)}</td></tr>`).join('')}</tbody></table></div>
+  ${kinds.map(([k, t]) => { const l = R.proposedRoles.filter(r => r.kind === k); return `<h3 class="fam">${t} (${l.length})</h3><div class="roles">${l.map(roleCard).join('')}</div>`; }).join('')}
+  <h3 class="fam">Bước nào gọi vai nào</h3><div class="wrap"><table><thead><tr><th>Bước</th><th>Ai làm</th><th>Luôn chấm</th><th>Chỉ gọi khi</th><th>Chương trình</th></tr></thead><tbody>${R.stepMatrix.map((s, i) => `<tr><td><b>${i + 1}. ${esc(s.step === 'Tôi chơi thử' ? 'Anh chơi thử' : s.step)}</b></td><td>${s.maker.split(', ').map(roleName).join(', ')}</td><td>${s.critics.map(roleName).join(', ') || 'Không gọi'}</td><td>${(s.conditionalCritics || []).map(c => `<b>${roleName(c.role)}:</b> ${you(c.whenVi)}`).join('<br>') || ''}</td><td>${s.scripts.map(roleName).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+  <details style="margin-top:16px"><summary>Vai đã xét nhưng không thêm (${R.consideredNotAdded.length})</summary><div><ul>${R.consideredNotAdded.map(c => `<li><b>${esc(c.nameVi)}:</b> ${you(c.whyVi)} <span class="dim">Chuyển về: ${you(c.whereItGoesVi)}</span></li>`).join('')}</ul></div></details>
+  <details><summary>Luật khi làm và phản biện (${R.critiqueProtocol.rules.length})</summary><div><ul>${R.critiqueProtocol.rules.map(r => `<li><b>${you(r.ruleVi)}</b> ${you(r.whyVi)}</li>`).join('')}</ul></div></details></section>`;
+}
+
+function roleCard(r) {
+  return `<article class="panel"><h3>${esc(r.nameVi)}</h3><p class="small" style="margin-top:6px">${you(r.oneLineVi)}</p><p class="small">${you(r.exampleFindingVi)}</p><details><summary>Hỏi gì, cần bằng chứng gì</summary><div><ul>${r.checksVi.map(x => `<li>${you(x)}</li>`).join('')}</ul><b class="small">Bằng chứng</b><ul>${r.evidenceVi.map(x => `<li>${you(x)}</li>`).join('')}</ul><p class="small"><b>Không được chấm:</b> ${you(r.cannotJudgeVi)}</p></div></details></article>`;
+}
+
+function whySection() {
+  const t = G.stressTest, none = t.filter(s => !s.primary);
+  return `<section id="vi-sao"><h2>Vì sao chia vậy</h2><p>${esc(G.inclusionRule.summaryVi)}</p>
+  <details open><summary>Năm phép thử để thành một thể loại</summary><div><ul>${G.inclusionRule.tests.map(x => `<li><b>${esc(x.nameVi)}:</b> ${esc(x.ruleVi)}</li>`).join('')}</ul></div></details>
+  <details><summary>Các nguồn chia khác nhau ở đâu (${G.disagreements.length} chỗ)</summary><div>${G.disagreements.map(d => `<h3 style="margin-top:14px">${esc(d.topicVi)}</h3><ul>${d.positions.map(p => `<li>${sourceLink(p.sourceId)}: ${esc(p.saysVi)}</li>`).join('')}</ul><p><b>Em chọn:</b> ${esc(d.ourChoiceVi)} ${esc(d.whyVi)}</p>`).join('')}</div></details>
+  <details><summary>Những tên không được tính là thể loại (${G.rejected.length})</summary><div><ul>${G.rejected.map(x => `<li><b>${esc(x.nameVi)}:</b> ${esc(x.whyVi)} <span class="dim">Chuyển về: ${esc(x.goesToVi)}</span></li>`).join('')}</ul></div></details>
+  <details><summary>Thử xếp ${t.length} game thật: ${none.length} game không khớp trọn mục nào, ${t.filter(s => s.result === 'mơ hồ').length} game lưng chừng</summary><div><p>${esc(G.noMatch.whenVi)} Khi đó harness nói thẳng, không ép vào một mục cho có.</p><div class="wrap"><table><thead><tr><th>Game</th><th>Thể loại chính</th><th>Ghi chú</th></tr></thead><tbody>${[...none, ...t.filter(s => s.primary)].map(s => `<tr><td>${esc(s.game)}</td><td>${s.primary ? esc(genreName(s.primary)) : '<b>Không khớp trọn</b>'}</td><td>${esc(s.note || '')}</td></tr>`).join('')}</tbody></table></div></div></details></section>`;
+}
+
+function sourceSection() {
+  const list = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.howItDividesVi ? `: ${esc(s.howItDividesVi)}` : ''}</li>`;
+  return `<section id="nguon"><h2>Nguồn và chỗ chưa kiểm</h2><details open><summary>Chưa kiểm được</summary><div><ul>${[...G.unverified, ...R.unverified].map(x => `<li>${you(typeof x === 'string' ? x : x.whatVi || x.itemVi || JSON.stringify(x))}</li>`).join('')}</ul></div></details><details><summary>Nguồn về thể loại (${G.sources.length})</summary><div><ul>${G.sources.map(list).join('')}</ul></div></details><details><summary>Nguồn về vai (${R.sources.length})</summary><div><ul>${R.sources.map(list).join('')}</ul></div></details><p class="small dim">Ảnh game tải thẳng từ Wikipedia để xem, không lưu trong dự án và không dùng trong game làm ra.</p></section>`;
+}
+
+function bind() {
+  document.addEventListener('click', e => {
+    const open = e.target.closest('[data-open]'), keep = e.target.closest('[data-v]'), fit = e.target.closest('[data-fit]');
+    if (open) openGenre(open.dataset.open);
+    if (keep) { state.genres[keep.dataset.id] = keep.dataset.v; const y = scrollY; refresh(); scrollTo({top: y, behavior: 'instant'}); document.querySelector(`[data-id="${keep.dataset.id}"][data-v="${keep.dataset.v}"]`)?.focus({preventScroll: true}); }
+    if (fit) { fitFilter = fit.dataset.fit; refresh(); }
+    if (e.target.id === 'dlg') e.target.close();
+  });
+  document.querySelectorAll('.q input').forEach(i => { i.checked = String(state.answers[i.name] ?? '') === i.value; i.onchange = () => { state.answers[i.name] = i.value; refresh(false); }; });
+  const note = document.getElementById('note'); note.value = state.note; note.oninput = () => { state.note = note.value; refresh(false); };
+  document.getElementById('copy').onclick = async () => {
+    const out = document.getElementById('out'); let ok = true;
+    try { await navigator.clipboard.writeText(out.value); } catch { out.select(); ok = document.execCommand('copy'); }
+    document.getElementById('copied').textContent = ok ? 'Đã chép, anh dán vào khung chat.' : 'Chưa chép được, anh bôi đen ô dưới rồi chép tay.';
+  };
+}
+
+function refresh(cards = true) {
+  if (cards) drawCards();
+  document.querySelectorAll('[data-fit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fit === fitFilter));
+  const dropped = G.genres.filter(g => state.genres[g.id] === 'drop').map(g => g.nameVi);
+  document.getElementById('out').value = ['Chốt bước 1:', ...D.questions.map((q, i) => `${i + 1}. ${q.title} ${state.answers[q.id] === undefined ? '(chưa chọn)' : q.options[state.answers[q.id]]}`), `Thể loại bỏ: ${dropped.join(', ') || 'không bỏ gì'}`, state.note ? `Nói thêm: ${state.note}` : ''].filter(Boolean).join('\n');
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+}
+
+function load() { try { return {genres: {}, answers: {}, note: '', ...JSON.parse(localStorage.getItem(KEY))}; } catch { return {genres: {}, answers: {}, note: ''}; } }
+function image(e) { return D.images[decodeURIComponent(e.url.split('/').pop()).replaceAll('_', ' ')]; }
+function rank(e) { return !image(e) ? 2 : image(e).kindVi === 'ảnh lúc chơi' ? 0 : 1; }
+function shot(e) { return image(e) ? `<img class="shot" loading="lazy" referrerpolicy="no-referrer" src="${esc(image(e).src)}" alt="${esc(e.title)}, ${image(e).kindVi}">` : '<div class="noimg">Không có ảnh</div>'; }
+function genreName(id) { return G.genres.find(g => g.id === id)?.nameVi || id; }
+function roleName(id) { return R.proposedRoles.find(r => r.id === id)?.nameVi || you(id.replace('chủ dự án (người thật)', 'anh')); }
+function sourceLink(id) { const s = G.sources.find(x => x.id === id); return s ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(id); }
+function you(t) { return esc(t).replace(/(?<!nhóm |&quot;|“)\b[Bb]ạn(?! bè)/g, m => m[0] === 'B' ? 'Anh' : 'anh'); }
+function li(a) { return a.map(x => `<li>${esc(x)}</li>`).join(''); }
+function cap(s) { return esc(s[0].toUpperCase() + s.slice(1)); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+</script>
+</body>
+</html>

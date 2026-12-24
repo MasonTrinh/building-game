@@ -1,0 +1,7 @@
+[
+ {"id":"genres","title":"Danh sách thể loại này dùng được chưa?","body":"Muốn bỏ thể loại nào thì bấm Bỏ ở thẻ của nó. Con số này do quy tắc chia mà ra, không nhắm trước.","options":["Dùng, trừ những mục anh đã bấm Bỏ","Chưa, cần sửa thêm"]},
+ {"id":"structure","title":"Thêm nhóm Cấu trúc bên cạnh bốn nhóm của anh?","body":"Nhóm này chứa roguelike, thế giới mở, theo lượt, góc nhìn. Không thêm thì các tên đó phải nằm lẫn trong thể loại.","options":["Thêm","Không thêm"]},
+ {"id":"gambling","title":"Cờ bạc giả lập (như Slotomania) có được làm thể loại chính không?","body":"Nó qua được cả năm phép thử, nhưng ít lựa chọn đáng nghĩ và dễ gây nghiện.","options":["Không, chỉ để nhận ra ý tưởng thuộc loại này","Có, dùng như thể loại khác"]},
+ {"id":"roles","title":"Đổi 8 vai của anh thành 3 vai làm, 6 vai chấm, 3 chương trình?","body":"Thay đổi chính: tách người làm khỏi người chấm, gộp UI với hình ảnh, để máy chạy thử nhiều ván thay vì AI đoán cân bằng. 6 vai chấm có hơn 1 vai chấm hay không thì chưa biết, bước 3 mới đo được.","options":["Đồng ý, bước 3 đo lại","Giữ nguyên 8 vai của anh"]},
+ {"id":"profiles","title":"Viết hồ sơ mẫu cho 3 thể loại nào trước?","body":"Ba thể loại nên khác hẳn nhau và làm được bản thử nhỏ. Bộ em đề xuất gồm một game nhanh tay, một game tính toán, một game kể chuyện.","options":["Arcade phản xạ, Đánh bài, Truyện tương tác","Nhảy vượt chướng ngại, Giải đố, Quản lý","Anh tự chọn, ghi ở ô nói thêm"]}
+]
