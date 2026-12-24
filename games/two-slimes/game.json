@@ -1,35 +1,36 @@
 {
- "title": "Chung một bụng",
- "version": "0.1",
- "statusVi": "Bản thiết kế đầu tiên, chờ anh xem cơ chế và cốt chuyện",
- "oneLineVi": "Hai con slime từng là một. Nuốt đồ vật và sinh vật để lấy tính chất, nuốt cả nhau để trộn, trên đường tìm cách nhập lại.",
+ "title": "Sông Mềm",
+ "version": "0.2",
+ "statusVi": "Xây lại từ đầu, chờ anh xem cốt truyện",
+ "oneLineVi": "Làng slime mắc bệnh lạ. Hai đứa trẻ đi tìm bà lang từng cứu làng, rồi biết được bà đã trả giá bằng cả một làng khác.",
  "cover": "assets/cover.svg",
  "facts": [
   {
-   "nameVi": "Ai chơi",
-   "textVi": "Hai người chơi cùng nhau, thích giải đố và cốt chuyện hơn là nhanh tay."
+   "nameVi": "Kiểu game",
+   "textVi": "Phiêu lưu giải đố 3D cho hai người chơi cùng nhau, làm thành ba phần."
   },
   {
    "nameVi": "Làm gì",
-   "textVi": "Nuốt vật để có tính chất, nuốt bạn để trộn hai tính chất. Con ngoài đi, con trong bắn chiêu."
+   "textVi": "Hút tính chất ra khỏi vật, ví dụ dòng chảy của sông, rồi đổ vào vật khác. Mỗi đứa chỉ giữ được một thứ."
   },
   {
    "nameVi": "Điểm sáng tạo",
-   "textVi": "Mỗi chương đổi luật nuốt nhau, từ trộn chiêu tới lúc bụng bạn là một căn phòng đi vào được."
+   "textVi": "Tính chất không mất đi, chỉ đổi chỗ. Luật chơi này cũng chính là bí mật của bà chữa bệnh."
   },
   {
    "nameVi": "Khác game đã có ở đâu",
-   "textVi": "Slime nhập lại không mới. Điểm riêng là con ở trong vẫn có việc, và luật nuốt nhau đổi theo câu chuyện."
+   "textVi": "Đã có game chuyển tính chất giữa các vật. Chưa thấy game nào trong số đã tìm cho hai người làm việc đó và lấy nó làm cốt truyện."
   },
   {
    "nameVi": "Rủi ro lớn nhất",
-   "textVi": "Năm chương năm luật thì tốn rất nhiều công. Và một người có thể nghĩ hết phần người kia."
+   "textVi": "Quá lớn để làm hết một lần. Nên thử trước một đoạn ở chương dòng sông."
   }
  ],
  "steps": [
   {
    "nameVi": "Ý tưởng",
-   "state": "done"
+   "state": "done",
+   "noteVi": "Cốt truyện dịch bệnh là ý của anh"
   },
   {
    "nameVi": "Định vị thể loại",
@@ -38,36 +39,28 @@
   {
    "nameVi": "Chọn hướng",
    "state": "done",
-   "noteVi": "Ý slime nuốt đồ là của anh"
+   "noteVi": "Xây lại sau nhận xét bản 0.1"
   },
   {
-   "nameVi": "Vòng chơi chính",
-   "state": "done"
-  },
-  {
-   "nameVi": "Bản thử hình khối",
+   "nameVi": "Cốt truyện và thế giới",
    "state": "draft",
-   "noteVi": "Có bản sớm 3 màn của chương 1. Anh nói xem bằng ảnh là đủ"
+   "noteVi": "Phần 1 viết xong sáu chương"
+  },
+  {
+   "nameVi": "Cơ chế",
+   "state": "draft"
   },
   {
    "nameVi": "Anh xem thiết kế",
    "state": "now"
   },
   {
-   "nameVi": "Sửa hoặc bỏ",
-   "state": "todo"
-  },
-  {
-   "nameVi": "Cốt chuyện, UI, hình ảnh",
+   "nameVi": "Phản biện",
    "state": "draft",
-   "noteVi": "Có cốt chuyện năm chương và tranh từng cảnh"
+   "noteVi": "Vai đọc truyện đã chấm một lượt, còn cơ chế chưa ai chấm"
   },
   {
-   "nameVi": "Bản thử đầy đủ hơn",
-   "state": "todo"
-  },
-  {
-   "nameVi": "Lưu",
+   "nameVi": "Chọn một đoạn làm thử",
    "state": "todo"
   }
  ],
@@ -78,48 +71,46 @@
    "kind": "overview"
   },
   {
-   "id": "gameplay",
-   "nameVi": "Cơ chế",
+   "id": "story",
+   "nameVi": "Cốt truyện phần 1",
    "kind": "doc",
-   "file": "02-gameplay.md"
+   "file": "01-story.md"
   },
   {
-   "id": "story",
-   "nameVi": "Cốt chuyện",
+   "id": "world",
+   "nameVi": "Thế giới",
    "kind": "doc",
-   "file": "03-story.md",
-   "draft": true
+   "file": "02-world.md"
+  },
+  {
+   "id": "mechanics",
+   "nameVi": "Cơ chế",
+   "kind": "doc",
+   "file": "03-mechanics.md"
+  },
+  {
+   "id": "series",
+   "nameVi": "Cả loạt",
+   "kind": "doc",
+   "file": "04-series.md"
   },
   {
    "id": "art",
    "nameVi": "Hình và tiếng",
    "kind": "assets",
-   "file": "05-art-and-sound.md",
-   "draft": true
+   "file": "05-art-and-sound.md"
   },
   {
    "id": "genre",
    "nameVi": "Thể loại",
    "kind": "genre",
-   "file": "01-direction.md"
+   "file": "06-direction.md"
   },
   {
    "id": "cuts",
-   "nameVi": "Cắt bỏ và rủi ro",
+   "nameVi": "Rủi ro",
    "kind": "doc",
-   "file": "06-cuts-and-risks.md"
-  },
-  {
-   "id": "screens",
-   "nameVi": "Màn hình",
-   "kind": "doc",
-   "file": "04-screens.md",
-   "draft": true
-  },
-  {
-   "id": "play",
-   "nameVi": "Bản thử sớm",
-   "kind": "play"
+   "file": "07-cuts-and-risks.md"
   },
   {
    "id": "reviews",
@@ -134,52 +125,52 @@
  ],
  "genreMatches": [
   {
-   "id": "puzzle",
-   "nameVi": "Giải đố",
+   "id": "adventure",
+   "nameVi": "Phiêu lưu khám phá",
    "mainVi": "Thể loại chính",
    "earned": 3,
    "possible": 3,
-   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm.",
+   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm. Chấm theo thiết kế, chưa có bản chơi.",
    "signs": [
     {
-     "textVi": "Mỗi bài có trạng thái “đã giải xong” rõ ràng",
+     "textVi": "Đi tiếp bằng cách tìm và dùng manh mối, đồ vật hoặc lời thoại",
      "met": true,
-     "whyVi": "Cả hai con tới cửa vàng."
+     "whyVi": "Chuông, lời Cóc, cuốn sổ, ký ức."
     },
     {
-     "textVi": "Bài có sẵn, và có ít nhất một cách giải",
+     "textVi": "Có chỗ tắc phải tự gỡ mới mở được nơi hoặc thông tin mới",
      "met": true,
-     "whyVi": "Máy đã giải được cả 3 màn của bản thử sớm."
+     "whyVi": "Mỗi nơi thiếu một tính chất."
     },
     {
-     "textVi": "Chỗ khó là nghĩ ra cách giải, không phải nhanh hay khéo tay",
+     "textVi": "Khéo tay hay chỉ số cao không giúp gỡ chỗ tắc",
      "met": true,
-     "whyVi": "Không có giờ, sai thì lùi lại được."
+     "whyVi": "Phải nghĩ ra lấy gì, đổ vào đâu."
     }
    ]
   },
   {
-   "id": "platformer",
-   "nameVi": "Nhảy vượt chướng ngại",
+   "id": "puzzle",
+   "nameVi": "Giải đố",
    "mainVi": "Thể loại phụ",
    "earned": 2,
    "possible": 3,
-   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm.",
+   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm. Chấm theo thiết kế, chưa có bản chơi.",
    "signs": [
     {
-     "textVi": "Nhảy hoặc leo là thao tác chính để đi tiếp",
+     "textVi": "Mỗi bài có trạng thái “đã giải xong” rõ ràng",
      "met": true,
-     "whyVi": "Nhảy, leo, bắn qua khe."
+     "whyVi": "Qua được chỗ tắc là xong."
     },
     {
-     "textVi": "Người chơi tự điều khiển hướng đi và cú nhảy",
-     "met": true,
-     "whyVi": "Mỗi người điều khiển một con."
-    },
-    {
-     "textVi": "Sai nhịp hay sai khoảng cách làm mất tiến độ",
+     "textVi": "Bài có sẵn, và có ít nhất một cách giải",
      "met": false,
-     "whyVi": "Không có nhịp, rơi không chết."
+     "whyVi": "Chưa thiết kế bài nào cụ thể."
+    },
+    {
+     "textVi": "Chỗ khó là nghĩ ra cách giải, không phải nhanh hay khéo tay",
+     "met": true,
+     "whyVi": "Có vài chỗ canh giờ như chuyền và trả cùng lúc."
     }
    ]
   }
@@ -191,54 +182,60 @@
   ],
   [
    "Chủ đề",
-   "Thiên nhiên thu nhỏ, sinh vật"
+   "Làng slime, thiên nhiên thu nhỏ"
   ],
   [
    "Hình ảnh",
-   "Hình khối phẳng"
+   "3D, dáng tròn mềm như đất nặn"
   ],
   [
    "Kể chuyện",
-   "Theo chương, có hai kết"
+   "Theo chương, bí mật mở dần từng lớp"
   ],
   [
    "Cấu trúc",
-   "Theo màn, nhìn ngang"
+   "Ba phần, mỗi phần đi từ đầu tới cuối"
   ]
  ],
  "similar": [
   {
-   "title": "Slimed Together (2021)",
-   "url": "https://mariansyska.itch.io/slimed-together",
-   "sameVi": "Mỗi slime có khả năng riêng, nhập lại thì ra khả năng mới.",
-   "differentVi": "Ba slime, khả năng cố định theo từng con, không lấy từ vật nuốt được."
+   "title": "Physic",
+   "url": "https://abertay.ac.uk/schools/school-of-design-and-informatics/dare-academy/archive/dare-academy-finalists-2018",
+   "sameVi": "Lấy tính chất vật lý ra khỏi vật rồi áp vào vật khác.",
+   "differentVi": "Theo mô tả tìm được thì dùng một thiết bị. Không thấy nói tới hai người chơi."
   },
   {
-   "title": "Slime Duo",
-   "url": "https://play.google.com/store/apps/details?id=cl.zeiro.slimeduo",
-   "sameVi": "Hai slime giải đố, chơi hai người, nhập lại thành con to và nặng.",
-   "differentVi": "Trang giới thiệu chỉ nói nhập lại để đè nút và qua rào, không nói tới nuốt vật."
+   "title": "Prop Swap",
+   "url": "https://yernemm.itch.io/prop-swap",
+   "sameVi": "Đổi độ trơn, cân nặng, khả năng cháy giữa các vật.",
+   "differentVi": "Theo mô tả tìm được thì chơi một người, làm trong một cuộc thi ngắn."
   },
   {
-   "title": "Comb-Slime",
-   "url": "https://rawg.io/games/comb-slime",
-   "sameVi": "Hai người chung bàn phím, chạm nhau thì nhập, ném nhau để giải đố.",
-   "differentVi": "Không nói tới tính chất của vật."
+   "title": "Yerba Buena",
+   "url": "https://www.analogstickgaming.com/game-reviews/yerba-buena",
+   "sameVi": "Chép chuyển động của vật này sang vật khác.",
+   "differentVi": "Chép sang, còn ở đây lấy đi thì nơi cũ mất."
   },
   {
-   "title": "Kirby 64: The Crystal Shards",
-   "url": "https://wikirby.com/wiki/Power_Combo",
-   "sameVi": "Nuốt để lấy chiêu, trộn hai chiêu thành chiêu mới.",
-   "differentVi": "Một nhân vật tự trộn, không phải hai người chơi nuốt nhau."
+   "title": "Slime Heroes",
+   "url": "https://store.steampowered.com/app/1511880/Slime_Heroes/",
+   "sameVi": "Slime 3D, chơi hai người, thế giới bị một thứ xấu lan ra.",
+   "differentVi": "Là game hành động đánh nhau."
   },
   {
-   "title": "Slime Me Together (2021)",
-   "url": "https://bronino.itch.io/slime-me-together",
-   "sameVi": "Tách và nhập slime để giải đố.",
-   "differentVi": "Một cục slime tự tách, không có hai nhân vật với tính chất riêng."
+   "title": "It Takes Two (2021)",
+   "url": "https://en.wikipedia.org/wiki/It_Takes_Two_(video_game)",
+   "sameVi": "Hai người chơi, cốt chuyện dài, cách chơi đổi theo chương.",
+   "differentVi": "Chuyện gia đình của một cặp vợ chồng."
   }
  ],
  "versions": [
+  {
+   "version": "0.2",
+   "date": "2026-12-24",
+   "whatVi": "Xây lại từ đầu: game 3D, hai con không nuốt nhau, cốt truyện dịch bệnh sáu chương, bản đồ, cơ chế hút và đổ, dàn ý ba phần.",
+   "whyVi": "Anh thấy bản 0.1 chán, muốn 3D, cốt truyện và thế giới chi tiết để làm nhiều phần."
+  },
   {
    "version": "0.1",
    "date": "2026-12-24",

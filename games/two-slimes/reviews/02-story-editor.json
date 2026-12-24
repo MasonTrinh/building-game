@@ -1,0 +1,57 @@
+{
+ "roleVi": "Đọc cốt truyện",
+ "version": "0.2 nháp",
+ "date": "2026-12-24",
+ "verdictVi": "Tiền đề giữ được, nhưng bản nháp có năm chỗ tự mâu thuẫn. Đã sửa năm chỗ, còn mở hai.",
+ "findings": [
+  {
+   "whereVi": "Ký ức của người thủy tinh",
+   "effectVi": "Trái với luật bệnh: hóa thủy tinh thì đã mất trí nhớ.",
+   "evidenceVi": "Danh sách bệnh ghi mất trí nhớ trước khi hóa thủy tinh, nhưng Lam lại hút ký ức từ người đó.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Lam hút ký ức từ cái nôi."
+  },
+  {
+   "whereVi": "Thân thế của Lam",
+   "effectVi": "Bản đồ bác bỏ câu chuyện.",
+   "evidenceVi": "Làng Dưới ở cuối sông mà Lam lại trôi lên Làng Trên.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Bà Sương bế Lam lên. Cóc nhớ chuyến thứ ba."
+  },
+  {
+   "whereVi": "Nguyên nhân bệnh trở lại",
+   "effectVi": "Không rõ do bà Sương hay do Làng Trên.",
+   "evidenceVi": "Một chỗ ghi bệnh rò từ bà, chỗ khác ghi đất đòi nợ.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Bệnh là nợ. Bà chỉ tưởng do mình."
+  },
+  {
+   "whereVi": "Mẹ Mận là con gái bà Sương",
+   "effectVi": "Bất ngờ lớn nhất lại không có cảnh nào.",
+   "evidenceVi": "Chỉ nằm trong bảng bí mật, không chương nào kể.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Mận nhận ra chuông ở chương 1, bà Sương hỏi về Mận ở chương 6."
+  },
+  {
+   "whereVi": "Kết phần 1",
+   "effectVi": "Bỏ quên những người bệnh khác, và không rõ hút bệnh từ xa kiểu gì.",
+   "evidenceVi": "Bản trước chỉ chia bệnh của mẹ Mận, tại thác.",
+   "stateVi": "Đã sửa ở 0.2",
+   "actionVi": "Hai đứa về làng, hút bệnh của cả làng."
+  },
+  {
+   "whereVi": "Lam chọn nói hay giấu",
+   "effectVi": "Bí mật hết tác dụng ngay chương sau. Ngồi chung màn hình thì Cam nhìn thấy luôn.",
+   "evidenceVi": "Chương 6 cho thấy Làng Dưới ngay sau cuốn sổ.",
+   "stateVi": "Còn mở",
+   "actionVi": "Đã cho lời thoại đổi theo lựa chọn. Chuyện chung màn hình chưa có lời giải."
+  },
+  {
+   "whereVi": "Chi tiết quen",
+   "effectVi": "Người chơi có thể thấy đã gặp ở nơi khác.",
+   "evidenceVi": "Người chữa bệnh có lỗi, đứa trẻ nhận gốc gác nhờ bài hát ru.",
+   "stateVi": "Còn mở",
+   "actionVi": "Đã bỏ đoạn bà Sương trao sức mạnh. Bài hát ru chờ anh quyết."
+  }
+ ]
+}

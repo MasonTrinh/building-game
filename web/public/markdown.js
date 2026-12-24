@@ -1,7 +1,8 @@
 // Small Markdown reader for the documents in games/. Everything is escaped first.
 const PICTURE = /^!\[([^\]]*)\]\((assets\/[a-z0-9-]+\.svg)\)$/;
+const SCENE = /^!\[([^\]]*)\]\(scene:([a-z0-9-]+)\)$/;
 
-// Pictures are allowed only from the game's own assets folder, given as `base`.
+// Pictures and 3D scenes are allowed only from the game's own folder, given as `base`.
 export function renderMarkdown(text, base = '') {
   const lines = text.split('\n'), out = [];
   for (let i = 0; i < lines.length;) {
@@ -10,6 +11,7 @@ export function renderMarkdown(text, base = '') {
     if (!line.trim()) i++;
     else if (/^#{1,4} /.test(line)) { const level = line.indexOf(' '); out.push(`<h${level}>${inline(line.slice(level + 1))}</h${level}>`); i++; }
     else if (base && PICTURE.test(line)) { const [, alt, file] = line.match(PICTURE); out.push(`<figure class="shot"><img src="${escapeHtml(base)}/${file}" alt="${escapeHtml(alt)}"><figcaption>${escapeHtml(alt)}</figcaption></figure>`); i++; }
+    else if (base && SCENE.test(line)) { const [, alt, scene] = line.match(SCENE); out.push(`<figure class="shot"><iframe loading="lazy" title="${escapeHtml(alt)}" src="${escapeHtml(base)}/scenes/index.html?scene=${scene}"></iframe><figcaption>${escapeHtml(alt)}</figcaption></figure>`); i++; }
     else if (line.startsWith('|')) out.push(renderTable(take(l => l.startsWith('|'))));
     else if (line.startsWith('>')) out.push(`<blockquote>${take(l => l.startsWith('>')).map(l => inline(l.replace(/^> ?/, ''))).join('<br>')}</blockquote>`);
     else if (/^- /.test(line)) out.push(`<ul>${take(l => /^- /.test(l)).map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`);

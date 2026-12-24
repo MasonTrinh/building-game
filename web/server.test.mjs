@@ -66,3 +66,8 @@ test('markdown shows pictures only from the assets folder', () => {
   assert.doesNotMatch(renderMarkdown('![x](https://example.com/a.svg)', '/games/demo'), /<img/);
   assert.doesNotMatch(renderMarkdown('![x](assets/../secret.svg)', '/games/demo'), /<img/);
 });
+
+test('markdown embeds only scenes of the same game', () => {
+  assert.match(renderMarkdown('![Làng](scene:village)', '/games/demo'), /<iframe[^>]+src="\/games\/demo\/scenes\/index\.html\?scene=village"/);
+  assert.doesNotMatch(renderMarkdown('![x](scene:../../evil)', '/games/demo'), /<iframe/);
+});

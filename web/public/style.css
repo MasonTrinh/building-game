@@ -234,4 +234,4 @@ dialog h2{margin:0 0 18px;font-size:25px;font-weight:500;letter-spacing:-.028em}
   .steps li{grid-template-columns:22px 1fr auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.doc .shot{margin:8px 0 26px}.doc .shot img{display:block;width:100%;height:auto;border-radius:10px}.doc .shot figcaption{font-size:14px;margin-top:8px;opacity:.75}
+.doc .shot{margin:8px 0 26px}.doc .shot img{display:block;width:100%;height:auto;border-radius:10px}.doc .shot iframe{display:block;width:100%;aspect-ratio:2/1;border:0;border-radius:10px;background:#20283a}.doc .shot figcaption{font-size:14px;margin-top:8px;opacity:.75}

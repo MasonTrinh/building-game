@@ -1,11 +1,11 @@
 ## Hình
 
-- Nền phẳng, ít chi tiết, để hai con slime luôn nổi nhất.
-- Mỗi chương một màu nền riêng: xanh nhạt, xanh đêm, tím hang, cam chiều, tím sáng.
-- Thân slime trong suốt vừa đủ để thấy bụng có gì. Đây là quy tắc quan trọng nhất vì cả game xoay quanh cái bụng.
+- **3D**, dáng tròn và mềm như đất nặn. Slime trong, nhìn thấy thứ đang giữ sáng trong bụng.
+- Mỗi nơi thiếu gì thì **hình ảnh thiếu đúng thứ đó**: Rừng Đèn tối, Làng Dưới mất màu, Thác Đứng không chuyển động.
+- Làng Trên phải đẹp và ấm nhất, để về sau người chơi thấy cái đẹp đó có giá.
 
-Mọi hình vẽ bằng code để chọn hướng, chưa phải tranh cuối.
+Các cảnh 3D trong phần cốt truyện là hình nháp dựng bằng code. **Kéo ngang để xoay.** Chưa phải hình cuối, và nhân vật chưa cử động.
 
 ## Tiếng
 
-Tiếng cũng làm bằng code, bấm nghe ở trên. Chưa có nhạc.
+Chưa làm tiếng cho bản này. Ý chính: **bài hát ru của Lam** là giai điệu xuyên suốt. Đầu game chỉ nghe vài nốt, tới Làng Dưới mới nghe trọn bài.

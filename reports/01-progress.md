@@ -16,7 +16,7 @@ Web xem kết quả được làm sớm hơn thứ tự này theo yêu cầu c�
 
 1. Đọc ba hồ sơ mẫu và nói mẫu này ổn chưa.
 2. Chơi bản 0.6 của *Một luồng đèn*, phải đủ cả cá lẫn dầu, rồi ghi nhận xét.
-3. Xem cơ chế và cốt chuyện của *Chung một bụng*, game hai người mới, bản thiết kế 0.1.
+3. Xem cốt truyện và thế giới của *Sông Mềm*, game 3D hai người, bản thiết kế 0.2.
 4. Đưa một ý tưởng nhỏ cho bước 3.
 
 ## Điều chưa biết

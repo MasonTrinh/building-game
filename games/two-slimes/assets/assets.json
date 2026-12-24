@@ -1,50 +1,40 @@
 {
- "statusVi": "Tranh nháp vẽ bằng code, dùng để chọn hướng.",
+ "statusVi": "Hình nháp dựng bằng code, để chọn hướng.",
  "palette": [
   {
-   "hex": "#f07a4f",
+   "hex": "#f0761c",
    "nameVi": "Cam",
-   "useVi": "Con slime thứ nhất"
+   "useVi": "Nhân vật, nóng nảy"
   },
   {
-   "hex": "#35a7bb",
+   "hex": "#24a5c4",
    "nameVi": "Lam",
-   "useVi": "Con slime thứ hai"
+   "useVi": "Nhân vật, trầm hơn"
   },
   {
-   "hex": "#4a3a57",
-   "nameVi": "Đất đá",
-   "useVi": "Chỗ đứng, chỗ bám được"
+   "hex": "#7a55a0",
+   "nameVi": "Bà Sương",
+   "useVi": "Chỉ dùng cho bà và trạm xá"
   },
   {
-   "hex": "#7fae5b",
-   "nameVi": "Cỏ",
-   "useVi": "Mép trên của chỗ đứng"
+   "hex": "#7ea04b",
+   "nameVi": "Làng Trên",
+   "useVi": "Ấm, đủ đầy"
   },
   {
-   "hex": "#cfe3d6",
-   "nameVi": "Vườn",
-   "useVi": "Nền chương 1"
+   "hex": "#a8804f",
+   "nameVi": "Hẻm Đá Trôi",
+   "useVi": "Khô, trống"
   },
   {
-   "hex": "#1d3448",
-   "nameVi": "Ao đêm",
-   "useVi": "Nền chương 2"
+   "hex": "#0d1830",
+   "nameVi": "Rừng Đèn",
+   "useVi": "Tối"
   },
   {
-   "hex": "#2a2140",
-   "nameVi": "Hang",
-   "useVi": "Nền chương 3"
-  },
-  {
-   "hex": "#f3cfa8",
-   "nameVi": "Đồi gió",
-   "useVi": "Nền chương 4"
-  },
-  {
-   "hex": "#e3d7ee",
-   "nameVi": "Trong bụng",
-   "useVi": "Nền chương 5"
+   "hex": "#6d7f86",
+   "nameVi": "Làng Dưới",
+   "useVi": "Mất màu"
   }
  ],
  "images": [
@@ -54,39 +44,9 @@
    "useVi": "Trang chủ"
   },
   {
-   "file": "how-it-works.svg",
-   "nameVi": "Cơ chế ba bước",
-   "useVi": "Giải thích luật"
-  },
-  {
-   "file": "scene-garden.svg",
-   "nameVi": "Quả tạ nảy",
-   "useVi": "Chương 1"
-  },
-  {
-   "file": "scene-pond.svg",
-   "nameVi": "Ao đêm",
-   "useVi": "Chương 2"
-  },
-  {
-   "file": "scene-cave.svg",
-   "nameVi": "Hang vọng",
-   "useVi": "Chương 3"
-  },
-  {
-   "file": "scene-hill.svg",
-   "nameVi": "Đồi gió",
-   "useVi": "Chương 4"
-  },
-  {
-   "file": "scene-belly.svg",
-   "nameVi": "Căn phòng trong bụng",
-   "useVi": "Chương 5"
-  },
-  {
-   "file": "scene-ending.svg",
-   "nameVi": "Hai kết",
-   "useVi": "Đoạn cuối"
+   "file": "map.svg",
+   "nameVi": "Bản đồ",
+   "useVi": "Phần Thế giới"
   }
  ]
 }
