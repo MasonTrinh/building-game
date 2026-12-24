@@ -1,0 +1,190 @@
+{
+ "games": 200,
+ "noteVi": "Máy ngắm chuẩn hơn người, nên tỷ lệ của người thật sẽ khác. Các con số luật vẫn là đoán.",
+ "results": [
+  {
+   "id": "none",
+   "nameVi": "Không soi ai",
+   "winPercent": 0,
+   "reached": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "averageFish": [
+    0.6,
+    0.6,
+    0,
+    0
+   ],
+   "averageSeconds": [
+    28,
+    27,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sweep",
+   "nameVi": "Quét đèn qua lại liên tục",
+   "winPercent": 5,
+   "reached": [
+    61,
+    37,
+    27,
+    5
+   ],
+   "averageFish": [
+    1.9,
+    2.9,
+    3.2,
+    3.1
+   ],
+   "averageSeconds": [
+    25,
+    25,
+    25,
+    25
+   ]
+  },
+  {
+   "id": "nearest",
+   "nameVi": "Cứ thuyền nào gần bờ nhất thì soi, không nhìn hàng",
+   "winPercent": 76,
+   "reached": [
+    99,
+    94,
+    89,
+    76
+   ],
+   "averageFish": [
+    3.5,
+    4.1,
+    4.4,
+    6.1
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    27,
+    26
+   ]
+  },
+  {
+   "id": "fish",
+   "nameVi": "Luôn ưu tiên thuyền cá",
+   "winPercent": 84,
+   "reached": [
+    100,
+    99,
+    96,
+    84
+   ],
+   "averageFish": [
+    3.7,
+    4.3,
+    4.5,
+    5.9
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    27,
+    26
+   ]
+  },
+  {
+   "id": "tools",
+   "nameVi": "Luôn ưu tiên thuyền đồ nghề",
+   "winPercent": 52,
+   "reached": [
+    95,
+    74,
+    56,
+    52
+   ],
+   "averageFish": [
+    3.2,
+    3.3,
+    3.3,
+    6.2
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    27,
+    26
+   ]
+  },
+  {
+   "id": "onlyFish",
+   "nameVi": "Chỉ soi thuyền cá, bỏ hẳn đồ nghề",
+   "winPercent": 75,
+   "reached": [
+    100,
+    99,
+    97,
+    75
+   ],
+   "averageFish": [
+    3.7,
+    4.2,
+    4.3,
+    5.3
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    26,
+    26
+   ]
+  },
+  {
+   "id": "invest",
+   "nameVi": "Hai đêm đầu lo đồ nghề, hai đêm sau lo cá",
+   "winPercent": 67,
+   "reached": [
+    95,
+    74,
+    73,
+    67
+   ],
+   "averageFish": [
+    3.2,
+    3.3,
+    4.5,
+    6.3
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    27,
+    26
+   ]
+  },
+  {
+   "id": "enough",
+   "nameVi": "Lo đủ cá trước, dư sức mới cứu đồ nghề",
+   "winPercent": 83,
+   "reached": [
+    100,
+    99,
+    96,
+    83
+   ],
+   "averageFish": [
+    3.7,
+    4.3,
+    4.5,
+    5.8
+   ],
+   "averageSeconds": [
+    26,
+    26,
+    27,
+    26
+   ]
+  }
+ ]
+}

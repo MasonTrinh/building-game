@@ -1,0 +1,21 @@
+{
+ "statusVi": "Bộ hình nháp đầu tiên, vẽ bằng mã. Dùng để chọn hướng, chưa phải hình cuối.",
+ "palette": [
+  {"hex":"#0e1826","nameVi":"Biển đêm","useVi":"Nền, chỗ không có đèn"},
+  {"hex":"#39465a","nameVi":"Đá ngầm","useVi":"Thứ nguy hiểm, có viền sóng sáng"},
+  {"hex":"#ffd978","nameVi":"Ánh đèn","useVi":"Chỉ dùng cho luồng đèn và thứ đang được soi"},
+  {"hex":"#d9a441","nameVi":"Thuyền cá","useVi":"Thuyền tính vào số cá đêm nay"},
+  {"hex":"#c4553b","nameVi":"Thuyền dầu","useVi":"Đồ nghề"},
+  {"hex":"#5aa9a0","nameVi":"Thuyền thợ máy","useVi":"Đồ nghề"},
+  {"hex":"#b9bdc9","nameVi":"Thuyền chuông","useVi":"Đồ nghề"}
+ ],
+ "images": [
+  {"file":"hai-dang.svg","nameVi":"Hải đăng","useVi":"Chỗ người chơi đứng"},
+  {"file":"thuyen-ca.svg","nameVi":"Thuyền cá","useVi":"Mũi nhọn, có vạch lưới"},
+  {"file":"thuyen-dau.svg","nameVi":"Thuyền dầu","useVi":"Thân vuông, ba thùng tròn"},
+  {"file":"thuyen-tho-may.svg","nameVi":"Thuyền thợ máy","useVi":"Mũi vát, bánh răng"},
+  {"file":"thuyen-chuong.svg","nameVi":"Thuyền chuông","useVi":"Thân tròn, quả chuông"},
+  {"file":"da-ngam.svg","nameVi":"Đá ngầm","useVi":"Chạm là đắm"},
+  {"file":"phao-chuong.svg","nameVi":"Phao chuông","useVi":"Đặt cạnh đá sau khi cứu thuyền chuông"}
+ ]
+}

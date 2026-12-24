@@ -1,0 +1,63 @@
+{
+ "title": "Một luồng đèn",
+ "sample": true,
+ "version": "0.2",
+ "statusVi": "Bản thử chờ anh chơi",
+ "oneLineVi": "Người trực đèn biển trong đêm bão chỉ có một luồng đèn, phải chọn soi cho thuyền nào về bến và thuyền nào phải tự lo.",
+ "facts": [
+  {"nameVi": "Ai chơi", "textVi": "Người thích ván ngắn, dưới một phút một đêm, chơi bằng một tay."},
+  {"nameVi": "Làm gì", "textVi": "Xoay một luồng đèn. Thuyền được soi thì tự rẽ về bến, thuyền trong tối cứ đi thẳng."},
+  {"nameVi": "Muốn người chơi thấy gì", "textVi": "Xót khi phải quay đèn đi khỏi một chiếc thuyền có tên. Chưa biết có đạt không, phải chơi mới rõ."},
+  {"nameVi": "Khác game đã có ở đâu", "textVi": "Thuyền về đêm nay thay đổi cây đèn đêm mai. Trong các game hải đăng đã tìm, chưa thấy trang nào nhắc luật này."},
+  {"nameVi": "Rủi ro lớn nhất", "textVi": "Chọn thuyền có thể chưa đủ khó. Máy chỉ theo một câu “thuyền cá trước” đã qua cả bốn đêm trong 84% số ván."}
+ ],
+ "steps": [
+  {"nameVi": "Ý tưởng", "state": "done"},
+  {"nameVi": "Định vị thể loại", "state": "done"},
+  {"nameVi": "Chọn hướng", "state": "done", "noteVi": "Em chọn tạm, anh đổi được"},
+  {"nameVi": "Vòng chơi chính", "state": "done"},
+  {"nameVi": "Bản thử hình khối", "state": "done"},
+  {"nameVi": "Anh chơi thử", "state": "now"},
+  {"nameVi": "Sửa hoặc bỏ", "state": "todo"},
+  {"nameVi": "Cốt chuyện, UI, hình ảnh", "state": "draft", "noteVi": "Có bản nháp ngắn để xem trước"},
+  {"nameVi": "Bản thử đầy đủ hơn", "state": "todo"},
+  {"nameVi": "Lưu", "state": "todo"}
+ ],
+ "tabs": [
+  {"id": "tong-quan", "nameVi": "Tổng quan", "kind": "overview"},
+  {"id": "the-loai", "nameVi": "Thể loại", "kind": "genre", "file": "01-huong-choi.md"},
+  {"id": "gameplay", "nameVi": "Gameplay", "kind": "doc", "file": "02-gameplay.md", "extra": "simulation"},
+  {"id": "choi-thu", "nameVi": "Chơi thử", "kind": "play"},
+  {"id": "cot-chuyen", "nameVi": "Cốt chuyện", "kind": "doc", "file": "03-cot-chuyen.md", "draft": true},
+  {"id": "man-hinh", "nameVi": "Màn hình", "kind": "doc", "file": "04-man-hinh.md", "draft": true},
+  {"id": "hinh-tieng", "nameVi": "Hình và tiếng", "kind": "assets", "file": "05-hinh-va-tieng.md", "draft": true},
+  {"id": "cat-bo", "nameVi": "Cắt bỏ và rủi ro", "kind": "doc", "file": "06-cat-bo-va-rui-ro.md"},
+  {"id": "phan-bien", "nameVi": "Phản biện", "kind": "reviews"},
+  {"id": "ghi-chu", "nameVi": "Nhận xét của anh", "kind": "notes"}
+ ],
+ "genreMatches": [
+  {"id": "time-management", "nameVi": "Chạy việc theo giờ", "mainVi": "Thể loại chính", "earned": 3, "possible": 3, "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm.", "signs": [
+   {"textVi": "Việc hoặc đơn tới liên tục, có hạn giờ", "met": true, "whyVi": "Thuyền vào liên tục, hạn giờ là lúc đâm đá."},
+   {"textVi": "Không đủ giờ làm hết cho kỹ: phải chọn việc nào trước", "met": true, "whyVi": "Một luồng đèn, nhiều thuyền cùng lúc."},
+   {"textVi": "Trễ hoặc sai thì mất khách, mất điểm hoặc mất tiền", "met": true, "whyVi": "Soi trễ là mất thuyền."}]},
+  {"id": "arcade-reflex", "nameVi": "Arcade phản xạ", "mainVi": "Thể loại phụ", "earned": 9, "possible": 14, "noteVi": "Điểm lấy từ hồ sơ thể loại.", "signs": [
+   {"textVi": "Cả trò chỉ dùng một hoặc hai loại thao tác", "met": true, "whyVi": "Chỉ xoay đèn. 3 điểm."},
+   {"textVi": "Phải phản ứng gần như ngay, không kịp lên kế hoạch", "met": false, "whyVi": "Vẫn có vài giây để tính xem cứu ai. Mất 4 điểm."},
+   {"textVi": "Mọi thứ nhanh lên, đông lên, chật lại dần", "met": true, "whyVi": "Đêm sau đông thuyền và nhiều đá hơn. 3 điểm."},
+   {"textVi": "Có điểm hoặc kỷ lục để tự phá", "met": false, "whyVi": "Chưa có. Mất 1 điểm."},
+   {"textVi": "Thua xong chơi lại rất nhanh", "met": true, "whyVi": "Trực lại đúng đêm vừa thua. 1 điểm."},
+   {"textVi": "Vật cản sinh ngẫu nhiên, không học thuộc được", "met": true, "whyVi": "Đá cố định nhưng thuyền vào ngẫu nhiên. 1 điểm."},
+   {"textVi": "Một ván chỉ dài từ vài giây tới vài phút", "met": true, "whyVi": "Một đêm chừng 26 giây khi máy chơi. 1 điểm."}]}
+ ],
+ "axes": [["Chủ đề", "Đời thường, vùng biển"], ["Hình ảnh", "Hình khối phẳng"], ["Kể chuyện", "Chuyện tự nảy ra, ghi bằng sổ trực"], ["Cấu trúc", "Theo màn, có đích, một người, thời gian thực, nhìn từ trên xuống"]],
+ "similar": [
+  {"title": "Lighthouse (xsharpen, 2026)", "url": "https://foreverstranded.itch.io/lighthouse", "sameVi": "Đêm bão, chuột xoay đèn, thuyền theo đèn về cảng, cướp biển cũng theo đèn.", "differentVi": "Có năng lượng đèn, ba mạng, điểm cao. Không thấy nhắc tới đá ngầm hay thuyền có tên."},
+  {"title": "Beacon's End (TeamLighthouse, 2024)", "url": "https://teamlighthouse.itch.io/beacons-end", "sameVi": "Dẫn thuyền về cảng, đổi được cỡ đèn, có số thuyền phải đạt.", "differentVi": "Có còi sương mù và quái biển."},
+  {"title": "A Light In The Night (White Cherry, 2022)", "url": "https://white-cherry.itch.io/a-light-in-the-night", "sameVi": "Nhìn từ trên xuống, chuột điều khiển đèn.", "differentVi": "Dụ quái vật đâm vào vách đá."},
+  {"title": "Flight Control (2009)", "url": "https://en.wikipedia.org/wiki/Flight_Control_(video_game)", "sameVi": "Dẫn nhiều phương tiện về đích cùng lúc.", "differentVi": "Vẽ đường cho máy bay tự theo. Ở đây quay đèn đi là hết dẫn."}
+ ],
+ "versions": [
+  {"version": "0.2", "date": "2026-12-24", "whatVi": "Bỏ thuyền cướp và nút thu hẹp đèn. Thêm thuyền đồ nghề làm đèn mạnh lên đêm sau.", "whyVi": "Luật thuyền cướp trùng một game 2026. Nút thu hẹp đèn là lựa chọn giả: chỉ dùng đèn hẹp qua đêm hai tới 89%, đổi qua lại khéo cũng chỉ 91%."},
+  {"version": "0.1", "date": "2026-12-24", "whatVi": "Một luồng đèn đổi được rộng hẹp, có thuyền cướp không nên soi.", "whyVi": "Bản đầu, chỉ cho máy chạy, chưa dựng để chơi."}
+ ]
+}
