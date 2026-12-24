@@ -1,8 +1,8 @@
 {
  "title": "Một luồng đèn",
  "sample": true,
- "version": "0.5",
- "statusVi": "Bản 0.5 có tàu to nhỏ, chờ anh chơi",
+ "version": "0.6",
+ "statusVi": "Bản 0.6 cần đủ cá và dầu, chờ anh chơi",
  "oneLineVi": "Người trực đèn biển trong đêm bão chỉ có một luồng đèn, phải chọn soi cho thuyền nào về bến và thuyền nào phải tự lo.",
  "facts": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "nameVi": "Rủi ro lớn nhất",
-   "textVi": "Bản 0.5 khó hơn bản 0.4 rõ rệt, có thể quá tay với người mới. Mới có máy chơi."
+   "textVi": "Phải theo dõi cả cá, dầu, cỡ tàu và quái, có thể rối với người mới. Bản 0.6 mới có máy chơi."
   }
  ],
  "steps": [
@@ -267,6 +267,12 @@
   }
  ],
  "versions": [
+  {
+   "version": "0.6",
+   "date": "2026-12-24",
+   "whatVi": "Mỗi đêm phải đủ cả cá lẫn dầu. Tàu dầu cũng có ba cỡ, tàu càng to chở càng nhiều nhưng càng khó né đá.",
+   "whyVi": "Anh giữ luật giỏ cá và muốn dầu cũng tính như vậy."
+  },
   {
    "version": "0.5",
    "date": "2026-12-24",

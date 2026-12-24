@@ -13,13 +13,14 @@
 
 ## Rủi ro lớn nhất
 
-**Chọn thuyền có thể chưa đủ đáng nghĩ.** Ở bản 0.2, cứ soi thuyền sắp đâm nhất là máy thắng 400/400 ván. Bản 0.3 đã kéo cách đó xuống 68%, còn cách biết đổi ưu tiên theo đêm được 88%. Bản 0.5 có tàu to nhỏ: cách biết đổi ưu tiên và canh cá mập được 56%, cách không nhìn hàng còn 37%. Anh đã chơi bản 0.3 và 0.4, đều thích.
+**Chọn thuyền có thể chưa đủ đáng nghĩ.** Ở bản 0.2, cứ soi thuyền sắp đâm nhất là máy thắng 400/400 ván. Bản 0.3 đã kéo cách đó xuống 68%, còn cách biết đổi ưu tiên theo đêm được 88%. Bản 0.6 phải đủ cả cá lẫn dầu: cách ưu tiên thứ còn thiếu và canh cá mập thắng 66%, chỉ lo một thứ thì gần như thua chắc. Anh đã chơi bản 0.3 và 0.4, đều thích.
 
 Cách kiểm: anh chơi hết bốn đêm rồi trả lời một câu, *có lúc nào anh phải phân vân cứu ai không?* Nếu không, em đổi luật hoặc đề nghị bỏ ý tưởng.
 
 ## Rủi ro khác
 
-- Bản 0.5 khó hơn bản 0.4 rõ rệt, có thể quá tay với người mới.
+- Màn hình có hai số phải theo dõi, thêm ba cỡ tàu và quái, có thể rối với người mới.
+- Dầu vừa cần để qua đêm vừa làm đèn rộng hơn, nên đêm nào cũng dư dầu thì các đêm sau dễ hẳn.
 - Đêm 4 có hai con cùng lúc, có thể rối hơn là khó.
 - Cá mập sợ đèn là luật nhiều game đã dùng.
 - Đèn xoay chậm có thể gây bực thay vì gây căng.

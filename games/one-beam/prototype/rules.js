@@ -10,12 +10,12 @@ export const RULES = {
   shoreY: 604,
   beam: {halfAngle: 0.06, range: 700, swingRate: 1.0},
   shipTurnRate: 0.7,
-  heavyTurnRate: 0.2,
+  mechanicTurnRate: 0.2,
   boatRadius: 9,
-  gains: {oil: {halfAngle: 0.06}, mechanic: {swingRate: 1.2}}
+  gains: {oil: {halfAngle: 0.018}, mechanic: {swingRate: 1.2}}
 };
 
-// Heavier boats are slower, turn slower, take more room and carry more. load: baskets of fish.
+// Heavier boats are slower, turn slower, take more room and carry more. load: baskets of fish or barrels of oil.
 export const SIZES = {
   small: {speed: 1.25, turn: 1.4, hull: 7, load: 1},
   medium: {speed: 1, turn: 1, hull: 9, load: 2},
@@ -23,16 +23,17 @@ export const SIZES = {
 };
 
 // Boats arrive in waves so that several need the lamp at the same moment.
-// fish: [small, medium, large] boats. needFish: baskets needed tonight. oil, mechanic: help the lamp from the next night on. creatures: at = second they show up.
+// fish, oil: [small, medium, large] boats. needFish, needOil: baskets and barrels needed to get through tonight.
+// Every barrel and every mechanic also helps the lamp from the next night on. creatures: at = second they show up.
 export const NIGHTS = [
-  {fish: [2, 1, 1], tools: ['oil', 'mechanic'], needFish: 4, wave: 2, waveGap: 8, speed: 40, current: 0, rocks: [[300, 330, 34], [640, 300, 38], [480, 200, 26]]},
-  {fish: [2, 2, 2], tools: ['oil', 'mechanic', 'oil'], needFish: 9, wave: 4, waveGap: 8, speed: 42, current: 5, rocks: [[260, 390, 32], [400, 250, 30], [600, 360, 34], [740, 220, 34]], creatures: [{kind: 'shark', at: 6}]},
-  {fish: [3, 3, 2], tools: ['mechanic', 'oil', 'mechanic', 'oil'], needFish: 11, wave: 5, waveGap: 8, speed: 44, current: -8, rocks: [[230, 300, 34], [370, 420, 26], [500, 260, 34], [640, 420, 28], [760, 300, 36]], creatures: [{kind: 'octopus', at: 0}]},
-  {fish: [5, 4, 3], tools: [], needFish: 15, wave: 5, waveGap: 7, speed: 46, current: 10, rocks: [[200, 380, 32], [330, 240, 32], [450, 400, 24], [560, 220, 32], [650, 390, 30], [790, 280, 36]], creatures: [{kind: 'serpent', at: 4}, {kind: 'shark', at: 14}]}
+  {fish: [1, 1, 1], oil: [1, 1, 0], mechanics: 1, needFish: 4, needOil: 1, wave: 2, waveGap: 8, speed: 40, current: 0, rocks: [[300, 330, 34], [640, 300, 38], [480, 200, 26]]},
+  {fish: [2, 2, 1], oil: [1, 1, 1], mechanics: 1, needFish: 6, needOil: 3, wave: 4, waveGap: 8, speed: 42, current: 5, rocks: [[260, 390, 32], [400, 250, 30], [600, 360, 34], [740, 220, 34]], creatures: [{kind: 'shark', at: 6}]},
+  {fish: [3, 2, 2], oil: [2, 1, 1], mechanics: 1, needFish: 9, needOil: 4, wave: 5, waveGap: 8, speed: 44, current: -8, rocks: [[230, 300, 34], [370, 420, 26], [500, 260, 34], [640, 420, 28], [760, 300, 36]], creatures: [{kind: 'octopus', at: 0}]},
+  {fish: [3, 2, 2], oil: [2, 2, 1], mechanics: 0, needFish: 9, needOil: 6, wave: 5, waveGap: 7, speed: 46, current: 10, rocks: [[200, 380, 32], [330, 240, 32], [450, 400, 24], [560, 220, 32], [650, 390, 30], [790, 280, 36]], creatures: [{kind: 'serpent', at: 4}, {kind: 'shark', at: 14}]}
 ];
 
 // One night per creature with everything else equal, so they can be compared.
-const TRIAL = {fish: [5, 4, 3], tools: [], needFish: 19, wave: 4, waveGap: 8, speed: 44, current: 5, rocks: NIGHTS[1].rocks};
+const TRIAL = {fish: [3, 2, 2], oil: [2, 2, 1], mechanics: 0, needFish: 11, needOil: 6, wave: 4, waveGap: 8, speed: 44, current: 5, rocks: NIGHTS[1].rocks};
 export const TRIALS = {
   rocks: {...TRIAL, creatures: []},
   shark: {...TRIAL, creatures: [{kind: 'shark', at: 4}]},
@@ -81,10 +82,13 @@ export function step(state, input, dt) {
 
 export function getResult(state) {
   const home = state.ships.filter(ship => ship.fate === 'home');
-  const fish = home.filter(ship => ship.cargo === 'fish').reduce((sum, ship) => sum + SIZES[ship.size].load, 0);
-  const gear = {...state.gear};
-  for (const ship of home) if (ship.cargo !== 'fish') gear[ship.cargo]++;
-  return {home, lost: state.ships.filter(ship => ship.done && ship.fate !== 'home'), fish, needFish: state.night.needFish, passed: fish >= state.night.needFish, gear};
+  const fish = getLoad(home, 'fish'), oil = getLoad(home, 'oil'), {needFish, needOil} = state.night;
+  const gear = {oil: state.gear.oil + oil, mechanic: state.gear.mechanic + home.filter(ship => ship.cargo === 'mechanic').length};
+  return {home, lost: state.ships.filter(ship => ship.done && ship.fate !== 'home'), fish, needFish, oil, needOil, passed: fish >= needFish && oil >= needOil, gear};
+}
+
+function getLoad(ships, cargo) {
+  return ships.filter(ship => ship.cargo === cargo).reduce((sum, ship) => sum + SIZES[ship.size].load, 0);
 }
 
 // extra: size of the thing in pixels, for things bigger than a point.
@@ -117,7 +121,7 @@ export function angleDiff(a, b) {
 }
 
 function buildSchedule(night, random) {
-  const boats = shuffle([...Object.keys(SIZES).flatMap((size, i) => Array(night.fish[i]).fill({cargo: 'fish', size})), ...night.tools.map(cargo => ({cargo, size: 'medium'}))], random);
+  const boats = shuffle([...['fish', 'oil'].flatMap(cargo => Object.keys(SIZES).flatMap((size, i) => Array(night[cargo][i]).fill({cargo, size}))), ...Array(night.mechanics).fill({cargo: 'mechanic', size: 'medium'})], random);
   return boats.map(({cargo, size}, id) => {
     const place = id % night.wave, lane = (RULES.width - 160) / night.wave;
     const x = 80 + lane * (place + 0.15 + random() * 0.7), y = -16;
@@ -141,7 +145,7 @@ function swingBeam(beam, input, dt) {
 }
 
 function turnTo(ship, heading, dt) {
-  const limit = (ship.cargo === 'fish' ? RULES.shipTurnRate * SIZES[ship.size].turn : RULES.heavyTurnRate) * dt;
+  const limit = (ship.cargo === 'mechanic' ? RULES.mechanicTurnRate : RULES.shipTurnRate * SIZES[ship.size].turn) * dt;
   ship.heading += Math.max(-limit, Math.min(limit, angleDiff(heading, ship.heading)));
 }
 

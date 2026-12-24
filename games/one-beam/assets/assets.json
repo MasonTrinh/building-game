@@ -59,6 +59,16 @@
    "useVi": "Thân vuông, ba thùng tròn"
   },
   {
+   "file": "oil-boat-small.svg",
+   "nameVi": "Tàu dầu nhỏ",
+   "useVi": "Nhanh, chở 1 thùng"
+  },
+  {
+   "file": "oil-boat-large.svg",
+   "nameVi": "Tàu dầu to",
+   "useVi": "Chậm, chở 4 thùng"
+  },
+  {
    "file": "mechanic-boat.svg",
    "nameVi": "Thuyền thợ máy",
    "useVi": "Mũi vát, bánh răng"

@@ -15,7 +15,7 @@ Web xem kết quả được làm sớm hơn thứ tự này theo yêu cầu c�
 ## Đang chờ chủ dự án
 
 1. Đọc ba hồ sơ mẫu và nói mẫu này ổn chưa.
-2. Chơi bản 0.5 của *Một luồng đèn*, có tàu to nhỏ, rồi ghi nhận xét.
+2. Chơi bản 0.6 của *Một luồng đèn*, phải đủ cả cá lẫn dầu, rồi ghi nhận xét.
 3. Đưa một ý tưởng nhỏ cho bước 3.
 
 ## Điều chưa biết

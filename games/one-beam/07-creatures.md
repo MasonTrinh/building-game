@@ -23,17 +23,17 @@ Mới đọc trang giới thiệu, chưa chơi các game này. Chưa tìm đư�
 
 ## Máy chơi thử từng con
 
-Bản 0.5: cùng 12 tàu cá to nhỏ chở 25 giỏ, cùng đá, cần 19 giỏ. Mỗi loại 200 lượt. Máy luôn lo tàu sắp mất nhất, không canh cá mập.
+Bản 0.6: cùng 12 tàu cá và dầu, cùng đá, cần 11 giỏ cá và 6 thùng dầu. Mỗi loại 200 lượt. Máy ưu tiên thứ còn thiếu, không canh cá mập.
 
-| Có gì | Qua đêm | Giỏ cá trung bình | Số tàu mất vì con đó |
-|---|---|---|---|
-| Chỉ có đá | 80% | 22,2 | 0 |
-| Cá mập | 57% | 18,7 | 2,1 |
-| Bạch tuộc | 68% | 20,4 | 0,2 |
-| Thủy quái | 52% | 18,5 | 0,7 |
+| Có gì | Qua đêm | Giỏ cá trung bình | Thùng dầu trung bình | Số tàu mất vì con đó |
+|---|---|---|---|---|
+| Chỉ có đá | 82% | 13,5 | 8,9 | 0 |
+| Cá mập | 51% | 11,3 | 7,5 | 2 |
+| Bạch tuộc | 72% | 12,5 | 8,1 | 0,2 |
+| Thủy quái | 55% | 11,1 | 7,6 | 0,6 |
 
-- Canh cá mập đúng lúc thì mất vì nó giảm từ 2,1 còn 0,1 tàu, qua đêm lên 80%.
+- Canh cá mập đúng lúc thì mất vì nó giảm từ 2 còn 0,1 tàu, qua đêm lên 81%.
 - Bạch tuộc ít khi kéo chìm được thuyền, nhưng làm mất thời gian soi nên thuyền khác dạt bờ.
-- Thủy quái khó nhất vì đèn không đuổi được nó.
+- Thủy quái khó ngang cá mập khi không canh. Canh được cá mập rồi thì thủy quái khó nhất, vì đèn không đuổi được nó.
 
 Số của máy chỉ cho biết con nào làm khó hơn. Con nào **vui** thì chưa biết, phải người chơi mới nói được.
