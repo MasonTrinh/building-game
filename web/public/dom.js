@@ -2,7 +2,7 @@
 import {escapeHtml as esc} from './markdown.js';
 export {esc};
 
-const side = document.getElementById('side'), main = document.getElementById('main'), head = document.getElementById('head'), foot = document.getElementById('foot');
+const nav = document.getElementById('nav'), main = document.getElementById('main'), head = document.getElementById('head'), foot = document.getElementById('foot');
 export const STATE = {done: ['Xong', 'good'], now: ['Đang ở đây', 'good'], draft: ['Nháp', 'wait'], todo: ['Chưa làm', '']};
 
 export async function api(path, body) {
@@ -23,24 +23,31 @@ async function read(url, options) {
   return data;
 }
 
-// parts: [{id, name}], listed in the left column under the open item. partsOf names them when the open item is something else.
+// parts: [{id, name, count}], listed in the left column under the open item. partsOf names them when the open item is something else.
+// The first part carries the item's own name as the page title, the others carry theirs.
 export function setHead({title, note = '', base = '', parts = [], partsOf = '', current, path = '', status = ''}) {
-  head.innerHTML = `<h1>${esc(title)}<span class="meta">${esc(note)}</span></h1>`;
+  const part = parts.find(p => p.id === current), isFirst = !part || part === parts[0];
+  head.className = isFirst ? 'first' : '';
+  head.innerHTML = `<div>${isFirst ? '' : `<a class="up" href="${base}">${esc(title)}</a>`}<h1>${esc(isFirst ? title : part.name)}</h1></div>${isFirst && note ? `<p>${esc(note)}</p>` : ''}`;
   foot.innerHTML = `<span>${esc(path)}</span>${status ? `<span>${esc(status)}</span>` : ''}`;
-  document.title = `${title} | Xưởng game`;
+  document.title = `${isFirst ? title : `${part.name}, ${title}`} | Xưởng game`;
   showParts(base, parts, partsOf, current);
 }
 
 function showParts(base, parts, partsOf, current) {
-  side.querySelector('.parts')?.remove();
-  const item = side.querySelector('a[aria-current]');
-  if (!item || !parts.length) return;
-  item.insertAdjacentHTML('afterend', `<nav class="parts" aria-label="Các phần">${partsOf ? `<p>${esc(partsOf)}</p>` : ''}${parts.map(p => `<a href="${base}/${encodeURIComponent(p.id)}"${p.id === current ? ' aria-current="page"' : ''}>${esc(p.name)}</a>`).join('')}</nav>`);
-  const box = side.getBoundingClientRect(), open = side.querySelector('.parts [aria-current]')?.getBoundingClientRect();
-  if (open && (open.top < box.top || open.bottom > box.bottom)) side.scrollTop += open.top - box.top - box.height / 2;
+  nav.querySelector('.parts')?.remove();
+  const item = nav.querySelector('a[aria-current]');
+  if (!item) return;
+  if (parts.length) item.insertAdjacentHTML('afterend', `<div class="parts">${partsOf ? `<p>${esc(partsOf)}</p>` : ''}${parts.map(p => `<a href="${base}/${encodeURIComponent(p.id)}"${p.id === current ? ' aria-current="page"' : ''}>${esc(p.name)}${p.count ? `<span class="count">${p.count}</span>` : ''}</a>`).join('')}</div>`);
+  const box = nav.getBoundingClientRect(), open = (nav.querySelector('.parts [aria-current]') || item).getBoundingClientRect();
+  if (open.top < box.top || open.bottom > box.bottom) nav.scrollTop += open.top - box.top - box.height / 2;
 }
 
-export function setMain(html, full = false) { main.className = full ? 'full' : ''; main.innerHTML = html; main.scrollTop = 0; }
+export function setMain(html, full = false) {
+  document.documentElement.classList.toggle('full', full);
+  main.innerHTML = html;
+  scrollTo(0, 0);
+}
 
 // Small choices inside one part.
 export function pills(base, items, current) {

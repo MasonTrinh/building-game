@@ -28,11 +28,12 @@ npm test
 
 ## Trong web có gì
 
-Mọi mục nằm ở cột trái. Bấm một mục thì các phần của nó xổ ra ngay bên dưới.
+Mọi mục nằm ở cột trái. Bấm một mục thì các phần của nó xổ ra ngay bên dưới. Bấm phím `/` để tìm nhanh, gõ không dấu cũng được. Cuối cột trái có nút đổi nền sáng, tối và nút tạo game.
 
 | Mục ở cột trái | Xem được gì |
 |---|---|
-| Game | Mỗi game có các phần hướng chơi, gameplay, cốt chuyện, hình và tiếng, chơi thử, các vai chấm, ghi chú |
+| Tất cả game | Trang đầu, mỗi game một ảnh lớn |
+| Từng game | Mỗi game có các phần hướng chơi, gameplay, cốt chuyện, hình và tiếng, chơi thử, các vai chấm, ghi chú |
 | Báo cáo | Tiến độ, kết quả từng bước, quyết định đã chốt, ghi chép gốc |
 | Bản đồ thể loại | 37 thể loại, chơi phối hợp, chủ đề, hình ảnh, cách kể chuyện, cấu trúc |
 | Các vai | Ai làm, ai chấm, bước nào gọi vai nào |
@@ -63,7 +64,7 @@ research/step-1/  Nghiên cứu về thể loại, phối hợp và vai
 web/              Máy chủ và giao diện web
 ```
 
-Trong mỗi thư mục game, `game.json` khai báo các phần hiện ở cột trái. Thêm file `.json` vào `knowledge/genres/` hoặc `.md` vào `reports/` là web tự hiện.
+Trong mỗi thư mục game, `game.json` khai báo các phần hiện ở cột trái và ảnh bìa (`cover`). Thêm file `.json` vào `knowledge/genres/` hoặc `.md` vào `reports/` là web tự hiện.
 
 ## Quy ước
 

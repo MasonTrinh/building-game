@@ -5,11 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xưởng game</title>
 <link rel="icon" href="data:,">
+<script src="/app/theme.js"></script>
 <link rel="stylesheet" href="/app/style.css">
 </head>
 <body>
-<aside id="side" aria-label="Danh sách"></aside>
+<a class="skip" href="#main">Bỏ qua thanh bên</a>
+<header id="bar"><button class="icon" data-act="menu" aria-label="Mở thanh bên" aria-controls="side"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button><a href="#/">Xưởng game</a><button class="icon" data-act="search" aria-label="Tìm"><svg viewBox="0 0 16 16"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.700 10.700 14 14"/></svg></button></header>
+<div id="shade" data-act="menu"></div>
+<aside id="side" aria-label="Thanh bên">
+  <div class="top">
+    <a class="brand" href="#/"><span class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M31 17 7 10v14z" opacity=".5"/><path d="M29 12h6v5h-6zM28 19h8l2 14H26z"/></svg></span><span><b>Xưởng game</b><small>Từ ý tưởng tới bản chơi thử</small></span></a>
+    <button class="icon" data-act="collapse" aria-label="Thu gọn thanh bên"><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM6 3v10"/></svg></button>
+  </div>
+  <button class="find" data-act="search"><svg viewBox="0 0 16 16"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.700 10.700 14 14"/></svg><span>Tìm</span><kbd>/</kbd></button>
+  <nav id="nav" aria-label="Các mục"></nav>
+  <div class="bottom">
+    <div class="theme" role="group" aria-label="Màu nền"><button data-theme-set="light"><svg viewBox="0 0 16 16"><path d="M8 10.800a2.800 2.800 0 1 0 0-5.600 2.800 2.800 0 0 0 0 5.600zM8 1.500v1M8 13.500v1M1.500 8h1M13.500 8h1M3.400 3.400l.7.7M11.900 11.900l.7.7M12.600 3.400l-.7.7M4.100 11.900l-.7.7"/></svg>Sáng</button><button data-theme-set="dark"><svg viewBox="0 0 16 16"><path d="M13.500 9.500A6 6 0 0 1 6.500 2.500a6 6 0 1 0 7 7z"/></svg>Tối</button></div>
+    <button class="plain" data-act="new"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>Tạo game mới</button>
+  </div>
+</aside>
+<button id="expand" class="icon" data-act="collapse" aria-label="Mở lại thanh bên"><svg viewBox="0 0 16 16"><path d="M2 3h12v10H2zM6 3v10"/></svg></button>
 <div id="work"><header id="head"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer></div>
+<dialog id="search" aria-label="Tìm"><input type="search" placeholder="Tìm game, thể loại, vai, báo cáo" aria-label="Từ cần tìm" autocomplete="off"><div class="hits"></div></dialog>
 <dialog id="new-game" aria-labelledby="new-title"><form method="dialog"><h2 id="new-title">Tạo game mới</h2>
 <label>Tên tạm<input name="title" maxlength="80" required></label>
 <label>Ý tưởng, một câu cũng được<textarea name="idea" rows="4" maxlength="2000" required></textarea></label>

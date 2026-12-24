@@ -10,7 +10,7 @@ export function drawGameTab(game, tab, part, reopen) {
 }
 
 function viewOverview(game) {
-  setMain(`<div class="over"><div>${game.sample ? '<blockquote>Đây là game mẫu em tự chọn ý tưởng, để anh xem một thư mục game trông thế nào.</blockquote>' : ''}<p class="lead">${esc(game.oneLineVi)}</p>
+  setMain(`${game.cover ? `<img class="cover" src="/games/${game.slug}/${esc(game.cover)}" alt="">` : ''}<div class="over"><div>${game.sample ? '<blockquote>Đây là game mẫu em tự chọn ý tưởng, để anh xem một thư mục game trông thế nào.</blockquote>' : ''}<p class="lead">${esc(game.oneLineVi)}</p>
   <dl class="facts">${game.facts.map(f => `<dt>${esc(f.nameVi)}</dt><dd>${esc(f.textVi)}</dd>`).join('')}</dl>
   ${game.versions.length ? `<h2 class="sec">Các bản</h2><div class="table"><table><thead><tr><th>Bản</th><th>Đổi gì</th><th>Vì sao</th></tr></thead><tbody>${game.versions.map(v => `<tr><td>${esc(v.version)}<br><small>${esc(v.date)}</small></td><td>${esc(v.whatVi)}</td><td>${esc(v.whyVi)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>
   <ol class="steps">${game.steps.map(s => `<li class="${esc(s.state)}"><span>${esc(s.nameVi)}</span><span class="tag ${STATE[s.state][1]}">${STATE[s.state][0]}</span>${s.noteVi ? `<small>${esc(s.noteVi)}</small>` : ''}</li>`).join('')}</ol></div>`);

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
+<rect width="1600" height="800" fill="#123a5c"/>
+<g fill="none" stroke="#1d4c74" stroke-width="5" stroke-linecap="round"><path d="M80 120q30-18 60 0t60 0M420 70q30-18 60 0t60 0M60 330q30-18 60 0t60 0M300 620q30-18 60 0t60 0M720 90q30-18 60 0t60 0M900 560q30-18 60 0t60 0M1440 90q30-18 60 0M620 690q30-18 60 0t60 0M150 700q30-18 60 0t60 0M1060 660q30-18 60 0t60 0"/></g>
+<path d="M1296 306L-60 40v430z" fill="#ffd05c"/>
+<path d="M1296 306L-60 150v190z" fill="#ffe08f"/>
+<g transform="translate(520 262) rotate(97) scale(4.600)"><path d="M0-26c9 9 12 22 11 36l-4 14H-7l-4-14C-12-4-9-17 0-26z" fill="#c4532d"/><path d="M0-18c5 7 7 16 6 26H-6c-1-10 1-19 6-26z" fill="#5d2517"/><path d="M-5-4H5M-5 1H5M-4 6H4" stroke="#ffe9bd" stroke-width="2"/><circle cy="16" r="4" fill="#fff6dc"/></g>
+<g transform="translate(330 610) rotate(74) scale(3)" opacity=".85"><path d="M0-26c9 9 12 22 11 36l-4 14H-7l-4-14C-12-4-9-17 0-26z" fill="#2f6f8f"/><path d="M0-18c5 7 7 16 6 26H-6c-1-10 1-19 6-26z" fill="#0f2f49"/><circle cy="16" r="3" fill="#8fc1d6"/></g>
+<g transform="translate(900 640) rotate(38) scale(2.400)" opacity=".85"><path d="M0-26c9 9 12 22 11 36l-4 14H-7l-4-14C-12-4-9-17 0-26z" fill="#2f6f8f"/><path d="M0-18c5 7 7 16 6 26H-6c-1-10 1-19 6-26z" fill="#0f2f49"/><circle cy="16" r="3" fill="#8fc1d6"/></g>
+<path d="M640 560l54-66 72 22 34 70-60 52-80-14z" fill="#0b2740"/><path d="M640 560l54-66 26 62-20 68z" fill="#1c4b70"/>
+<path d="M170 560l40-44 50 18 20 44-46 34-50-12z" fill="#0b2740"/>
+<path d="M1050 800c40-110 130-150 250-150s230 40 300 90v60z" fill="#0b2740"/><path d="M1130 800c50-70 100-100 180-104-30 40-50 70-60 104z" fill="#1c4b70"/>
+<path d="M1232 372h128l34 324h-196z" fill="#fff6e6"/><path d="M1222 466h148l9 88h-166zM1206 624h182l8 72h-198z" fill="#d8452e"/>
+<path d="M1296 372h64l34 324h-98z" fill="#0b2740" opacity=".14"/>
+<rect x="1210" y="350" width="172" height="26" rx="6" fill="#0b2740"/><rect x="1240" y="262" width="112" height="90" fill="#fff0b8"/><path d="M1240 262h14v90h-14zM1289 262h14v90h-14zM1338 262h14v90h-14z" fill="#0b2740"/><path d="M1226 264l70-70 70 70z" fill="#d8452e"/><circle cx="1296" cy="190" r="12" fill="#0b2740"/>
+</svg>

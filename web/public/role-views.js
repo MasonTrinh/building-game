@@ -1,13 +1,13 @@
 // Who makes, who judges, and which step calls whom.
 import {esc, loadFile, setHead, setMain, table, openLink} from './dom.js';
 
-const TABS = {'theo-buoc': ['Bước nào gọi vai nào', viewSteps], lam: ['Vai làm', d => viewKind(d, 'làm')], cham: ['Vai chấm', d => viewKind(d, 'chấm')], 'chuong-trinh': ['Chương trình', d => viewKind(d, 'chương trình tự chạy')], luat: ['Luật phản biện', viewRules], 'vai-goc': ['8 vai gốc đổi thế nào', viewOriginal], nguon: ['Nguồn', viewSources]};
+export const TABS = {'theo-buoc': ['Bước nào gọi vai nào', viewSteps], lam: ['Vai làm', d => viewKind(d, 'làm')], cham: ['Vai chấm', d => viewKind(d, 'chấm')], 'chuong-trinh': ['Chương trình', d => viewKind(d, 'chương trình tự chạy')], luat: ['Luật phản biện', viewRules], 'vai-goc': ['8 vai gốc đổi thế nào', viewOriginal], nguon: ['Nguồn', viewSources]};
 
 export async function drawRoles(tabId, isCurrent) {
   const data = await loadFile('/research/step-1/roles.json');
   if (!isCurrent()) return;
   const id = TABS[tabId] ? tabId : 'theo-buoc';
-  setHead({title: 'Các vai', note: 'đã chốt ngày 24/12/2026, bước 3 đo lại', base: '#/roles', current: id, parts: Object.entries(TABS).map(([key, [name]]) => ({id: key, name})), path: 'research/step-1/roles.json'});
+  setHead({title: 'Các vai', note: 'Ai làm, ai chấm, và bước nào cần gọi ai. Bước 3 sẽ đo lại xem có vai nào thừa.', base: '#/roles', current: id, parts: Object.entries(TABS).map(([key, [name]]) => ({id: key, name})), path: 'research/step-1/roles.json'});
   setMain(`<div class="doc wide">${TABS[id][1](data)}</div>`);
 }
 

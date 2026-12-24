@@ -11,7 +11,7 @@ const FAMILIES = [
 ];
 const FIT = {easy: 'Dễ làm bản thử', medium: 'Làm được, cần cắt bớt', hard: 'Khó làm bản thử', 'not-fit': 'Không hợp bản thử một người'};
 const AXES = {theme: ['Chủ đề', 'Game lấy bối cảnh và không khí gì.'], visualStyle: ['Hình ảnh', 'Nhìn vào thấy kiểu vẽ nào.'], narrative: ['Kể chuyện', 'Có chuyện không, kể bằng cách nào.'], structure: ['Cấu trúc', 'Màn chơi, cách làm lại, số người và góc nhìn được sắp ra sao.']};
-const LIST_TABS = {'the-loai': ['Thể loại', viewCards], 'phoi-hop': ['Chơi phối hợp', viewCoop], ...Object.fromEntries(Object.entries(AXES).map(([k, [name]]) => [k, [name, (data, images, profiles) => viewAxis(data, k)]])), 'cach-chia': ['Cách chia', viewRule], 'khong-tinh': ['Tên bị loại', viewRejected], 'thu-xep': ['Xếp thử', viewStress], nguon: ['Nguồn', viewSources]};
+export const LIST_TABS = {'the-loai': ['Thể loại', viewCards], 'phoi-hop': ['Chơi phối hợp', viewCoop], ...Object.fromEntries(Object.entries(AXES).map(([k, [name]]) => [k, [name, (data, images, profiles) => viewAxis(data, k)]])), 'cach-chia': ['Cách chia', viewRule], 'khong-tinh': ['Tên bị loại', viewRejected], 'thu-xep': ['Xếp thử', viewStress], nguon: ['Nguồn', viewSources]};
 const GENRE_TABS = {'tom-tat': ['Tóm tắt', tabSummary], 'nhan-biet': ['Dấu hiệu nhận biết', tabSigns], 'game-mau': ['Game mẫu', tabExamples], 'cach-lam': ['UI, chuyện, điều khiển', tabCraft], 'loi-slop': ['Lỗi và AI slop', tabMistakes], 'ban-thu': ['Làm bản thử', tabPrototype], nguon: ['Nguồn', tabSources]};
 const SHORT_TABS = ['tom-tat', 'nhan-biet', 'game-mau', 'ban-thu', 'nguon'];
 
@@ -19,7 +19,7 @@ export async function drawGenreList(tabId, profiles, isCurrent) {
   const [data, images, coop] = await Promise.all([...loadResearch(), loadFile('/research/step-1/coop.json')]);
   if (!isCurrent()) return;
   const id = LIST_TABS[tabId] ? tabId : 'the-loai';
-  setHead({title: `Bản đồ ${data.genres.length} thể loại`, note: 'đã chốt ngày 24/12/2026', base: '#/genres', current: id, parts: toTabs(LIST_TABS), path: `research/step-1/${id === 'phoi-hop' ? 'coop' : 'genres'}.json`});
+  setHead({title: `${data.genres.length} thể loại`, note: 'Mỗi thể loại là một việc người chơi làm đi làm lại, và điều làm việc đó khó.', base: '#/genres', current: id, parts: toTabs(LIST_TABS), path: `research/step-1/${id === 'phoi-hop' ? 'coop' : 'genres'}.json`});
   setMain(`<div class="doc wide">${LIST_TABS[id][1](id === 'phoi-hop' ? {...data, coop} : data, images, profiles)}</div>`);
 }
 
@@ -29,13 +29,13 @@ export async function drawGenre(genreId, tabId, profiles, isCurrent) {
   const genre = data.genres.find(g => g.id === genreId), profile = profiles.find(p => p.id === genreId);
   if (!genre) throw new Error('Không có thể loại này.');
   const tabs = toTabs(GENRE_TABS).filter(t => profile || SHORT_TABS.includes(t.id)), id = tabs.some(t => t.id === tabId) ? tabId : 'tom-tat';
-  setHead({title: genre.nameVi, note: `${genre.nameEn}, ${profile ? 'hồ sơ đầy đủ' : 'mới có thông tin ngắn'}`, base: `#/genre/${genreId}`, partsOf: profile ? '' : genre.nameVi, current: id, parts: tabs, path: profile ? `knowledge/genres/${genreId}.json` : 'research/step-1/genres.json'});
+  setHead({title: genre.nameVi, note: `${genre.nameEn}. ${profile ? 'Hồ sơ đầy đủ, có nguồn cho từng ý.' : 'Mới có thông tin ngắn, chưa có hồ sơ đầy đủ.'}`, base: `#/genre/${genreId}`, partsOf: profile ? '' : genre.nameVi, current: id, parts: tabs, path: profile ? `knowledge/genres/${genreId}.json` : 'research/step-1/genres.json'});
   setMain(`<div class="doc">${GENRE_TABS[id][1]({genre, profile, data, images})}</div>`);
 }
 
 function viewCards(data, images, profiles) {
   const full = new Set(profiles.map(p => p.id));
-  return `<p>Mỗi thể loại trả lời hai câu: người chơi làm đi làm lại việc gì, và điều gì làm việc đó khó. Bấm vào thẻ để đọc thêm. Mức dễ hay khó là đoán.</p>
+  return `<p>Bấm vào ảnh để đọc thêm. Mức dễ hay khó là đoán.</p>
   ${FAMILIES.map(([name, ids]) => `<h2>${name}</h2><div class="cards">${ids.map(id => data.genres.find(g => g.id === id)).filter(Boolean).map(g => {
     const best = [...g.examples].sort((a, b) => rankImage(images, a) - rankImage(images, b))[0];
     return `<a class="card" href="#/genre/${g.id}">${picture(images, best)}<span class="b"><b>${esc(g.nameVi)}</b>${full.has(g.id) ? ' <span class="tag good">Có hồ sơ</span>' : ''}<span>${esc(g.oneLineVi)}</span><small>${g.examples.map(e => esc(e.title)).join(', ')}</small><small>${FIT[g.prototypeFit.level]}</small></span></a>`;
@@ -44,7 +44,7 @@ function viewCards(data, images, profiles) {
 
 function viewCoop({coop, genres}) {
   const genreLink = id => id ? `<a href="#/genre/${id}">${esc(genres.find(g => g.id === id).nameVi)}</a> + phối hợp` : 'Trộn nhiều cách chơi, chưa xếp';
-  return `<p class="lead">${esc(coop.introVi)}</p><p>${esc(coop.statusVi)}</p>${coop.kinds.map(k => `<h2>${esc(k.nameVi)}</h2><p>${esc(k.howVi)}</p><div class="cards">${k.games.map(g => `<div class="card">${g.image ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(g.image)}" alt="${esc(g.title)}">` : '<span class="noimg">Không có ảnh</span>'}<span class="b"><b>${openLink(g.url, g.title)}</b><span>${esc(g.whyVi)}</span><small>${esc(g.year || 'Năm: chưa kiểm')}</small><small>${genreLink(g.genreId)}</small></span></div>`).join('')}</div><p><b>Dễ hỏng ở đâu:</b> ${esc(k.riskVi)}</p><p><b>Làm bản thử:</b> ${esc(k.prototypeVi)}</p>`).join('')}<h2>Harness kiểm được gì</h2>${list(coop.limitsVi)}`;
+  return `<p class="lead">${esc(coop.introVi)}</p><p>${esc(coop.statusVi)}</p>${coop.kinds.map(k => `<h2>${esc(k.nameVi)}</h2><p>${esc(k.howVi)}</p><div class="cards">${k.games.map(g => `<div class="card">${g.image ? `<img class="art" loading="lazy" referrerpolicy="no-referrer" src="${esc(g.image)}" alt="${esc(g.title)}">` : '<span class="noimg">Không có ảnh</span>'}<span class="b"><b>${openLink(g.url, g.title)}</b><span>${esc(g.whyVi)}</span><small>${esc(g.year || 'Năm: chưa kiểm')}</small><small>${genreLink(g.genreId)}</small></span></div>`).join('')}</div><p><b>Dễ hỏng ở đâu:</b> ${esc(k.riskVi)}</p><p><b>Làm bản thử:</b> ${esc(k.prototypeVi)}</p>`).join('')}<h2>Harness kiểm được gì</h2>${list(coop.limitsVi)}`;
 }
 
 function viewAxis(data, key) {
@@ -126,8 +126,9 @@ function proof(profile, item) {
 }
 
 function findImage(images, example) { return images[decodeURIComponent(example.url.split('/').pop()).replaceAll('_', ' ')]; }
+export function findGenreImage(genre, images) { return genre.examples.map(e => findImage(images, e)).filter(Boolean).sort((a, b) => (a.kindVi === 'ảnh lúc chơi' ? 0 : 1) - (b.kindVi === 'ảnh lúc chơi' ? 0 : 1))[0]?.src || ''; }
 function rankImage(images, example) { const i = findImage(images, example); return !i ? 2 : i.kindVi === 'ảnh lúc chơi' ? 0 : 1; }
 function picture(images, example) {
   const i = findImage(images, example);
-  return i ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(i.src)}" alt="${esc(example.title)}, ${esc(i.kindVi)}">` : '<span class="noimg">Không có ảnh</span>';
+  return i ? `<img${i.kindVi === 'ảnh lúc chơi' ? '' : ' class="art"'} loading="lazy" referrerpolicy="no-referrer" src="${esc(i.src)}" alt="${esc(example.title)}, ${esc(i.kindVi)}">` : '<span class="noimg">Không có ảnh</span>';
 }

@@ -45,7 +45,7 @@ async function listGames(root) {
   const entries = await readdir(join(root, 'games'), {withFileTypes: true});
   const games = await Promise.all(entries.filter(e => e.isDirectory()).map(async ({name}) => {
     const game = await readJson(join(root, 'games', name, 'game.json'), null);
-    return game && {slug: name, title: game.title, statusVi: game.statusVi, version: game.version, sample: Boolean(game.sample)};
+    return game && {slug: name, title: game.title, statusVi: game.statusVi, version: game.version, sample: Boolean(game.sample), oneLineVi: game.oneLineVi, cover: game.cover || null, tabs: (game.tabs || []).map(({id, nameVi}) => ({id, nameVi}))};
   }));
   return games.filter(Boolean);
 }
