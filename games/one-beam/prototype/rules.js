@@ -34,6 +34,7 @@ export const NIGHTS = [
 
 // One night per creature with everything else equal, so they can be compared.
 const TRIAL = {fish: [3, 2, 2], oil: [2, 2, 1], mechanics: 0, needFish: 11, needOil: 6, wave: 4, waveGap: 8, speed: 44, current: 5, rocks: NIGHTS[1].rocks};
+export const TRIAL_GEAR = {oil: 4, mechanic: 1};
 export const TRIALS = {
   rocks: {...TRIAL, creatures: []},
   shark: {...TRIAL, creatures: [{kind: 'shark', at: 4}]},

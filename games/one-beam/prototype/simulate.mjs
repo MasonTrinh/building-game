@@ -2,7 +2,7 @@
 import {writeFileSync} from 'node:fs';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
 import {CREATURES} from './creatures.js';
-import {NIGHTS, TRIALS, RULES, SIZES, createGear, createNight, step, getResult, forecast} from './rules.js';
+import {NIGHTS, TRIALS, TRIAL_GEAR, RULES, SIZES, createGear, createNight, step, getResult, forecast} from './rules.js';
 
 const GAMES = Number(process.env.GAMES) || 200;
 const DT = 1 / 30;
@@ -57,7 +57,7 @@ function playTrial(style, night) {
   let passed = 0, fish = 0, oil = 0, grabbed = 0;
   const lost = {};
   for (let seed = 1; seed <= GAMES; seed++) {
-    const r = playNight(style, createNight(1, seed * 7919, {oil: 4, mechanic: 1}, night), events => { grabbed += events.filter(e => e.type === 'grabbed').length; });
+    const r = playNight(style, createNight(1, seed * 7919, TRIAL_GEAR, night), events => { grabbed += events.filter(e => e.type === 'grabbed').length; });
     if (r.passed) passed++;
     fish += r.fish; oil += r.oil;
     for (const ship of r.lost) lost[ship.fate] = (lost[ship.fate] || 0) + 1;

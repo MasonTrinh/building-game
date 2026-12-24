@@ -1,4 +1,4 @@
-import {RULES, SIZES, NIGHTS, TRIALS, createGear, createNight, step, getResult, willArrive} from './rules.js';
+import {RULES, SIZES, NIGHTS, TRIALS, TRIAL_GEAR, createGear, createNight, step, getResult, willArrive} from './rules.js';
 import {CREATURES, getSerpentLinks} from './creatures.js';
 import {CREW} from './crew.js';
 import {play} from '../assets/sounds.js';
@@ -36,7 +36,7 @@ function startNight(index, trialId = null) {
   trial = trialId;
   if (index === 0) { gear = createGear(); names = {}; }
   seed = Math.floor(Math.random() * 1e9);
-  state = trial ? createNight(1, seed, {oil: 1, mechanic: 1}, TRIALS[trial]) : createNight(index, seed, gear);
+  state = trial ? createNight(1, seed, TRIAL_GEAR, TRIALS[trial]) : createNight(index, seed, gear);
   nameShips();
   marks = [];
   panel.hidden = true;
