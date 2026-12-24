@@ -1,0 +1,30 @@
+{
+ "roleVi": "Soi trùng lặp",
+ "version": "0.1",
+ "date": "2026-12-24",
+ "verdictVi": "Dấu hiệu xấu: slime nhập lại và trộn chiêu đều đã có game làm. Người soi cũng là người thiết kế, chưa phải vai độc lập.",
+ "findings": [
+  {
+   "whereVi": "Luật nhập lại ra chiêu mới",
+   "effectVi": "Người từng chơi sẽ thấy quen.",
+   "evidenceVi": "Trang Slimed Together ghi: “unlock new powers based on their fusion”.",
+   "url": "https://mariansyska.itch.io/slimed-together",
+   "stateVi": "Còn mở",
+   "actionVi": "Dồn vào điểm riêng: con ở trong có việc, luật nuốt nhau đổi theo chương."
+  },
+  {
+   "whereVi": "Bụng bạn là một căn phòng",
+   "effectVi": "Đây là điểm nhấn, nếu đã có game làm thì mất chỗ dựa.",
+   "evidenceVi": "Chưa tìm lần nào cho luật này.",
+   "stateVi": "Còn mở",
+   "actionVi": "Tìm riêng luật này trước khi làm tiếp."
+  },
+  {
+   "whereVi": "Phạm vi tìm",
+   "effectVi": "Có thể còn game giống mà chưa thấy.",
+   "evidenceVi": "Không mở được trang Steam nào. Kết quả tìm kiếm có nhắc BloooBleee trên Steam cũng cho hai người nhập và tách slime.",
+   "stateVi": "Còn mở",
+   "actionVi": "Mở tay trang Steam để so."
+  }
+ ]
+}

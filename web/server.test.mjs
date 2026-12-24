@@ -60,3 +60,9 @@ test('markdown escapes html and draws tables', () => {
   const html = renderMarkdown('# <script>\n\n| A | B |\n|---|---|\n| **x** | y |');
   assert.ok(!html.includes('<script>')); assert.ok(html.includes('<td><strong>x</strong></td>'));
 });
+
+test('markdown shows pictures only from the assets folder', () => {
+  assert.match(renderMarkdown('![Ao](assets/scene-pond.svg)', '/games/demo'), /src="\/games\/demo\/assets\/scene-pond\.svg"/);
+  assert.doesNotMatch(renderMarkdown('![x](https://example.com/a.svg)', '/games/demo'), /<img/);
+  assert.doesNotMatch(renderMarkdown('![x](assets/../secret.svg)', '/games/demo'), /<img/);
+});

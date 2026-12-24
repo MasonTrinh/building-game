@@ -1,0 +1,92 @@
+{
+ "statusVi": "Tranh nháp vẽ bằng code, dùng để chọn hướng.",
+ "palette": [
+  {
+   "hex": "#f07a4f",
+   "nameVi": "Cam",
+   "useVi": "Con slime thứ nhất"
+  },
+  {
+   "hex": "#35a7bb",
+   "nameVi": "Lam",
+   "useVi": "Con slime thứ hai"
+  },
+  {
+   "hex": "#4a3a57",
+   "nameVi": "Đất đá",
+   "useVi": "Chỗ đứng, chỗ bám được"
+  },
+  {
+   "hex": "#7fae5b",
+   "nameVi": "Cỏ",
+   "useVi": "Mép trên của chỗ đứng"
+  },
+  {
+   "hex": "#cfe3d6",
+   "nameVi": "Vườn",
+   "useVi": "Nền chương 1"
+  },
+  {
+   "hex": "#1d3448",
+   "nameVi": "Ao đêm",
+   "useVi": "Nền chương 2"
+  },
+  {
+   "hex": "#2a2140",
+   "nameVi": "Hang",
+   "useVi": "Nền chương 3"
+  },
+  {
+   "hex": "#f3cfa8",
+   "nameVi": "Đồi gió",
+   "useVi": "Nền chương 4"
+  },
+  {
+   "hex": "#e3d7ee",
+   "nameVi": "Trong bụng",
+   "useVi": "Nền chương 5"
+  }
+ ],
+ "images": [
+  {
+   "file": "cover.svg",
+   "nameVi": "Bìa",
+   "useVi": "Trang chủ"
+  },
+  {
+   "file": "how-it-works.svg",
+   "nameVi": "Cơ chế ba bước",
+   "useVi": "Giải thích luật"
+  },
+  {
+   "file": "scene-garden.svg",
+   "nameVi": "Quả tạ nảy",
+   "useVi": "Chương 1"
+  },
+  {
+   "file": "scene-pond.svg",
+   "nameVi": "Ao đêm",
+   "useVi": "Chương 2"
+  },
+  {
+   "file": "scene-cave.svg",
+   "nameVi": "Hang vọng",
+   "useVi": "Chương 3"
+  },
+  {
+   "file": "scene-hill.svg",
+   "nameVi": "Đồi gió",
+   "useVi": "Chương 4"
+  },
+  {
+   "file": "scene-belly.svg",
+   "nameVi": "Căn phòng trong bụng",
+   "useVi": "Chương 5"
+  },
+  {
+   "file": "scene-ending.svg",
+   "nameVi": "Hai kết",
+   "useVi": "Đoạn cuối"
+  }
+ ]
+}

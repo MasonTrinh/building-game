@@ -1,0 +1,389 @@
+[
+ {
+  "id": "cracked-floor",
+  "nameVi": "Sàn nứt",
+  "isSolved": true,
+  "moves": 21,
+  "states": 93575,
+  "movesA": 14,
+  "movesB": 7,
+  "withoutMerge": "impossible",
+  "withoutInnerPower": "impossible",
+  "withoutItem": {
+   "stone": "impossible",
+   "mushroom": "impossible"
+  },
+  "onlyOneMoves": "impossible",
+  "path": [
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "b",
+    "left"
+   ],
+   [
+    "b",
+    "left"
+   ],
+   [
+    "b",
+    "left"
+   ],
+   [
+    "b",
+    "item"
+   ],
+   [
+    "b",
+    "left"
+   ],
+   [
+    "b",
+    "left"
+   ],
+   [
+    "a",
+    "friend"
+   ],
+   [
+    "b",
+    "up",
+    "slam"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ]
+  ]
+ },
+ {
+  "id": "ice-gap",
+  "nameVi": "Khe băng",
+  "isSolved": true,
+  "moves": 31,
+  "states": 46595,
+  "movesA": 27,
+  "movesB": 4,
+  "withoutMerge": "impossible",
+  "withoutInnerPower": "impossible",
+  "withoutItem": {
+   "mushroom": "impossible",
+   "snail": "impossible"
+  },
+  "onlyOneMoves": "impossible",
+  "path": [
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "b",
+    "item"
+   ],
+   [
+    "a",
+    "friend"
+   ],
+   [
+    "b",
+    "right",
+    "shoot"
+   ],
+   [
+    "b",
+    "up",
+    "shoot"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "b",
+    "right",
+    "shoot"
+   ]
+  ]
+ },
+ {
+  "id": "stuck-crate",
+  "nameVi": "Khối đá lì",
+  "isSolved": true,
+  "moves": 28,
+  "states": 385493,
+  "movesA": 19,
+  "movesB": 9,
+  "withoutMerge": "impossible",
+  "withoutInnerPower": "impossible",
+  "withoutItem": {
+   "stone": "impossible",
+   "mushroom": "impossible",
+   "snail": "impossible"
+  },
+  "onlyOneMoves": "impossible",
+  "path": [
+   [
+    "a",
+    "up"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "right"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "b",
+    "item"
+   ],
+   [
+    "a",
+    "friend"
+   ],
+   [
+    "b",
+    "left",
+    "shoot"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "b",
+    "right",
+    "drag"
+   ],
+   [
+    "b",
+    "right",
+    "drag"
+   ],
+   [
+    "b",
+    "right",
+    "drag"
+   ],
+   [
+    "b",
+    "right",
+    "drag"
+   ],
+   [
+    "b",
+    "right",
+    "drag"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "left"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "a",
+    "item"
+   ],
+   [
+    "b",
+    "right",
+    "shoot"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "a",
+    "up"
+   ],
+   [
+    "b",
+    "right",
+    "shoot"
+   ],
+   [
+    "a",
+    "up"
+   ]
+  ]
+ }
+]

@@ -35,7 +35,7 @@ function similarGames(game) {
 function viewDoc(game, tab) {
   const text = game.docs[tab.file];
   if (!text?.trim()) return setMain(notYet(`Chưa viết phần ${tab.nameVi.toLowerCase()}.`));
-  setMain(`<div class="doc">${renderMarkdown(text)}</div>${tab.extra === 'simulation' && game.simulation ? simulation(game.simulation) : ''}`);
+  setMain(`<div class="doc">${renderMarkdown(text, `/games/${game.slug}`)}</div>${tab.extra === 'simulation' && game.simulation ? simulation(game.simulation) : ''}`);
 }
 
 function simulation(s) {

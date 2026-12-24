@@ -1,0 +1,249 @@
+{
+ "title": "Chung một bụng",
+ "version": "0.1",
+ "statusVi": "Bản thiết kế đầu tiên, chờ anh xem cơ chế và cốt chuyện",
+ "oneLineVi": "Hai con slime từng là một. Nuốt đồ vật và sinh vật để lấy tính chất, nuốt cả nhau để trộn, trên đường tìm cách nhập lại.",
+ "cover": "assets/cover.svg",
+ "facts": [
+  {
+   "nameVi": "Ai chơi",
+   "textVi": "Hai người chơi cùng nhau, thích giải đố và cốt chuyện hơn là nhanh tay."
+  },
+  {
+   "nameVi": "Làm gì",
+   "textVi": "Nuốt vật để có tính chất, nuốt bạn để trộn hai tính chất. Con ngoài đi, con trong bắn chiêu."
+  },
+  {
+   "nameVi": "Điểm sáng tạo",
+   "textVi": "Mỗi chương đổi luật nuốt nhau, từ trộn chiêu tới lúc bụng bạn là một căn phòng đi vào được."
+  },
+  {
+   "nameVi": "Khác game đã có ở đâu",
+   "textVi": "Slime nhập lại không mới. Điểm riêng là con ở trong vẫn có việc, và luật nuốt nhau đổi theo câu chuyện."
+  },
+  {
+   "nameVi": "Rủi ro lớn nhất",
+   "textVi": "Năm chương năm luật thì tốn rất nhiều công. Và một người có thể nghĩ hết phần người kia."
+  }
+ ],
+ "steps": [
+  {
+   "nameVi": "Ý tưởng",
+   "state": "done"
+  },
+  {
+   "nameVi": "Định vị thể loại",
+   "state": "done"
+  },
+  {
+   "nameVi": "Chọn hướng",
+   "state": "done",
+   "noteVi": "Ý slime nuốt đồ là của anh"
+  },
+  {
+   "nameVi": "Vòng chơi chính",
+   "state": "done"
+  },
+  {
+   "nameVi": "Bản thử hình khối",
+   "state": "draft",
+   "noteVi": "Có bản sớm 3 màn của chương 1. Anh nói xem bằng ảnh là đủ"
+  },
+  {
+   "nameVi": "Anh xem thiết kế",
+   "state": "now"
+  },
+  {
+   "nameVi": "Sửa hoặc bỏ",
+   "state": "todo"
+  },
+  {
+   "nameVi": "Cốt chuyện, UI, hình ảnh",
+   "state": "draft",
+   "noteVi": "Có cốt chuyện năm chương và tranh từng cảnh"
+  },
+  {
+   "nameVi": "Bản thử đầy đủ hơn",
+   "state": "todo"
+  },
+  {
+   "nameVi": "Lưu",
+   "state": "todo"
+  }
+ ],
+ "tabs": [
+  {
+   "id": "overview",
+   "nameVi": "Tổng quan",
+   "kind": "overview"
+  },
+  {
+   "id": "gameplay",
+   "nameVi": "Cơ chế",
+   "kind": "doc",
+   "file": "02-gameplay.md"
+  },
+  {
+   "id": "story",
+   "nameVi": "Cốt chuyện",
+   "kind": "doc",
+   "file": "03-story.md",
+   "draft": true
+  },
+  {
+   "id": "art",
+   "nameVi": "Hình và tiếng",
+   "kind": "assets",
+   "file": "05-art-and-sound.md",
+   "draft": true
+  },
+  {
+   "id": "genre",
+   "nameVi": "Thể loại",
+   "kind": "genre",
+   "file": "01-direction.md"
+  },
+  {
+   "id": "cuts",
+   "nameVi": "Cắt bỏ và rủi ro",
+   "kind": "doc",
+   "file": "06-cuts-and-risks.md"
+  },
+  {
+   "id": "screens",
+   "nameVi": "Màn hình",
+   "kind": "doc",
+   "file": "04-screens.md",
+   "draft": true
+  },
+  {
+   "id": "play",
+   "nameVi": "Bản thử sớm",
+   "kind": "play"
+  },
+  {
+   "id": "reviews",
+   "nameVi": "Phản biện",
+   "kind": "reviews"
+  },
+  {
+   "id": "notes",
+   "nameVi": "Nhận xét của anh",
+   "kind": "notes"
+  }
+ ],
+ "genreMatches": [
+  {
+   "id": "puzzle",
+   "nameVi": "Giải đố",
+   "mainVi": "Thể loại chính",
+   "earned": 3,
+   "possible": 3,
+   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm.",
+   "signs": [
+    {
+     "textVi": "Mỗi bài có trạng thái “đã giải xong” rõ ràng",
+     "met": true,
+     "whyVi": "Cả hai con tới cửa vàng."
+    },
+    {
+     "textVi": "Bài có sẵn, và có ít nhất một cách giải",
+     "met": true,
+     "whyVi": "Máy đã giải được cả 3 màn của bản thử sớm."
+    },
+    {
+     "textVi": "Chỗ khó là nghĩ ra cách giải, không phải nhanh hay khéo tay",
+     "met": true,
+     "whyVi": "Không có giờ, sai thì lùi lại được."
+    }
+   ]
+  },
+  {
+   "id": "platformer",
+   "nameVi": "Nhảy vượt chướng ngại",
+   "mainVi": "Thể loại phụ",
+   "earned": 2,
+   "possible": 3,
+   "noteVi": "Chưa có hồ sơ riêng nên mỗi dấu hiệu tính 1 điểm.",
+   "signs": [
+    {
+     "textVi": "Nhảy hoặc leo là thao tác chính để đi tiếp",
+     "met": true,
+     "whyVi": "Nhảy, leo, bắn qua khe."
+    },
+    {
+     "textVi": "Người chơi tự điều khiển hướng đi và cú nhảy",
+     "met": true,
+     "whyVi": "Mỗi người điều khiển một con."
+    },
+    {
+     "textVi": "Sai nhịp hay sai khoảng cách làm mất tiến độ",
+     "met": false,
+     "whyVi": "Không có nhịp, rơi không chết."
+    }
+   ]
+  }
+ ],
+ "axes": [
+  [
+   "Số người",
+   "Hai người phối hợp"
+  ],
+  [
+   "Chủ đề",
+   "Thiên nhiên thu nhỏ, sinh vật"
+  ],
+  [
+   "Hình ảnh",
+   "Hình khối phẳng"
+  ],
+  [
+   "Kể chuyện",
+   "Theo chương, có hai kết"
+  ],
+  [
+   "Cấu trúc",
+   "Theo màn, nhìn ngang"
+  ]
+ ],
+ "similar": [
+  {
+   "title": "Slimed Together (2021)",
+   "url": "https://mariansyska.itch.io/slimed-together",
+   "sameVi": "Mỗi slime có khả năng riêng, nhập lại thì ra khả năng mới.",
+   "differentVi": "Ba slime, khả năng cố định theo từng con, không lấy từ vật nuốt được."
+  },
+  {
+   "title": "Slime Duo",
+   "url": "https://play.google.com/store/apps/details?id=cl.zeiro.slimeduo",
+   "sameVi": "Hai slime giải đố, chơi hai người, nhập lại thành con to và nặng.",
+   "differentVi": "Trang giới thiệu chỉ nói nhập lại để đè nút và qua rào, không nói tới nuốt vật."
+  },
+  {
+   "title": "Comb-Slime",
+   "url": "https://rawg.io/games/comb-slime",
+   "sameVi": "Hai người chung bàn phím, chạm nhau thì nhập, ném nhau để giải đố.",
+   "differentVi": "Không nói tới tính chất của vật."
+  },
+  {
+   "title": "Kirby 64: The Crystal Shards",
+   "url": "https://wikirby.com/wiki/Power_Combo",
+   "sameVi": "Nuốt để lấy chiêu, trộn hai chiêu thành chiêu mới.",
+   "differentVi": "Một nhân vật tự trộn, không phải hai người chơi nuốt nhau."
+  },
+  {
+   "title": "Slime Me Together (2021)",
+   "url": "https://bronino.itch.io/slime-me-together",
+   "sameVi": "Tách và nhập slime để giải đố.",
+   "differentVi": "Một cục slime tự tách, không có hai nhân vật với tính chất riêng."
+  }
+ ],
+ "versions": [
+  {
+   "version": "0.1",
+   "date": "2026-12-24",
+   "whatVi": "Cơ chế nuốt vật và nuốt bạn, năm chương, hai kết, tranh từng cảnh. Kèm bản thử sớm 3 màn.",
+   "whyVi": "Anh muốn game cho hai người, có cốt chuyện, nhân vật không phải người, tập trung vào cơ chế sáng tạo."
+  }
+ ]
+}

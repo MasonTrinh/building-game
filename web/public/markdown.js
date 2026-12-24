@@ -1,11 +1,15 @@
 // Small Markdown reader for the documents in games/. Everything is escaped first.
-export function renderMarkdown(text) {
+const PICTURE = /^!\[([^\]]*)\]\((assets\/[a-z0-9-]+\.svg)\)$/;
+
+// Pictures are allowed only from the game's own assets folder, given as `base`.
+export function renderMarkdown(text, base = '') {
   const lines = text.split('\n'), out = [];
   for (let i = 0; i < lines.length;) {
     const line = lines[i];
     const take = test => { const start = i; while (i < lines.length && test(lines[i])) i++; return lines.slice(start, i); };
     if (!line.trim()) i++;
     else if (/^#{1,4} /.test(line)) { const level = line.indexOf(' '); out.push(`<h${level}>${inline(line.slice(level + 1))}</h${level}>`); i++; }
+    else if (base && PICTURE.test(line)) { const [, alt, file] = line.match(PICTURE); out.push(`<figure class="shot"><img src="${escapeHtml(base)}/${file}" alt="${escapeHtml(alt)}"><figcaption>${escapeHtml(alt)}</figcaption></figure>`); i++; }
     else if (line.startsWith('|')) out.push(renderTable(take(l => l.startsWith('|'))));
     else if (line.startsWith('>')) out.push(`<blockquote>${take(l => l.startsWith('>')).map(l => inline(l.replace(/^> ?/, ''))).join('<br>')}</blockquote>`);
     else if (/^- /.test(line)) out.push(`<ul>${take(l => /^- /.test(l)).map(l => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`);
