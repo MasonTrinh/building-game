@@ -1,9 +1,12 @@
-// First page: every game as a large picture, then the full genre profiles.
+// First page: the worlds with their maps, the shared objects, then games and genre profiles.
 import {esc, setHead, setMain} from './dom.js';
+import {mapCards, picture} from './world-views.js';
 
-export function drawHome(games, profiles, thumbs) {
-  setHead({title: 'Game', note: 'Mỗi game là một thư mục: hướng chơi, luật, cốt chuyện, hình, bản chơi thử và lời các vai chấm.', path: 'games/'});
-  setMain(`<div class="gallery">${games.map(gameCard).join('')}</div>${games.length ? '' : '<p class="empty">Chưa có game nào. Bấm Tạo game mới ở cột trái.</p>'}
+export function drawHome(worlds, games, profiles, thumbs) {
+  setHead({title: 'Kho thế giới', note: 'Mỗi thế giới gồm các nơi dựng 3D, cốt truyện và game đi kèm. Đồ vật dùng chung để ở một kho riêng.', path: 'worlds/'});
+  setMain(`${worlds.map(w => `<section class="world"><h2><a href="#/world/${w.slug}">${esc(w.title)}</a></h2><p>${esc(w.oneLineVi)}</p>${mapCards(w)}</section>`).join('')}
+  <a class="yard" href="#/objects">${picture('kit', {id: 'objects', name: 'Kho đồ vật'})}<span><b>Kho đồ vật</b><span>Nhà, cây, cầu, thuyền, đèn, bàn ghế. Xem riêng từng món, xoay được mọi phía.</span></span></a>
+  <h2 class="big">Game</h2><div class="gallery">${games.map(gameCard).join('')}</div>${games.length ? '' : '<p class="empty">Chưa có game nào. Bấm Tạo mới ở cột trái.</p>'}
   <h2 class="big">Hồ sơ thể loại</h2><div class="cards three">${profiles.map(p => `<a class="card" href="#/genre/${p.id}">${thumbs[p.id] ? `<img src="${esc(thumbs[p.id])}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="noimg">Không có ảnh</span>'}<span class="b"><b>${esc(p.nameVi)}</b><span>${esc(p.summaryVi.split('. ')[0].replace(/\.$/, ''))}.</span></span></a>`).join('')}</div>`);
 }
 

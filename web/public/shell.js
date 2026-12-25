@@ -41,9 +41,10 @@ async function openSearch() {
 }
 
 async function listPages() {
-  const [games, profiles, {genres}, {reports}] = await Promise.all([api('games'), api('genres'), loadFile('/research/step-1/genres.json'), api('reports')]);
+  const [worlds, games, profiles, {genres}, {reports}] = await Promise.all([api('worlds'), api('games'), api('genres'), loadFile('/research/step-1/genres.json'), api('reports')]);
   const page = (href, name, where, words = '') => ({href, name, where, key: simplify(`${name} ${where} ${words}`)});
   return [
+    ...worlds.flatMap(w => [page(`#/world/${w.slug}`, w.title, 'Thế giới'), ...w.maps.map(m => page(`#/world/${w.slug}/${m.id}`, m.name, w.title, 'map ban do'))]), page('#/objects', 'Kho đồ vật', 'Dùng chung', 'asset'),
     ...games.flatMap(g => [page(`#/game/${g.slug}`, g.title, 'Game'), ...g.tabs.map(t => page(`#/game/${g.slug}/${t.id}`, t.nameVi, g.title))]),
     ...reports.map(r => page(`#/reports/${r.id}`, r.title, 'Báo cáo')), page('#/reports/decisions', 'Quyết định đã chốt', 'Báo cáo'), page('#/reports/working-notes', 'Ghi chép gốc', 'Báo cáo'),
     ...genres.map(g => page(`#/genre/${g.id}`, g.nameVi, profiles.some(p => p.id === g.id) ? 'Thể loại, hồ sơ đầy đủ' : 'Thể loại', `${g.nameEn} ${g.examples.map(e => e.title).join(' ')}`)),
@@ -81,8 +82,8 @@ function bindNewGame() {
   form.onsubmit = async event => {
     event.preventDefault(); error.textContent = '';
     try {
-      const {slug} = await api('games', Object.fromEntries(new FormData(form)));
-      form.reset(); newGame.close(); location.hash = `#/game/${slug}`;
+      const {kind, ...idea} = Object.fromEntries(new FormData(form)), {slug} = await api(kind, idea);
+      form.reset(); newGame.close(); location.hash = `#/${kind === 'worlds' ? 'world' : 'game'}/${slug}`;
     } catch (problem) { error.textContent = problem.message; }
   };
 }

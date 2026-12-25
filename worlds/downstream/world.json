@@ -1,0 +1,44 @@
+{
+ "title": "Downstream",
+ "statusVi": "Sáu nơi của phần 1, chưa có nhân vật",
+ "oneLineVi": "Dòng sông từ làng Brimwell đầy đủ xuống ngôi làng cuối nguồn đã hóa thủy tinh. Mỗi nơi bị lấy mất một thứ.",
+ "game": "two-slimes",
+ "maps": [
+  {
+   "id": "brimwell",
+   "name": "Brimwell",
+   "labelVi": "Chương 1",
+   "storyVi": "Ngôi làng đầu nguồn, không thiếu thứ gì. Bệnh Ebbing trở lại đúng đêm hội."
+  },
+  {
+   "id": "softwater",
+   "name": "Softwater River",
+   "labelVi": "Chương 2",
+   "storyVi": "Dòng chảy bị hút ra khỏi một khúc sông. Nước dựng thành hai bức tường, cá treo lơ lửng."
+  },
+  {
+   "id": "driftstone",
+   "name": "Driftstone Gorge",
+   "labelVi": "Chương 3",
+   "storyVi": "Đá mất sức nặng nên trôi lơ lửng. Old Toll gác cầu, nhớ mọi người theo cân nặng."
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern Wood",
+   "labelVi": "Chương 4",
+   "storyVi": "Đèn làng Brimwell không bao giờ tắt, vì ánh sáng lấy từ khu rừng này."
+  },
+  {
+   "id": "clinic",
+   "name": "Hushed Clinic",
+   "labelVi": "Chương 5",
+   "storyVi": "Kệ toàn lọ rỗng và một cuốn sổ hai cột: lấy ra, đổ vào. Chuông gõ không kêu."
+  },
+  {
+   "id": "lastwater",
+   "name": "Lastwater",
+   "labelVi": "Chương 6",
+   "storyVi": "Cả làng hóa thủy tinh trong một đêm, ai cũng quay mặt về lối vào như chờ một người. Sau làng là Stillfall, ngọn thác đứng yên."
+  }
+ ]
+}

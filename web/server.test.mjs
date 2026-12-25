@@ -48,6 +48,21 @@ test('does not serve files outside the public folders', async () => {
   for (const path of ['/games/../.env', '/games/%2e%2e/.env', '/games/.env', '/games/..%2f..%2f.env', '/.env', '/web/server.mjs']) assert.notEqual(await raw(path), 200, path);
 });
 
+test('saves a world idea, lists it, and keeps a picture only for a place that exists', async () => {
+  assert.deepEqual(await (await fetch(`${base}/api/worlds`)).json(), []);
+  assert.deepEqual(await (await post('/api/worlds', {title: 'Đảo Mây', folder: 'cloud isle', idea: 'Đảo trôi'})).json(), {slug: 'cloud-isle'});
+  assert.equal((await post('/api/worlds', {title: 'Đảo Mây', folder: 'cloud isle', idea: 'x'})).status, 409);
+  const file = join(root, 'worlds/cloud-isle/world.json');
+  await writeFile(file, JSON.stringify({...JSON.parse(await readFile(file, 'utf8')), maps: [{id: 'harbour', name: 'Harbour'}]}));
+  const image = `data:image/jpeg;base64,${Buffer.from('jpeg').toString('base64')}`, send = body => post('/api/worlds/cloud-isle/pictures', body);
+  assert.equal((await send({map: 'harbour', image})).status, 201);
+  assert.equal(await (await fetch(`${base}/pictures/cloud-isle/harbour.jpg`)).text(), 'jpeg');
+  assert.equal((await (await fetch(`${base}/api/worlds`)).json())[0].maps[0].picture, true);
+  assert.equal((await send({map: '../../../evil', image})).status, 404);
+  assert.equal((await send({map: 'harbour', image: 'data:text/html;base64,AAAA'})).status, 400);
+  assert.equal((await post('/api/worlds/..%2fgames/pictures', {map: 'harbour', image})).status, 404);
+});
+
 test('refuses requests coming from another website', async () => {
   assert.equal(await raw('/api/games', {host: 'evil.example'}), 403);
   assert.equal((await post('/api/games', {title: 'a', idea: 'b'}, {origin: 'https://evil.example'})).status, 403);

@@ -1,14 +1,14 @@
-// Local viewer: every game is one folder in games/. Listens on this machine only.
+// Local library: every world is one folder in worlds/, every game one folder in games/. Listens on this machine only.
 import {createServer} from 'node:http';
 import {readFile, readdir, writeFile, mkdir, stat} from 'node:fs/promises';
 import {extname, join, normalize, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildNewGame, toSlug} from './new-game.mjs';
+import {buildNewGame, buildNewWorld, toSlug} from './new-game.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT) || 4310;
-const PUBLIC_FOLDERS = {games: 'games', knowledge: 'knowledge', research: 'research', reports: 'reports', app: join('web', 'public')};
-const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.md': 'text/plain'};
+const PUBLIC_FOLDERS = {worlds: 'worlds', pictures: '.pictures', games: 'games', knowledge: 'knowledge', research: 'research', reports: 'reports', app: join('web', 'public')};
+const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.md': 'text/plain'};
 
 export function startServer(port = PORT, root = ROOT) {
   const server = createServer((req, res) => handle(req, res, root).catch(error => {
@@ -32,13 +32,43 @@ async function handle(req, res, root) {
 async function handleApi(req, res, root, [kind, slug, action]) {
   if (kind === 'genres' && req.method === 'GET') return respond(res, 200, await listProfiles(root));
   if (kind === 'reports' && req.method === 'GET') return respond(res, 200, await readReports(root));
+  if (kind === 'worlds') return handleWorlds(req, res, root, slug, action);
   if (kind !== 'games') throw fail(404, 'Không có trang này.');
   if (req.method === 'GET' && !slug) return respond(res, 200, await listGames(root));
-  if (req.method === 'POST' && !slug) return respond(res, 201, await createGame(root, await readBody(req)));
+  if (req.method === 'POST' && !slug) return respond(res, 201, await createFolder(root, 'games', await readBody(req), buildNewGame));
   const folder = await findGame(root, slug);
   if (req.method === 'GET' && !action) return respond(res, 200, await readGame(folder, slug));
   if (req.method === 'POST' && action === 'notes') return respond(res, 201, await addNote(folder, await readBody(req)));
   throw fail(404, 'Không có trang này.');
+}
+
+async function handleWorlds(req, res, root, slug, action) {
+  if (req.method === 'GET' && !slug) return respond(res, 200, await listWorlds(root));
+  if (req.method === 'POST' && !slug) return respond(res, 201, await createFolder(root, 'worlds', await readBody(req), buildNewWorld));
+  if (req.method === 'POST' && action === 'pictures') return respond(res, 201, await savePicture(root, slug, await readBody(req, 1e6)));
+  throw fail(404, 'Không có trang này.');
+}
+
+// worlds/kit holds the shared code and has no world.json, so it is not listed.
+async function listWorlds(root) {
+  const entries = await readdir(join(root, 'worlds'), {withFileTypes: true}).catch(() => []);
+  const worlds = await Promise.all(entries.filter(e => e.isDirectory()).map(async ({name}) => {
+    const world = await readJson(join(root, 'worlds', name, 'world.json'), null);
+    return world && {...world, slug: name, maps: await Promise.all(world.maps.map(async m => ({...m, picture: await exists(join(root, '.pictures', name, `${m.id}.jpg`))})))};
+  }));
+  return worlds.filter(Boolean);
+}
+
+// The 3D page sends a picture of itself. Pictures are made again on every opening, so they stay out of git.
+async function savePicture(root, slug, {map, image}) {
+  const known = slug === 'kit' ? map === 'objects' : (await listWorlds(root)).some(w => w.slug === slug && w.maps.some(m => m.id === map));
+  if (!known) throw fail(404, 'Không có nơi này.');
+  const data = typeof image === 'string' && image.match(/^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/)?.[1];
+  if (!data) throw fail(400, 'Ảnh không đúng dạng.');
+  const folder = resolveInside(join(root, '.pictures'), slug);
+  await mkdir(folder, {recursive: true});
+  await writeFile(resolveInside(folder, `${map}.jpg`), Buffer.from(data, 'base64'));
+  return {saved: true};
 }
 
 async function listGames(root) {
@@ -87,15 +117,15 @@ async function readGame(folder, slug) {
   };
 }
 
-async function createGame(root, body) {
+async function createFolder(root, kind, body, buildFiles) {
   const title = cleanText(body.title, 80), idea = cleanText(body.idea, 2000);
   if (!title || !idea) throw fail(400, 'Cần tên và ý tưởng.');
   const slug = toSlug(cleanText(body.folder, 60) || title);
   if (!slug) throw fail(400, 'Tên cần có chữ hoặc số.');
-  const folder = join(root, 'games', slug);
-  if (await exists(folder)) throw fail(409, 'Đã có game trùng tên thư mục này.');
-  await mkdir(folder);
-  for (const [name, content] of Object.entries(buildNewGame(title, idea))) await writeFile(join(folder, name), content, {flag: 'wx'});
+  const folder = join(root, kind, slug);
+  if (await exists(folder)) throw fail(409, 'Đã có thư mục trùng tên này.');
+  await mkdir(folder, {recursive: true});
+  for (const [name, content] of Object.entries(buildFiles(title, idea))) await writeFile(join(folder, name), content, {flag: 'wx'});
   return {slug};
 }
 
@@ -140,9 +170,9 @@ async function sendFile(res, file) {
   res.end(content);
 }
 
-async function readBody(req) {
+async function readBody(req, limit = 20000) {
   let text = '';
-  for await (const chunk of req) { text += chunk; if (text.length > 20000) throw fail(413, 'Dài quá.'); }
+  for await (const chunk of req) { text += chunk; if (text.length > limit) throw fail(413, 'Dài quá.'); }
   try { return JSON.parse(text) ?? {}; } catch { throw fail(400, 'Dữ liệu gửi lên không đọc được.'); }
 }
 
