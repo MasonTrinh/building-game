@@ -1,13 +1,16 @@
 // Pages of one world: its places as cards, one place in 3D, and the yard with every shared object.
 import {esc, api, setHead, setMain} from './dom.js';
+import {renderMarkdown} from './markdown.js';
 
 export async function drawWorld(world, mapId, isCurrent) {
   if (!world) throw new Error('Không có thế giới này.');
   const game = world.game ? await api(`games/${world.game}`) : null;
+  const isStory = Boolean(world.story) && mapId === 'story', story = isStory ? await fetch(`/worlds/${world.slug}/${world.story}`).then(r => r.text()) : '';
   if (!isCurrent()) return;
   const map = world.maps.find(m => m.id === mapId);
-  setHead({title: world.title, note: world.statusVi, base: `#/world/${world.slug}`, current: map ? map.id : 'places', parts: listWorldParts(world, game), path: map ? `worlds/${world.slug}/maps/${map.id}.js` : `worlds/${world.slug}/`});
+  setHead({title: world.title, note: world.statusVi, base: `#/world/${world.slug}`, current: map ? map.id : isStory ? 'story' : 'places', parts: listWorldParts(world, game), path: map ? `worlds/${world.slug}/maps/${map.id}.js` : isStory ? `worlds/${world.slug}/${world.story}` : `worlds/${world.slug}/`});
   if (map) return setMain(`<iframe class="scene3d" src="/worlds/kit/index.html?world=${world.slug}&map=${map.id}&embed" title="${esc(map.name)}"></iframe>`, true);
+  if (isStory) return setMain(`<article class="doc">${renderMarkdown(story)}</article>`);
   setMain(`<section class="world"><p>${esc(world.oneLineVi)}</p>${world.maps.length ? mapCards(world) : '<p class="empty">Mới có ý tưởng, chưa dựng nơi nào. Mở Claude Code trong thư mục này và bảo dựng tiếp.</p>'}</section>`);
 }
 
@@ -20,6 +23,7 @@ export function drawObjects() {
 export function listWorldParts(world, game) {
   const places = world.maps.map((m, i) => ({id: m.id, name: m.name, group: i ? '' : 'Nơi chốn 3D'}));
   const pages = (game?.tabs || []).map((t, i) => ({id: t.id, name: t.nameVi, href: `#/game/${world.game}/${t.id}`, count: t.kind === 'notes' ? game.notes.length : 0, group: i ? '' : 'Truyện và game'}));
+  if (world.story) places.push({id: 'story', name: 'Cốt truyện', group: 'Truyện'});
   return [{id: 'places', name: 'Tất cả nơi chốn', href: `#/world/${world.slug}`}, ...places, ...pages];
 }
 

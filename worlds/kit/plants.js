@@ -150,7 +150,8 @@ export function waterPlants({group}, {reeds: many = 130, cats = 75, lilies = [[8
   const reeds = []; for (let i = 0; i < 13; i++) reeds.push(blade(between(-.24, .24), between(-.24, .24), between(.7, 1.35), .02, random() * 6.28, between(.05, .35)));
   const cat = [tinted(blade(0, 0, 1.3, .02, .6, .03), 0x9bab54, 1)]; { const h = new THREE.CapsuleGeometry(.032, .17, 4, 9).translate(.025, 1.22, .015); cat.push(pack([...h.attributes.position.array], rgb(0x6b3d1d, h.attributes.position.count), new Array(h.attributes.position.count).fill(.85), [...h.index.array])); }
   const shore = (n, list = []) => { for (let t = 0; list.length < n && t < 9000; t++) { const z = between(-24, 19), side = random() < .5 ? -1 : 1, x = riverX(z) + side * (riverWidth(z) + between(-.25, .45)); if (isTaken(x, z) || noise(z * .55, side * 7, 0) < .52) continue; list.push([x, z]); } return list; };
-  group.add(planted(mergeGeometries(reeds), shore(many), (x, z, c) => c.set(tint).multiplyScalar(between(.85, 1.25)), .75, 1.2), planted(mergeGeometries(cat), shore(cats), (x, z, c) => c.setScalar(1), .7, 1.1));
+  group.add(planted(mergeGeometries(reeds), shore(many), (x, z, c) => c.set(tint).multiplyScalar(between(.85, 1.25)), .75, 1.2));
+  if (cats) group.add(planted(mergeGeometries(cat), shore(cats), (x, z, c) => c.setScalar(1), .7, 1.1));
   const kit = new Kit();
   for (const [z, side, n] of lilies) for (let i = 0; i < n; i++) {
     const pz = z + between(-1.2, 1.2), x = riverX(pz) + side * (riverWidth(pz) - between(.45, 1.3)), r = between(.14, .3), pad = new THREE.CircleGeometry(r, 26, .25, 5.8).rotateX(-Math.PI / 2), p = pad.attributes.position;

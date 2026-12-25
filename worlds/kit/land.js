@@ -24,7 +24,7 @@ export function buildLand() {
   geometry.setAttribute('gp', new THREE.Float32BufferAttribute(grain, 3));
   geometry.setAttribute('wet', new THREE.Float32BufferAttribute(wet, 1));
   geometry.computeVertexNormals();
-  const mesh = new THREE.Mesh(geometry, craft({scale: 2.2, bump: .05, amount: .5, caustics: map.caustics ?? true, roughness: .95}));
+  const mesh = new THREE.Mesh(geometry, craft({scale: 2.2, bump: .05, amount: .5, caustics: map.caustics ?? true, roughness: .95, ...map.soil}));
   mesh.receiveShadow = true;
   return mesh;
 }

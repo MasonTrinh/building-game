@@ -30,10 +30,13 @@ export class Kit {
 }
 
 let solid;
-export const SOLID = () => solid ??= craft({scale: 5, bump: .035, amount: .55, moss: true, roughness: .82});
+let surface = {scale: 5, bump: .035, amount: .55, roughness: .82};
+// A map can ask for a rougher, wetter surface before anything is built.
+export const setSurface = options => { surface = {...surface, ...options}; };
+export const SOLID = () => solid ??= craft({...surface, moss: true});
 
 // A standard material plus painted-looking colour variation, small bumps, moss on top faces and light patterns under water.
-export function craft({scale, bump, amount, moss = false, caustics = false, ...rest}) {
+export function craft({scale, bump, amount, moss = false, caustics = false, wet = 0, slime = [[.09, .17, .03], [.26, .36, .07]], ...rest}) {
   const material = new THREE.MeshStandardMaterial({vertexColors: true, ...rest});
   material.onBeforeCompile = shader => {
     shader.uniforms.time = clock;
@@ -56,13 +59,14 @@ export function craft({scale, bump, amount, moss = false, caustics = false, ...r
         normal = normalize(abs(det) * normal - sign(det) * ((hx - h) * r1 + (hy - h) * r2) * ${bump.toFixed(3)} * near);
         ${moss ? `float up = inverseTransformDirection(normal, viewMatrix).y;
         float m = smoothstep(.35, .75, up * .75 + (broad - .5) * 1.1 + vMoss * .35) * step(.01, vMoss) * min(1., vMoss * 1.4);
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.09, .17, .03), vec3(.26, .36, .07), fine), m);` : ''}
+        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(${slime[0].join()}), vec3(${slime[1].join()}), fine), m);` : ''}
+        ${wet ? `{ float lie = inverseTransformDirection(normal, viewMatrix).y, damp = smoothstep(.62, .3, broad) * (.35 + .65 * smoothstep(.2, .9, lie)) * ${wet.toFixed(2)} * smoothstep(34., 9., length(vViewPosition)); roughnessFactor = mix(roughnessFactor, .16, damp); diffuseColor.rgb *= 1. - damp * .45; }` : ''}
         ${caustics ? `if (vWet > 0.) { vec2 q = vGp.xz * 1.5; float t = time * .7;
           float a = abs(noise3(vec3(q + vec2(0., t * .5), t)) - .5), b = abs(noise3(vec3(q * 1.7 - vec2(0., t * .4), t + 7.)) - .5);
           diffuseColor.rgb += vec3(.5, .55, .35) * pow(1. - min(a + b, 1.), 9.) * smoothstep(0., .25, vWet) * near; }` : ''}
       }`);
   };
-  material.customProgramCacheKey = () => ['craft', scale, bump, amount, moss, caustics].join();
+  material.customProgramCacheKey = () => ['craft', scale, bump, amount, moss, caustics, wet, slime].join();
   return material;
 }
 

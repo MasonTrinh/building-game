@@ -1,9 +1,10 @@
 // Opens one map of one world (?world=downstream&map=brimwell), or the objects yard (?world=kit): sky, light, camera views, animation loop.
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {clock, SUN, sunInView, NOISE, random, between} from './craft.js';
+import {clock, SUN, sunInView, NOISE, random, between, setSurface} from './craft.js';
 import {useMap, buildLand, groundY, waterY} from './land.js';
 import {lamps} from './props.js';
+import {buildFilm} from './film.js';
 
 const query = new URLSearchParams(location.search), worldId = /^[a-z0-9-]+$/.test(query.get('world')) ? query.get('world') : 'downstream', embedded = query.has('embed');
 const YARD = {title: 'Kho đồ vật', maps: [{id: 'objects', name: 'Kho đồ vật', labelVi: 'Dùng chung cho mọi thế giới', storyVi: 'Từng món đặt riêng. Bấm tên để bay tới món đó.'}]};
@@ -14,12 +15,15 @@ useMap(map); labels();
 
 const renderer = new THREE.WebGLRenderer({canvas: document.querySelector('canvas'), antialias: true, powerPreference: 'high-performance'});
 renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = map.exposure ?? 1.02;
+if (map.surface) setSurface(map.surface);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 260), controls = new OrbitControls(camera, renderer.domElement);
 Object.assign(controls, {enableDamping: true, dampingFactor: .07, minDistance: 2, maxDistance: 30, maxPolarAngle: 1.8, zoomSpeed: .7});
 let flight = null, pictureSaved = false;
 
 await new Promise(r => setTimeout(r, 30));
 build();
+// A map with `film` gets the realistic look; the others are drawn directly.
+const film = map.film ? buildFilm(renderer, scene, camera, map.film) : null;
 resize(); addEventListener('resize', resize);
 show(Object.keys(map.views)[0], true);
 controls.addEventListener('start', () => { flight = null; });
@@ -33,7 +37,7 @@ renderer.setAnimationLoop(now => {
   const {x, z} = camera.position; camera.position.y = Math.max(camera.position.y, Math.max(groundY(x, z), map.dry?.(x, z) ? -99 : waterY(z)) + .35);
   camera.updateMatrixWorld();
   sunInView.value.copy(SUN).transformDirection(camera.matrixWorldInverse);
-  renderer.render(scene, camera);
+  if (film) film.render(); else renderer.render(scene, camera);
   if (!pictureSaved) savePicture();
 });
 window.world = {renderer, show, camera, controls, views: Object.keys(map.views)};
@@ -51,11 +55,12 @@ function build() {
 }
 
 function buildSky() {
-  const {low, high, cloud = [1.08, 1.02, .93], glow = [1, .72, .38], stars = 0, cover = 1} = map.sky, v3 = v => new THREE.Vector3(...v);
-  return new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {sun: {value: SUN}, time: clock, low: {value: v3(low)}, high: {value: v3(high)}, cloud: {value: v3(cloud)}, glow: {value: v3(glow)}, stars: {value: stars}, cover: {value: cover}}, vertexShader: 'varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `varying vec3 d; uniform vec3 sun, low, high, cloud, glow; uniform float time, stars, cover; ${NOISE} void main() { vec3 v = normalize(d); float h = max(v.y, 0.); vec3 c = mix(low, high, pow(h, .55)); float s = max(dot(v, sun), 0.);
+  const {low, high, cloud = [1.08, 1.02, .93], glow = [1, .72, .38], stars = 0, cover = 1, lost = 0} = map.sky, v3 = v => new THREE.Vector3(...v);
+  return new THREE.Mesh(new THREE.SphereGeometry(200, 40, 24), new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {sun: {value: SUN}, time: clock, low: {value: v3(low)}, high: {value: v3(high)}, cloud: {value: v3(cloud)}, glow: {value: v3(glow)}, stars: {value: stars}, cover: {value: cover}, lost: {value: lost}}, vertexShader: 'varying vec3 d; void main() { d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 d; uniform vec3 sun, low, high, cloud, glow; uniform float time, stars, cover, lost; ${NOISE} void main() { vec3 v = normalize(d); float h = max(v.y, 0.); vec3 c = mix(low, high, pow(h, .55)); float s = max(dot(v, sun), 0.);
       c += glow * (pow(s, 6.) * .28 + pow(s, 220.) * 3.); vec2 p = v.xz / (v.y + .22) * 1.6 + time * .006; float n = fbm3(vec3(p, 1.)) + .35 * (fbm3(vec3(p * 3., 4.)) - .5); float k = smoothstep(.5, .74, n) * smoothstep(.02, .22, v.y); c = mix(c, mix(low * 1.05, cloud, smoothstep(.5, .85, n) * .6 + s * .4), k * .85 * cover);
       c += stars * smoothstep(.985, 1., hash3(floor(v * 160.))) * smoothstep(.1, .4, v.y);
+      if (lost > 0.) { float e = acos(clamp(s, 0., 1.)); c *= 1. - .985 * smoothstep(.0545, .052, e); c += glow * lost * (exp(-abs(e - .055) * 420.) * 5. + exp(-max(e - .055, 0.) * 16.) * .35 * step(.052, e)); }
       if (v.y < 0.) c = mix(c, low * .45, smoothstep(0., -.2, v.y)); gl_FragColor = vec4(c, 1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -95,4 +100,4 @@ function show(name, now = false) {
 
 function fly(now) { const t = Math.min(1, (now - flight.at) / 1500), e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2; camera.position.lerpVectors(flight.a, flight.b, e); controls.target.lerpVectors(flight.c, flight.d, e); if (t === 1) flight = null; }
 
-function resize() { const ratio = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 50 : 38; if (camera.aspect > 1.2) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * .07, 0, innerWidth, innerHeight); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+function resize() { const ratio = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1 ? 50 : 38; if (camera.aspect > 1.2) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * .07, 0, innerWidth, innerHeight); else camera.clearViewOffset(); camera.updateProjectionMatrix(); film?.resize(); }

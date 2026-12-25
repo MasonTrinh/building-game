@@ -1,0 +1,32 @@
+{
+ "title": "Unrisen",
+ "statusVi": "Bản nháp đầu: bốn nơi, chưa có nhân vật",
+ "oneLineVi": "Người ta giết con gà trắng để xây xong thành Ốc. Từ đêm đó mặt trời không mọc nữa. Ánh ban ngày chỉ còn sót trong ngôi sao giữa mặt trống đồng.",
+ "story": "story.md",
+ "maps": [
+  {
+   "id": "blackwater",
+   "name": "Blackwater Village",
+   "labelVi": "Chặng 1. Làng nhà sàn trên nước đen",
+   "storyVi": "Người chết không còn được chôn. Quan tài thân cây buộc vào chân nhà, sáng tối đều có tiếng gõ."
+  },
+  {
+   "id": "cranetree",
+   "name": "The Crane Tree",
+   "labelVi": "Chặng 2. Cây thần đòi người",
+   "storyVi": "Mỗi năm cây đòi một người sống. Lồng tre nào cũng mở cửa và rỗng."
+  },
+  {
+   "id": "sunkendrum",
+   "name": "The Sunken Drum",
+   "labelVi": "Chặng 3. Cánh đồng trống chìm",
+   "storyVi": "Mẩu ban ngày cuối cùng nằm trong ngôi sao trên mặt trống. Người ta quỳ quanh nó tới khi bùn khô kín người."
+  },
+  {
+   "id": "snailfort",
+   "name": "The Snail Citadel",
+   "labelVi": "Chặng 4. Thành Ốc",
+   "storyVi": "Thành xây xong trong mười lăm ngày. Con gà trắng vẫn treo trên cổng."
+  }
+ ]
+}

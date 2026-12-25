@@ -55,6 +55,8 @@ The app's text is in Vietnamese. Everything is in the left column: click an item
 ```
 worlds/kit/                 Shared by every world
   objects.js                The yard with every object. Add a new object here too
+  ancient.js                Dong Son age objects: stilt house, bronze drum, trunk coffin, citadel parts, fire, rain
+  film.js                   Realistic look for maps that set `film`: ground mist, fire glow, contact shadows, bloom
   plants.js props.js buildings.js stone-and-glass.js water.js land.js
   craft.js                  Shared material, noise, soft shapes
   main.js index.html        Opens one map: sky, light, camera views
@@ -62,6 +64,9 @@ worlds/kit/                 Shared by every world
 worlds/downstream/
   world.json                Title, the game it belongs to, list of maps with their story line
   maps/                     One file per place: land, colours, light, views, what stands where
+worlds/unrisen/
+  look.js                   Light, mist and wet surfaces shared by its four places
+  story.md                  Story page, opened from the left column when world.json has `"story"`
 ```
 
 To add a place, add its file to `maps/` and its line to `world.json`. Link a world to its game with `"game": "<folder in games/>"`.
