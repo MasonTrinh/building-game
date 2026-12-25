@@ -1,6 +1,6 @@
 {
- "title": "Sông Mềm",
- "version": "0.2",
+ "title": "Downstream",
+ "version": "0.3",
  "statusVi": "Xây lại từ đầu, chờ anh xem cốt truyện",
  "oneLineVi": "Làng slime mắc bệnh lạ. Hai đứa trẻ đi tìm bà lang từng cứu làng, rồi biết được bà đã trả giá bằng cả một làng khác.",
  "cover": "assets/cover.svg",
@@ -135,7 +135,7 @@
     {
      "textVi": "Đi tiếp bằng cách tìm và dùng manh mối, đồ vật hoặc lời thoại",
      "met": true,
-     "whyVi": "Chuông, lời Cóc, cuốn sổ, ký ức."
+     "whyVi": "Chuông, lời Old Toll, cuốn sổ, ký ức."
     },
     {
      "textVi": "Có chỗ tắc phải tự gỡ mới mở được nơi hoặc thông tin mới",
@@ -230,6 +230,12 @@
   }
  ],
  "versions": [
+  {
+   "version": "0.3",
+   "date": "2026-12-25",
+   "whatVi": "Đổi tên game, nhân vật, căn bệnh và địa danh sang tiếng Anh. Cốt truyện và cơ chế giữ nguyên.",
+   "whyVi": "Anh muốn các tên bằng tiếng Anh."
+  },
   {
    "version": "0.2",
    "date": "2026-12-24",

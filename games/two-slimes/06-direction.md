@@ -13,4 +13,4 @@ Anh ghi bản 0.1 là **chán**, và muốn game 3D, hai con không nuốt nhau,
 ## Phần nào của anh, phần nào em thêm
 
 - **Của anh:** hai con slime, hút vật và sinh vật để lấy tính chất, 3D, làng bị bệnh, đi tìm người từng chữa, bí mật về bà, làm nhiều phần.
-- **Em thêm:** luật *không mất đi, chỉ đổi chỗ*, bốn lớp bí mật, Làng Dưới, thân thế của Cam và Lam, chuyện phần 2 và 3. Anh không thích chỗ nào thì đổi chỗ đó.
+- **Em thêm:** luật *không mất đi, chỉ đổi chỗ*, bốn lớp bí mật, Lastwater, thân thế của Tang và Fen, chuyện phần 2 và 3. Anh không thích chỗ nào thì đổi chỗ đó.

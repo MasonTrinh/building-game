@@ -33,12 +33,12 @@ function map() {
   <path d="M0 0H1200V170Q980 110 800 170T420 150T0 190Z" fill="#dccfae"/><g fill="#cbbd9c" stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path d="M90 170L170 60 250 170ZM210 170L275 85 340 170ZM960 165L1040 50 1120 165Z"/></g>
   <path d="M610 60C560 170 700 230 640 330S470 450 560 560 760 660 680 770 520 880 600 1000" fill="none" stroke="#4b8fa5" stroke-width="46" stroke-linecap="round"/><path d="M610 60C560 170 700 230 640 330S470 450 560 560 760 660 680 770 520 880 600 1000" fill="none" stroke="#8fd0de" stroke-width="34" stroke-linecap="round"/>
   <path d="M520 205C450 270 760 300 760 390S400 470 380 560 800 600 850 700 480 800 420 890 560 985 660 1010" fill="none" stroke="${INK}" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round"/>
-  ${house(500, 190, '#d0643f')}${house(450, 215, '#d0643f')}${house(552, 225, '#d0643f')}${number(400, 180, 1)}${place(415, 200, 'Làng Trên', 'Không thiếu gì cả', -1)}
-  ${number(735, 295, 2)}${place(700, 300, 'Dòng sông', 'Nơi học hút và trả')}
-  ${stone(330, 520, 1)}${stone(390, 480, .8)}${stone(300, 465, .7)}${stone(365, 560, .9)}${number(255, 530, 3)}${place(270, 545, 'Hẻm Đá Trôi', 'Mất sức nặng', -1)}
-  ${tree(830, 640)}${tree(880, 660)}${tree(860, 610)}${tree(925, 630)}${number(970, 700, 4)}${place(930, 700, 'Rừng Đèn', 'Mất ánh sáng')}
-  <path d="M392 905v-46h64v46Z" fill="#f7ead0" stroke="${INK}" stroke-width="3"/><path d="M380 862L424 822 468 862Z" fill="#8a6bb0" stroke="${INK}" stroke-width="3"/><path d="M424 872v22M413 883h22" stroke="${INK}" stroke-width="5"/>${number(335, 870, 5)}${place(350, 885, 'Trạm xá cũ', 'Mất tiếng', -1)}
-  ${house(680, 1020, '#7f97a8')}${house(735, 1045, '#7f97a8')}${house(630, 1050, '#7f97a8')}${number(800, 1010, 6)}${place(765, 1015, 'Làng Dưới và Thác Đứng', 'Mất mọi thứ')}
+  ${house(500, 190, '#d0643f')}${house(450, 215, '#d0643f')}${house(552, 225, '#d0643f')}${number(400, 180, 1)}${place(415, 200, 'Brimwell', 'Không thiếu gì cả', -1)}
+  ${number(735, 295, 2)}${place(700, 300, 'Softwater River', 'Nơi học hút và trả')}
+  ${stone(330, 520, 1)}${stone(390, 480, .8)}${stone(300, 465, .7)}${stone(365, 560, .9)}${number(170, 410, 3)}${place(135, 415, 'Driftstone Gorge', 'Mất sức nặng')}
+  ${tree(830, 640)}${tree(880, 660)}${tree(860, 610)}${tree(925, 630)}${number(970, 700, 4)}${place(930, 700, 'Lantern Wood', 'Mất ánh sáng')}
+  <path d="M392 905v-46h64v46Z" fill="#f7ead0" stroke="${INK}" stroke-width="3"/><path d="M380 862L424 822 468 862Z" fill="#8a6bb0" stroke="${INK}" stroke-width="3"/><path d="M424 872v22M413 883h22" stroke="${INK}" stroke-width="5"/>${number(335, 870, 5)}${place(350, 885, 'Hushed Clinic', 'Mất tiếng', -1)}
+  ${house(680, 1020, '#7f97a8')}${house(735, 1045, '#7f97a8')}${house(630, 1050, '#7f97a8')}${number(800, 1010, 6)}${place(765, 1015, 'Lastwater &amp; Stillfall', 'Mất mọi thứ')}
   </svg>`;
 }
 

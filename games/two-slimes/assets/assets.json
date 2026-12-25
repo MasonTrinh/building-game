@@ -3,37 +3,37 @@
  "palette": [
   {
    "hex": "#f0761c",
-   "nameVi": "Cam",
+   "nameVi": "Tang",
    "useVi": "Nhân vật, nóng nảy"
   },
   {
    "hex": "#24a5c4",
-   "nameVi": "Lam",
+   "nameVi": "Fen",
    "useVi": "Nhân vật, trầm hơn"
   },
   {
    "hex": "#7a55a0",
-   "nameVi": "Bà Sương",
+   "nameVi": "Madam Mist",
    "useVi": "Chỉ dùng cho bà và trạm xá"
   },
   {
    "hex": "#7ea04b",
-   "nameVi": "Làng Trên",
+   "nameVi": "Brimwell",
    "useVi": "Ấm, đủ đầy"
   },
   {
    "hex": "#a8804f",
-   "nameVi": "Hẻm Đá Trôi",
+   "nameVi": "Driftstone Gorge",
    "useVi": "Khô, trống"
   },
   {
    "hex": "#0d1830",
-   "nameVi": "Rừng Đèn",
+   "nameVi": "Lantern Wood",
    "useVi": "Tối"
   },
   {
    "hex": "#6d7f86",
-   "nameVi": "Làng Dưới",
+   "nameVi": "Lastwater",
    "useVi": "Mất màu"
   }
  ],
