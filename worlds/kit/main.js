@@ -82,11 +82,18 @@ function savePicture() {
   fetch(`/api/worlds/${worldId}/pictures`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({map: id, image: small.toDataURL('image/jpeg', .82)})}).catch(error => console.warn('Picture not saved', error));
 }
 
+// Full screen: the button and the Esc key both lead back to the same place in the app.
+function addExit() {
+  const exit = document.createElement('a'); exit.className = 'exit'; exit.href = worldId === 'kit' ? '/#/objects' : `/#/world/${worldId}/${id}`; exit.innerHTML = 'Thoát <kbd>Esc</kbd>';
+  document.body.append(exit); addEventListener('keydown', event => { if (event.key === 'Escape') exit.click(); });
+}
+
 function labels() {
+  if (!embedded) addExit();
   document.title = `${place.name}, ${world.title}`;
   document.querySelector('h1').textContent = place.name; document.querySelector('.chapter').textContent = place.labelVi; document.querySelector('.story').textContent = place.storyVi;
   document.querySelector('.views').append(...Object.keys(map.views).map(name => { const b = document.createElement('button'); b.textContent = name; b.onclick = () => show(name); return b; }));
-  if (embedded || world.maps.length < 2) { const nav = document.querySelector('.maps'); nav.remove(); if (embedded) { const a = document.createElement('a'); a.className = 'wide'; a.target = '_blank'; a.href = `?world=${worldId}&map=${id}`; a.textContent = 'Mở toàn màn hình'; document.querySelector('header').append(a); } return; }
+  if (embedded || world.maps.length < 2) { const nav = document.querySelector('.maps'); nav.remove(); if (embedded) { const a = document.createElement('a'); a.className = 'wide'; a.target = '_top'; a.href = `?world=${worldId}&map=${id}`; a.textContent = 'Mở toàn màn hình'; document.querySelector('header').append(a); } return; }
   document.querySelector('.maps').append(...world.maps.map(({id: key, name}, i) => { const a = document.createElement('a'); a.href = `?world=${worldId}&map=${key}`; a.innerHTML = `<b>${i + 1}</b> ${name}`; if (key === id) a.setAttribute('aria-current', 'page'); return a; }));
   const nav = document.querySelector('.maps'), here = nav.querySelector('[aria-current]'); nav.scrollLeft = here.offsetLeft - nav.clientWidth / 2 + here.offsetWidth / 2;
 }

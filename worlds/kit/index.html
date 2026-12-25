@@ -22,6 +22,9 @@
   .maps { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 4px; max-width: calc(100vw - 24px); padding: 5px; overflow-x: auto; scrollbar-width: none; border-radius: 14px; background: #f7f3e6; box-shadow: 0 4px 18px #2030182e; }
   .maps a { display: flex; flex: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 10px; }
   .maps b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #ddd5bb; font-size: 12px; }
+  .exit { position: fixed; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #f7f3e6; box-shadow: 0 4px 18px #2030182e; color: inherit; font-weight: 550; text-decoration: none; }
+  .exit:hover { background: #ddd5bb; }
+  kbd { padding: 1px 6px; border-radius: 5px; background: #ddd5bb; font: inherit; font-size: 12px; }
   .wide { display: inline-block; margin: 12px 0 0; font-size: 14px; color: #4b5a35; }
   button:hover, .maps a:hover { background: #ddd5bb; }
   button[aria-pressed=true], .maps a[aria-current] { background: #35502a; color: #fdfaf0; }
@@ -29,7 +32,8 @@
   :focus-visible { outline: 3px solid #c4573a; outline-offset: 2px; }
   header { max-height: calc(100vh - 40px); overflow: auto; scrollbar-width: thin; }
   @media (max-width: 640px) {
-    .wide { display: none; }
+    .wide, kbd { display: none; }
+    .exit { top: auto; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 66px); right: 12px; }
     header { top: 10px; left: 10px; right: 10px; width: auto; padding: 11px 13px; }
     h1 { font-size: 19px; margin: 0 0 3px; } .story { font-size: 14px; }
     .views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; } button { flex: none; }
