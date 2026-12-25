@@ -30,7 +30,7 @@ export function setHead({title, note = '', base = '', parts = [], partsOf = '', 
   head.className = isFirst ? 'first' : '';
   head.innerHTML = `<div>${isFirst ? '' : `<a class="up" href="${base}">${esc(title)}</a>`}<h1>${esc(isFirst ? title : part.name)}</h1></div>${isFirst && note ? `<p>${esc(note)}</p>` : ''}`;
   foot.innerHTML = `<span>${esc(path)}</span>${status ? `<span>${esc(status)}</span>` : ''}`;
-  document.title = `${isFirst ? title : `${part.name}, ${title}`} | Kho thế giới`;
+  document.title = `${isFirst ? title : `${part.name}, ${title}`} | Building Game`;
   showParts(base, parts, partsOf, current);
 }
 
